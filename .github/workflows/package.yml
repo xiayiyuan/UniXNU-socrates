@@ -1,25 +1,27 @@
 name: package
 
 # Minimal Phase 1 build: UEFI firmware + XNU payload + boot image.
-# No GPU, no touch, no radios — those are Phase 3+ and each adds its own firmware
+# No GPU, no touch, no radios -- those are Phase 3+ and each adds its own firmware
 # secrets. This produces the image that proves XNU starts on socrates at all.
 #
-# Runs on a macOS runner because the XNU toolchain needs apple's cctools and
-# xcodebuild; a Windows host cannot do it, and the local link is far too slow to
-# pull the EDK2 tree anyway.
+# Runs on a macOS runner because the XNU toolchain needs Apple's cctools and
+# xcodebuild; a Windows host cannot do it.
 
-on:
+# Quoted so YAML 1.1 does not fold this key into a boolean.
+"on":
   workflow_dispatch:
     inputs:
       os:
         description: "OS profile"
-        type: choice
-        options: ["ios-27.0.1-24A446-v57ap"]
+        type: string
         default: "ios-27.0.1-24A446-v57ap"
       check_only:
-        description: "Only resolve pins and patches, do not build"
+        description: "Resolve pins and patches only, do not build"
         type: boolean
         default: true
+  push:
+    branches: [main]
+    paths-ignore: ["evidence/**", "docs/**"]
 
 permissions:
   contents: read
@@ -44,9 +46,6 @@ jobs:
       - name: checkout board firmware
         uses: actions/checkout@v4
         with:
-          # Fast path: the fuxi platform package inside the upstream Mu-Silicium
-          # tree. Same SoC, same GIC/UFS/DPU generation, enough to reach the UEFI
-          # menu. Swap for <owner>/uefi-socrates once socratesPkg exists.
           repository: Mrioosts/uefi-fuxi
           path: uefi-socrates
           submodules: recursive
@@ -64,40 +63,34 @@ jobs:
           for t in clang xcodebuild make git ninja cmake dtc fdtget fdtput mformat mcopy openssl bison; do
             command -v "$t" >/dev/null || { echo "missing tool: $t"; ok=0; }
           done
-          [ -f /opt/homebrew/opt/openssl@3/include/openssl/evp.h ] || { echo "missing openssl@3"; ok=0; }
           [ "$ok" = 1 ]
-
-      # Phase 1 pins a fixed ADT seed in board.toml, so no secret is needed yet.
 
       - name: resolve pins
         working-directory: UniXNU-socrates
         run: |
-          python3 ../UniXNU/unixnu fetch -D . --os "${{ inputs.os }}" 2>&1 | tail -30
-          python3 ../UniXNU/unixnu status -D . || true
+          python3 ../UniXNU/unixnu fetch -D . --os "${{ inputs.os || 'ios-27.0.1-24A446-v57ap' }}" 2>&1 | tail -30
+          python3 ../UniXNU/unixnu status -D . 2>&1 | tail -40 || true
 
       - name: check
         working-directory: UniXNU-socrates
         run: |
-          scripts/package.sh --check --no-deps --os "${{ inputs.os }}" 2>&1 | tail -60
+          scripts/package.sh --check --no-deps --os "${{ inputs.os || 'ios-27.0.1-24A446-v57ap' }}" 2>&1 | tail -80
 
       - name: build
-        if: ${{ !inputs.check_only }}
+        if: ${{ inputs.check_only == false }}
         working-directory: UniXNU-socrates
-        env:
-
         run: |
-          scripts/package.sh --os "${{ inputs.os }}" --uefi ../uefi-socrates 2>&1 | tail -120
+          scripts/package.sh --os "${{ inputs.os || 'ios-27.0.1-24A446-v57ap' }}" --uefi ../uefi-socrates 2>&1 | tail -150
 
       - name: collect artifacts
-        if: ${{ !inputs.check_only }}
+        if: ${{ inputs.check_only == false }}
         run: |
           mkdir -p out
-          cp -v UniXNU-socrates/out/**/*.img out/ 2>/dev/null || true
-          find UniXNU-socrates -maxdepth 3 -name '*.img' -exec cp -v {} out/ \;
+          find UniXNU-socrates -maxdepth 4 -name '*.img' -exec cp -v {} out/ \;
           ls -la out
 
       - uses: actions/upload-artifact@v4
-        if: ${{ !inputs.check_only }}
+        if: ${{ inputs.check_only == false }}
         with:
           name: socrates-images
           path: out/*
