@@ -1,4 +1,4 @@
-﻿# socrates board evidence
+# socrates board evidence
 
 captured 2026-12-19 23:11:50 +08:00 from ae93e0af (read-only: nothing was written, flashed or rebooted)
 

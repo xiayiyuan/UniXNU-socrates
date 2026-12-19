@@ -11,7 +11,7 @@ schema_version = 2
 # captures all of them from a connected device into evidence/.
 
 [board]
-example = true
+example = false
 name = "socrates"
 soc = "SM8550"
 soc_source = "sm8550"

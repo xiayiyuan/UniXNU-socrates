@@ -1,0 +1,76 @@
+﻿2026-12-19T16:17:29.8577870Z ##[group]Run actions/checkout@v4
+2026-12-19T16:17:29.8578690Z with:
+2026-12-19T16:17:29.8579110Z   path: UniXNU-socrates
+2026-12-19T16:17:29.8579490Z   repository: xiayiyuan/UniXNU-socrates
+2026-12-19T16:17:29.8582540Z   token: ***
+2026-12-19T16:17:29.8582920Z   ssh-strict: true
+2026-12-19T16:17:29.8583280Z   ssh-user: git
+2026-12-19T16:17:29.8583700Z   persist-credentials: true
+2026-12-19T16:17:29.8584200Z   clean: true
+2026-12-19T16:17:29.8584620Z   sparse-checkout-cone-mode: true
+2026-12-19T16:17:29.8585080Z   fetch-depth: 1
+2026-12-19T16:17:29.8585450Z   fetch-tags: false
+2026-12-19T16:17:29.8585830Z   show-progress: true
+2026-12-19T16:17:29.8586200Z   lfs: false
+2026-12-19T16:17:29.8586580Z   submodules: false
+2026-12-19T16:17:29.8586910Z   set-safe-directory: true
+2026-12-19T16:17:29.8587290Z   allow-unsafe-pr-checkout: false
+2026-12-19T16:17:29.8587930Z env:
+2026-12-19T16:17:29.8588260Z   OS_PROFILE: ios-27.0.1-24A446-v57ap
+2026-12-19T16:17:29.8588690Z ##[endgroup]
+2026-12-19T16:17:30.2266870Z Syncing repository: xiayiyuan/UniXNU-socrates
+2026-12-19T16:17:30.2268530Z ##[group]Getting Git version info
+2026-12-19T16:17:30.2269180Z Working directory is '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates'
+2026-12-19T16:17:30.2270090Z [command]/opt/homebrew/bin/git version
+2026-12-19T16:17:30.2522160Z git version 2.56.1
+2026-12-19T16:17:30.2535610Z ##[endgroup]
+2026-12-19T16:17:30.2543430Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/967bcbc7-bd0b-46de-9f88-e47b745bfab6/.gitconfig'
+2026-12-19T16:17:30.2551970Z Temporarily overriding HOME='/Users/runner/work/_temp/967bcbc7-bd0b-46de-9f88-e47b745bfab6' before making global git config changes
+2026-12-19T16:17:30.2553170Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T16:17:30.2555780Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates
+2026-12-19T16:17:30.2682240Z ##[group]Initializing the repository
+2026-12-19T16:17:30.2688260Z [command]/opt/homebrew/bin/git init /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates
+2026-12-19T16:17:30.2893520Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-19T16:17:30.2894710Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-19T16:17:30.2895510Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-19T16:17:30.2896200Z hint: call:
+2026-12-19T16:17:30.2896650Z hint:
+2026-12-19T16:17:30.2897160Z hint: 	git config --global init.defaultBranch <name>
+2026-12-19T16:17:30.2897740Z hint:
+2026-12-19T16:17:30.2898340Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-19T16:17:30.2899480Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-19T16:17:30.2900200Z hint:
+2026-12-19T16:17:30.2900630Z hint: 	git branch -m <name>
+2026-12-19T16:17:30.2901180Z hint:
+2026-12-19T16:17:30.2901830Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-19T16:17:30.2912740Z Initialized empty Git repository in /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/.git/
+2026-12-19T16:17:30.2916520Z [command]/opt/homebrew/bin/git remote add origin https://github.com/xiayiyuan/UniXNU-socrates
+2026-12-19T16:17:30.3006270Z ##[endgroup]
+2026-12-19T16:17:30.3007090Z ##[group]Disabling automatic garbage collection
+2026-12-19T16:17:30.3009040Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-19T16:17:30.3079890Z ##[endgroup]
+2026-12-19T16:17:30.3080540Z ##[group]Setting up auth
+2026-12-19T16:17:30.3084700Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T16:17:30.3146760Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T16:17:30.4591780Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T16:17:30.4654030Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T16:17:30.5349130Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:17:30.5402720Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T16:17:30.6308480Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T16:17:30.6669040Z ##[endgroup]
+2026-12-19T16:17:30.6670690Z ##[group]Fetching the repository
+2026-12-19T16:17:30.6677750Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4dc8e6f7458ec06a0c3f7a24296930bcdf7eff2d:refs/remotes/origin/main
+2026-12-19T16:17:31.0916990Z From https://github.com/xiayiyuan/UniXNU-socrates
+2026-12-19T16:17:31.0918160Z  * [new ref]         4dc8e6f7458ec06a0c3f7a24296930bcdf7eff2d -> origin/main
+2026-12-19T16:17:31.0920210Z ##[endgroup]
+2026-12-19T16:17:31.0921020Z ##[group]Determining the checkout info
+2026-12-19T16:17:31.0921910Z ##[endgroup]
+2026-12-19T16:17:31.0925110Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-19T16:17:31.1020380Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-19T16:17:31.1083070Z ##[group]Checking out the ref
+2026-12-19T16:17:31.1085150Z [command]/opt/homebrew/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-19T16:17:31.1284860Z Switched to a new branch 'main'
+2026-12-19T16:17:31.1291060Z branch 'main' set up to track 'origin/main'.
+2026-12-19T16:17:31.1295400Z ##[endgroup]
+2026-12-19T16:17:31.1379150Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-19T16:17:31.1442020Z 4dc8e6f7458ec06a0c3f7a24296930bcdf7eff2d

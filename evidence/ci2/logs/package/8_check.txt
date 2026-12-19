@@ -1,0 +1,7 @@
+﻿2026-12-19T16:22:20.1947800Z ##[group]Run bash scripts/package.sh --check --no-deps --os "$OS_PROFILE" 2>&1 | tail -100
+2026-12-19T16:22:20.1948930Z [36;1mbash scripts/package.sh --check --no-deps --os "$OS_PROFILE" 2>&1 | tail -100[0m
+2026-12-19T16:22:20.3053880Z shell: /bin/bash -e {0}
+2026-12-19T16:22:20.3054190Z env:
+2026-12-19T16:22:20.3054550Z   OS_PROFILE: ios-27.0.1-24A446-v57ap
+2026-12-19T16:22:20.3054800Z ##[endgroup]
+2026-12-19T16:22:20.5043500Z unixnu: /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates is an EXAMPLE device repository (example = true in board.toml); copy it and fill in a real board

@@ -1,0 +1,17 @@
+﻿2026-12-19T16:21:43.3291730Z ##[group]Run # UnixNU discovers OS profiles under UniXNU/profiles/os; the device repo
+2026-12-19T16:21:43.3292290Z [36;1m# UnixNU discovers OS profiles under UniXNU/profiles/os; the device repo[0m
+2026-12-19T16:21:43.3292790Z [36;1m# carries the fuxi-derived v57ap profile and has to publish it there.[0m
+2026-12-19T16:21:43.3293230Z [36;1mln -sfn "$GITHUB_WORKSPACE/UniXNU-socrates/os-profiles/$OS_PROFILE" \[0m
+2026-12-19T16:21:43.3293680Z [36;1m        "UniXNU/profiles/os/$OS_PROFILE"[0m
+2026-12-19T16:21:43.3294020Z [36;1mchmod +x UniXNU-socrates/scripts/package.sh[0m
+2026-12-19T16:21:43.3294400Z [36;1mls -l UniXNU/profiles/os | tail -8[0m
+2026-12-19T16:21:43.4832060Z shell: /bin/bash -e {0}
+2026-12-19T16:21:43.4832440Z env:
+2026-12-19T16:21:43.4832650Z   OS_PROFILE: ios-27.0.1-24A446-v57ap
+2026-12-19T16:21:43.4832960Z ##[endgroup]
+2026-12-19T16:21:43.5634220Z total 0
+2026-12-19T16:21:43.5635590Z lrwxr-xr-x  1 runner  staff  102 Dec 19 16:21 ios-27.0.1-24A446-v57ap -> /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/os-profiles/ios-27.0.1-24A446-v57ap
+2026-12-19T16:21:43.5637620Z drwxr-xr-x  5 runner  staff  160 Dec 19 16:17 ipados-17.7.11-21H461
+2026-12-19T16:21:43.5638730Z drwxr-xr-x  5 runner  staff  160 Dec 19 16:17 ipados-26.5.2-23F84
+2026-12-19T16:21:43.5639580Z drwxr-xr-x  6 runner  staff  192 Dec 19 16:17 ipados-27.0.1-24A446
+2026-12-19T16:21:43.5640090Z drwxr-xr-x  5 runner  staff  160 Dec 19 16:17 macos-27.3-26C5035r

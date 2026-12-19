@@ -1,0 +1,48 @@
+﻿2026-12-19T16:21:43.5693240Z ##[group]Run python3 ../UniXNU/unixnu fetch -D . --os "$OS_PROFILE" 2>&1 | tail -40
+2026-12-19T16:21:43.5693820Z [36;1mpython3 ../UniXNU/unixnu fetch -D . --os "$OS_PROFILE" 2>&1 | tail -40[0m
+2026-12-19T16:21:43.5694610Z [36;1mpython3 ../UniXNU/unixnu status -D . 2>&1 | tail -50 || true[0m
+2026-12-19T16:21:43.5734380Z shell: /bin/bash -e {0}
+2026-12-19T16:21:43.5734590Z env:
+2026-12-19T16:21:43.5734800Z   OS_PROFILE: ios-27.0.1-24A446-v57ap
+2026-12-19T16:21:43.5735130Z ##[endgroup]
+2026-12-19T16:22:19.4072320Z Submodule 'BaseTools/Source/C/BrotliCompress/brotli' (https://github.com/google/brotli) registered for path 'BaseTools/Source/C/BrotliCompress/brotli'
+2026-12-19T16:22:19.4074450Z Submodule 'MdeModulePkg/Library/BrotliCustomDecompressLib/brotli' (https://github.com/google/brotli) registered for path 'MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'
+2026-12-19T16:22:19.4075580Z Submodule 'MdePkg/Library/BaseFdtLib/libfdt' (https://github.com/devicetree-org/pylibfdt.git) registered for path 'MdePkg/Library/BaseFdtLib/libfdt'
+2026-12-19T16:22:19.4077540Z Submodule 'MdePkg/Library/MipiSysTLib/mipisyst' (https://github.com/MIPI-Alliance/public-mipi-sys-t.git) registered for path 'MdePkg/Library/MipiSysTLib/mipisyst'
+2026-12-19T16:22:19.4078940Z Submodule 'SecurityPkg/DeviceSecurity/SpdmLib/libspdm' (https://github.com/DMTF/libspdm.git) registered for path 'SecurityPkg/DeviceSecurity/SpdmLib/libspdm'
+2026-12-19T16:22:19.4079950Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/feeds/mu_basecore-8f10084c/BaseTools/Source/C/BrotliCompress/brotli'...
+2026-12-19T16:22:19.4081040Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/feeds/mu_basecore-8f10084c/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'...
+2026-12-19T16:22:19.4082070Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/BaseFdtLib/libfdt'...
+2026-12-19T16:22:19.4082970Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/MipiSysTLib/mipisyst'...
+2026-12-19T16:22:19.4084050Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm'...
+2026-12-19T16:22:19.4084830Z From https://github.com/google/brotli
+2026-12-19T16:22:19.4085240Z  * branch            e230f474b87134e8c6c85b630084c612057f253e -> FETCH_HEAD
+2026-12-19T16:22:19.4085790Z Submodule path 'BaseTools/Source/C/BrotliCompress/brotli': checked out 'e230f474b87134e8c6c85b630084c612057f253e'
+2026-12-19T16:22:19.4086340Z From https://github.com/google/brotli
+2026-12-19T16:22:19.4086730Z  * branch            e230f474b87134e8c6c85b630084c612057f253e -> FETCH_HEAD
+2026-12-19T16:22:19.4087460Z Submodule path 'MdeModulePkg/Library/BrotliCustomDecompressLib/brotli': checked out 'e230f474b87134e8c6c85b630084c612057f253e'
+2026-12-19T16:22:19.4088090Z From https://github.com/devicetree-org/pylibfdt
+2026-12-19T16:22:19.4088460Z  * branch            cfff805481bdea27f900c32698171286542b8d3c -> FETCH_HEAD
+2026-12-19T16:22:19.4089170Z Submodule path 'MdePkg/Library/BaseFdtLib/libfdt': checked out 'cfff805481bdea27f900c32698171286542b8d3c'
+2026-12-19T16:22:19.4089690Z From https://github.com/MIPI-Alliance/public-mipi-sys-t
+2026-12-19T16:22:19.4090130Z  * branch            370b5944c046bab043dd8b133727b2135af7747a -> FETCH_HEAD
+2026-12-19T16:22:19.4090730Z Submodule path 'MdePkg/Library/MipiSysTLib/mipisyst': checked out '370b5944c046bab043dd8b133727b2135af7747a'
+2026-12-19T16:22:19.4091360Z From https://github.com/DMTF/libspdm
+2026-12-19T16:22:19.4091790Z  * branch            f55cf6d48ec69b4ac60a63903e9c6a2cb0fd155d -> FETCH_HEAD
+2026-12-19T16:22:19.4092510Z Submodule path 'SecurityPkg/DeviceSecurity/SpdmLib/libspdm': checked out 'f55cf6d48ec69b4ac60a63903e9c6a2cb0fd155d'
+2026-12-19T16:22:19.4093270Z == fetch https://github.com/apple-oss-distributions/libpthread.git 1f4f5265b319
+2026-12-19T16:22:19.4096030Z + git -C /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/feeds/libpthread-4ff01b57 fetch -q --depth 1 origin 1f4f5265b319111142f1bf3a27d4484ef5a98314
+2026-12-19T16:22:19.4100900Z == fetch https://github.com/ONLYA/corecrypto-2023.git 11fba65b12d8
+2026-12-19T16:22:19.4102410Z + git -C /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/feeds/corecrypto-2023-c0651bae fetch -q --depth 1 origin 11fba65b12d8830630e248dfa8344caf8b065f26
+2026-12-19T16:22:19.4103510Z == fetch https://github.com/apple-oss-distributions/IOStorageFamily.git 7edb88fbae29
+2026-12-19T16:22:19.4104460Z + git -C /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/feeds/IOStorageFamily-a4f5240a fetch -q --depth 1 origin 7edb88fbae296fb7c8ce2f64e115e116e566d51c
+2026-12-19T16:22:19.4105320Z == fetch https://github.com/apple-oss-distributions/IOHIDFamily.git e31e90a24c27
+2026-12-19T16:22:19.4106210Z + git -C /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/feeds/IOHIDFamily-f53ac321 fetch -q --depth 1 origin e31e90a24c27ad6cbe981650d12a1a4124065b03
+2026-12-19T16:22:19.4107820Z == fetch https://github.com/ljhhkx529/QcomXnuUsbDebug.git de6d7548cf85
+2026-12-19T16:22:19.4109040Z + git -C /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/feeds/QcomXnuUsbDebug-3ce40dbb fetch -q --depth 1 origin de6d7548cf85f7c4f10eee3d6936790eb30bf97d
+2026-12-19T16:22:19.4109850Z == fetch https://github.com/UniXNU/ShengHidInput.git d28309218dc1
+2026-12-19T16:22:19.4110740Z + git -C /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/feeds/ShengHidInput-8dff1684 fetch -q --depth 1 origin d28309218dc11839d1478d384dcc5bdfc5d3563c
+2026-12-19T16:22:19.4111410Z == fetch https://github.com/UniXNU/ShengUfs.git 31f953f472bc
+2026-12-19T16:22:19.4112210Z + git -C /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/feeds/ShengUfs-4640c19d fetch -q --depth 1 origin 31f953f472bc6c06a0483585583283a7fb3ff2ce
+2026-12-19T16:22:19.4113070Z == wrote /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/unixnu.lock
+2026-12-19T16:22:20.1798310Z unixnu: /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/series:1: patch missing: /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/﻿# Board patch paths, one per line in application order.
