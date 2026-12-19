@@ -1,0 +1,5 @@
+﻿2026-12-19T16:14:05.7664040Z ##[group]Run scripts/package.sh --os "ios-27.0.1-24A446-v57ap" --uefi ../uefi-socrates 2>&1 | tail -150
+2026-12-19T16:14:05.7664690Z [36;1mscripts/package.sh --os "ios-27.0.1-24A446-v57ap" --uefi ../uefi-socrates 2>&1 | tail -150[0m
+2026-12-19T16:14:05.7758900Z shell: /bin/bash -e {0}
+2026-12-19T16:14:05.7759180Z ##[endgroup]
+2026-12-19T16:14:05.8396500Z /Users/runner/work/_temp/054ea355-2fc1-4579-9203-1c3f2da7659d.sh: line 1: scripts/package.sh: Permission denied

@@ -1,0 +1,676 @@
+﻿2026-12-19T16:08:59.6148890Z ##[group]Run actions/checkout@v4
+2026-12-19T16:08:59.6149100Z with:
+2026-12-19T16:08:59.6149240Z   repository: Mrioosts/uefi-fuxi
+2026-12-19T16:08:59.6149430Z   path: uefi-socrates
+2026-12-19T16:08:59.6149580Z   submodules: recursive
+2026-12-19T16:08:59.6151660Z   token: ***
+2026-12-19T16:08:59.6151800Z   ssh-strict: true
+2026-12-19T16:08:59.6151940Z   ssh-user: git
+2026-12-19T16:08:59.6152090Z   persist-credentials: true
+2026-12-19T16:08:59.6152250Z   clean: true
+2026-12-19T16:08:59.6152400Z   sparse-checkout-cone-mode: true
+2026-12-19T16:08:59.6152580Z   fetch-depth: 1
+2026-12-19T16:08:59.6152720Z   fetch-tags: false
+2026-12-19T16:08:59.6152860Z   show-progress: true
+2026-12-19T16:08:59.6153010Z   lfs: false
+2026-12-19T16:08:59.6153150Z   set-safe-directory: true
+2026-12-19T16:08:59.6153330Z   allow-unsafe-pr-checkout: false
+2026-12-19T16:08:59.6153510Z ##[endgroup]
+2026-12-19T16:08:59.7171710Z Syncing repository: Mrioosts/uefi-fuxi
+2026-12-19T16:08:59.7174060Z ##[group]Getting Git version info
+2026-12-19T16:08:59.7174700Z Working directory is '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates'
+2026-12-19T16:08:59.7207600Z [command]/opt/homebrew/bin/git version
+2026-12-19T16:08:59.7290730Z git version 2.56.1
+2026-12-19T16:08:59.7301040Z ##[endgroup]
+2026-12-19T16:08:59.7309440Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/e5b972bc-eb7b-40ff-9990-bfbd1fe872c1/.gitconfig'
+2026-12-19T16:08:59.7321760Z Temporarily overriding HOME='/Users/runner/work/_temp/e5b972bc-eb7b-40ff-9990-bfbd1fe872c1' before making global git config changes
+2026-12-19T16:08:59.7323460Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T16:08:59.7325030Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates
+2026-12-19T16:08:59.7410250Z ##[group]Initializing the repository
+2026-12-19T16:08:59.7414150Z [command]/opt/homebrew/bin/git init /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates
+2026-12-19T16:08:59.7530520Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-19T16:08:59.7532390Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-19T16:08:59.7532980Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-19T16:08:59.7533470Z hint: call:
+2026-12-19T16:08:59.7533690Z hint:
+2026-12-19T16:08:59.7578290Z hint: 	git config --global init.defaultBranch <name>
+2026-12-19T16:08:59.7578710Z hint:
+2026-12-19T16:08:59.7578940Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-19T16:08:59.7579360Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-19T16:08:59.7579660Z hint:
+2026-12-19T16:08:59.7579800Z hint: 	git branch -m <name>
+2026-12-19T16:08:59.7579960Z hint:
+2026-12-19T16:08:59.7580230Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-19T16:08:59.7580740Z Initialized empty Git repository in /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/
+2026-12-19T16:08:59.7582940Z [command]/opt/homebrew/bin/git remote add origin https://github.com/Mrioosts/uefi-fuxi
+2026-12-19T16:08:59.7624740Z ##[endgroup]
+2026-12-19T16:08:59.7625550Z ##[group]Disabling automatic garbage collection
+2026-12-19T16:08:59.7627100Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-19T16:08:59.7698420Z ##[endgroup]
+2026-12-19T16:08:59.7699220Z ##[group]Setting up auth
+2026-12-19T16:08:59.7702860Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T16:08:59.7780750Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T16:08:59.8789510Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T16:08:59.8862600Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T16:08:59.9778320Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:08:59.9850040Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T16:09:00.0915640Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T16:09:00.1008030Z ##[endgroup]
+2026-12-19T16:09:00.1010170Z ##[group]Determining the default branch
+2026-12-19T16:09:00.1010850Z Retrieving the default branch name
+2026-12-19T16:09:00.5731670Z Default branch 'main'
+2026-12-19T16:09:00.5735710Z ##[endgroup]
+2026-12-19T16:09:00.5739990Z ##[group]Fetching the repository
+2026-12-19T16:09:00.5769910Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+2026-12-19T16:09:03.3644320Z From https://github.com/Mrioosts/uefi-fuxi
+2026-12-19T16:09:03.3644840Z  * [new branch]      main       -> origin/main
+2026-12-19T16:09:03.3649680Z ##[endgroup]
+2026-12-19T16:09:03.3650050Z ##[group]Determining the checkout info
+2026-12-19T16:09:03.3652140Z ##[endgroup]
+2026-12-19T16:09:03.3656690Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-19T16:09:03.3750470Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-19T16:09:03.3822060Z ##[group]Checking out the ref
+2026-12-19T16:09:03.3825870Z [command]/opt/homebrew/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-19T16:09:04.1790720Z Switched to a new branch 'main'
+2026-12-19T16:09:04.1792250Z branch 'main' set up to track 'origin/main'.
+2026-12-19T16:09:04.1849060Z ##[endgroup]
+2026-12-19T16:09:04.1849570Z ##[group]Setting up auth for fetching submodules
+2026-12-19T16:09:04.1850380Z [command]/opt/homebrew/bin/git config --global http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T16:09:04.1960250Z [command]/opt/homebrew/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2026-12-19T16:09:04.2050650Z [command]/opt/homebrew/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2026-12-19T16:09:04.2133920Z [command]/opt/homebrew/bin/git config --global --add url.https://github.com/.insteadOf org-201697007@github.com:
+2026-12-19T16:09:04.2214270Z ##[endgroup]
+2026-12-19T16:09:04.2214800Z ##[group]Fetching submodules
+2026-12-19T16:09:04.2217410Z [command]/opt/homebrew/bin/git submodule sync --recursive
+2026-12-19T16:09:04.4814030Z [command]/opt/homebrew/bin/git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+2026-12-19T16:09:04.5840360Z Submodule 'Binaries' (https://github.com/Project-Silicium/Device-Binaries.git) registered for path 'Binaries'
+2026-12-19T16:09:04.5849460Z Submodule 'Common/Mu' (https://github.com/microsoft/mu_plus.git) registered for path 'Common/Mu'
+2026-12-19T16:09:04.5855180Z Submodule 'Common/Mu_OEM_Sample' (https://github.com/microsoft/mu_oem_sample.git) registered for path 'Common/Mu_OEM_Sample'
+2026-12-19T16:09:04.5879080Z Submodule 'Mu_Basecore' (https://github.com/microsoft/mu_basecore.git) registered for path 'Mu_Basecore'
+2026-12-19T16:09:04.5880770Z Submodule 'Silicium-ACPI' (https://github.com/Project-Silicium/Silicium-ACPI.git) registered for path 'Silicium-ACPI'
+2026-12-19T16:09:04.5882200Z Submodule 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl' (https://github.com/openssl/openssl.git) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl'
+2026-12-19T16:09:04.6019500Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Binaries'...
+2026-12-19T16:09:17.5365050Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Common/Mu'...
+2026-12-19T16:09:18.7848970Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Common/Mu_OEM_Sample'...
+2026-12-19T16:09:19.6508190Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore'...
+2026-12-19T16:09:24.0951570Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicium-ACPI'...
+2026-12-19T16:09:25.2499750Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl'...
+2026-12-19T16:09:35.0269290Z From https://github.com/Project-Silicium/Device-Binaries
+2026-12-19T16:09:35.0269870Z  * branch              a1501e0c2e642d6ac0d8f52c85af2a67b75a7799 -> FETCH_HEAD
+2026-12-19T16:09:39.2700400Z Submodule path 'Binaries': checked out 'a1501e0c2e642d6ac0d8f52c85af2a67b75a7799'
+2026-12-19T16:09:40.6111880Z From https://github.com/microsoft/mu_plus
+2026-12-19T16:09:40.6112400Z  * branch            b8d46c71610318e36a661819e1e3c0b8bdda413a -> FETCH_HEAD
+2026-12-19T16:09:40.8010380Z Submodule path 'Common/Mu': checked out 'b8d46c71610318e36a661819e1e3c0b8bdda413a'
+2026-12-19T16:09:42.1415070Z From https://github.com/microsoft/mu_oem_sample
+2026-12-19T16:09:42.1415730Z  * branch            b70b4b7bb02c43bf9db2172dfb3ed0457e2361d6 -> FETCH_HEAD
+2026-12-19T16:09:42.1820940Z Submodule path 'Common/Mu_OEM_Sample': checked out 'b70b4b7bb02c43bf9db2172dfb3ed0457e2361d6'
+2026-12-19T16:09:44.2347510Z From https://github.com/microsoft/mu_basecore
+2026-12-19T16:09:44.2348880Z  * branch            cfb93724a06ff86ff5ba971413368a7809ee42a5 -> FETCH_HEAD
+2026-12-19T16:09:45.6398890Z Submodule path 'Mu_Basecore': checked out 'cfb93724a06ff86ff5ba971413368a7809ee42a5'
+2026-12-19T16:09:45.6491110Z Submodule 'BaseTools/Source/C/BrotliCompress/brotli' (https://github.com/google/brotli) registered for path 'Mu_Basecore/BaseTools/Source/C/BrotliCompress/brotli'
+2026-12-19T16:09:45.6499810Z Submodule 'MdeModulePkg/Library/BrotliCustomDecompressLib/brotli' (https://github.com/google/brotli) registered for path 'Mu_Basecore/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'
+2026-12-19T16:09:45.6515560Z Submodule 'MdeModulePkg/Universal/RegularExpressionDxe/oniguruma' (https://github.com/kkos/oniguruma) registered for path 'Mu_Basecore/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma'
+2026-12-19T16:09:45.6522130Z Submodule 'MdePkg/Library/BaseFdtLib/libfdt' (https://github.com/devicetree-org/pylibfdt.git) registered for path 'Mu_Basecore/MdePkg/Library/BaseFdtLib/libfdt'
+2026-12-19T16:09:45.6530290Z Submodule 'MdePkg/Library/MipiSysTLib/mipisyst' (https://github.com/MIPI-Alliance/public-mipi-sys-t.git) registered for path 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst'
+2026-12-19T16:09:45.6535960Z Submodule 'SecurityPkg/DeviceSecurity/SpdmLib/libspdm' (https://github.com/DMTF/libspdm.git) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm'
+2026-12-19T16:09:45.6541890Z Submodule 'UnitTestFrameworkPkg/Library/CmockaLib/cmocka' (https://github.com/tianocore/edk2-cmocka.git) registered for path 'Mu_Basecore/UnitTestFrameworkPkg/Library/CmockaLib/cmocka'
+2026-12-19T16:09:45.6547280Z Submodule 'UnitTestFrameworkPkg/Library/GoogleTestLib/googletest' (https://github.com/google/googletest.git) registered for path 'Mu_Basecore/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest'
+2026-12-19T16:09:45.6556550Z Submodule 'UnitTestFrameworkPkg/Library/SubhookLib/subhook' (https://github.com/tianocore/edk2-subhook.git) registered for path 'Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook'
+2026-12-19T16:09:45.6701820Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/BaseTools/Source/C/BrotliCompress/brotli'...
+2026-12-19T16:09:47.2878010Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'...
+2026-12-19T16:09:48.8521640Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma'...
+2026-12-19T16:09:49.7327210Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/MdePkg/Library/BaseFdtLib/libfdt'...
+2026-12-19T16:09:50.4148650Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst'...
+2026-12-19T16:09:51.2064310Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm'...
+2026-12-19T16:09:54.1254830Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/UnitTestFrameworkPkg/Library/CmockaLib/cmocka'...
+2026-12-19T16:09:54.7132800Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest'...
+2026-12-19T16:09:55.6443530Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook'...
+2026-12-19T16:09:57.6557290Z From https://github.com/google/brotli
+2026-12-19T16:09:57.6557830Z  * branch            e230f474b87134e8c6c85b630084c612057f253e -> FETCH_HEAD
+2026-12-19T16:09:57.8895930Z Submodule path 'Mu_Basecore/BaseTools/Source/C/BrotliCompress/brotli': checked out 'e230f474b87134e8c6c85b630084c612057f253e'
+2026-12-19T16:09:59.3682950Z From https://github.com/google/brotli
+2026-12-19T16:09:59.3684660Z  * branch            e230f474b87134e8c6c85b630084c612057f253e -> FETCH_HEAD
+2026-12-19T16:10:00.6145780Z Submodule path 'Mu_Basecore/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli': checked out 'e230f474b87134e8c6c85b630084c612057f253e'
+2026-12-19T16:10:02.4177400Z From https://github.com/kkos/oniguruma
+2026-12-19T16:10:02.4282490Z  * branch            4ef89209a239c1aea328cf13c05a2807e5c146d1 -> FETCH_HEAD
+2026-12-19T16:10:02.5652480Z Submodule path 'Mu_Basecore/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma': checked out '4ef89209a239c1aea328cf13c05a2807e5c146d1'
+2026-12-19T16:10:04.0557640Z From https://github.com/devicetree-org/pylibfdt
+2026-12-19T16:10:04.0662600Z  * branch            cfff805481bdea27f900c32698171286542b8d3c -> FETCH_HEAD
+2026-12-19T16:10:04.1054840Z Submodule path 'Mu_Basecore/MdePkg/Library/BaseFdtLib/libfdt': checked out 'cfff805481bdea27f900c32698171286542b8d3c'
+2026-12-19T16:10:05.2634670Z From https://github.com/MIPI-Alliance/public-mipi-sys-t
+2026-12-19T16:10:05.2635910Z  * branch            370b5944c046bab043dd8b133727b2135af7747a -> FETCH_HEAD
+2026-12-19T16:10:05.3352660Z Submodule path 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst': checked out '370b5944c046bab043dd8b133727b2135af7747a'
+2026-12-19T16:10:05.3431480Z Submodule 'external/googletest' (https://github.com/google/googletest.git) registered for path 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/googletest'
+2026-12-19T16:10:05.3435610Z Submodule 'external/pugixml' (https://github.com/zeux/pugixml.git) registered for path 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/pugixml'
+2026-12-19T16:10:05.3585660Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/googletest'...
+2026-12-19T16:10:06.2739270Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/pugixml'...
+2026-12-19T16:10:08.7403120Z From https://github.com/google/googletest
+2026-12-19T16:10:08.7432640Z  * branch            a6f06bf2fd3b832822cd4e9e554b7d47f32ec084 -> FETCH_HEAD
+2026-12-19T16:10:08.8162530Z Submodule path 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/googletest': checked out 'a6f06bf2fd3b832822cd4e9e554b7d47f32ec084'
+2026-12-19T16:10:10.1445990Z From https://github.com/zeux/pugixml
+2026-12-19T16:10:10.1446670Z  * branch            c53fdab93af76106b963216d85897614b996f8b6 -> FETCH_HEAD
+2026-12-19T16:10:10.2118880Z Submodule path 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/pugixml': checked out 'c53fdab93af76106b963216d85897614b996f8b6'
+2026-12-19T16:10:12.2787300Z From https://github.com/DMTF/libspdm
+2026-12-19T16:10:12.2787970Z  * branch            f55cf6d48ec69b4ac60a63903e9c6a2cb0fd155d -> FETCH_HEAD
+2026-12-19T16:10:12.6747580Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm': checked out 'f55cf6d48ec69b4ac60a63903e9c6a2cb0fd155d'
+2026-12-19T16:10:12.6906820Z Submodule 'os_stub/mbedtlslib/mbedtls' (https://github.com/Mbed-TLS/mbedtls) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls'
+2026-12-19T16:10:12.6917670Z Submodule 'os_stub/openssllib/openssl' (https://github.com/openssl/openssl) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl'
+2026-12-19T16:10:12.6921110Z Submodule 'unit_test/cmockalib/cmocka' (https://gitlab.com/cmocka/cmocka.git) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/unit_test/cmockalib/cmocka'
+2026-12-19T16:10:12.7094740Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls'...
+2026-12-19T16:10:13.6151400Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl'...
+2026-12-19T16:10:20.8552870Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/unit_test/cmockalib/cmocka'...
+2026-12-19T16:10:23.5172480Z From https://github.com/Mbed-TLS/mbedtls
+2026-12-19T16:10:23.5174240Z  * branch            107ea89daaefb9867ea9121002fbbdf926780e98 -> FETCH_HEAD
+2026-12-19T16:10:23.8003980Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls': checked out '107ea89daaefb9867ea9121002fbbdf926780e98'
+2026-12-19T16:10:23.8124030Z Submodule 'framework' (https://github.com/Mbed-TLS/mbedtls-framework) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls/framework'
+2026-12-19T16:10:23.8286480Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls/framework'...
+2026-12-19T16:10:26.0598920Z From https://github.com/Mbed-TLS/mbedtls-framework
+2026-12-19T16:10:26.0603340Z  * branch            94599c0e3b5036e086446a51a3f79640f70f22f6 -> FETCH_HEAD
+2026-12-19T16:10:26.2570470Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls/framework': checked out '94599c0e3b5036e086446a51a3f79640f70f22f6'
+2026-12-19T16:10:34.6845050Z From https://github.com/openssl/openssl
+2026-12-19T16:10:34.6845640Z  * branch            aea7aaf2abb04789f5868cbabec406ea43aa84bf -> FETCH_HEAD
+2026-12-19T16:10:36.3511720Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl': checked out 'aea7aaf2abb04789f5868cbabec406ea43aa84bf'
+2026-12-19T16:10:36.3603060Z Submodule 'cloudflare-quiche' (https://github.com/cloudflare/quiche) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche'
+2026-12-19T16:10:36.3607690Z Submodule 'fuzz/corpora' (https://github.com/openssl/fuzz-corpora) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/fuzz/corpora'
+2026-12-19T16:10:36.3615900Z Submodule 'gost-engine' (https://github.com/gost-engine/engine) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine'
+2026-12-19T16:10:36.3624680Z Submodule 'krb5' (https://github.com/krb5/krb5) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/krb5'
+2026-12-19T16:10:36.3631550Z Submodule 'oqs-provider' (https://github.com/open-quantum-safe/oqs-provider.git) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/oqs-provider'
+2026-12-19T16:10:36.3646830Z Submodule 'pkcs11-provider' (https://github.com/latchset/pkcs11-provider.git) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider'
+2026-12-19T16:10:36.3648500Z Submodule 'pyca.cryptography' (https://github.com/pyca/cryptography.git) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pyca-cryptography'
+2026-12-19T16:10:36.3653270Z Submodule 'python-ecdsa' (https://github.com/tlsfuzzer/python-ecdsa) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/python-ecdsa'
+2026-12-19T16:10:36.3657950Z Submodule 'tlsfuzzer' (https://github.com/tlsfuzzer/tlsfuzzer) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlsfuzzer'
+2026-12-19T16:10:36.3665960Z Submodule 'tlslite-ng' (https://github.com/tlsfuzzer/tlslite-ng) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlslite-ng'
+2026-12-19T16:10:36.3673970Z Submodule 'wycheproof' (https://github.com/google/wycheproof) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/wycheproof'
+2026-12-19T16:10:36.3825600Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche'...
+2026-12-19T16:10:37.5083310Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/fuzz/corpora'...
+2026-12-19T16:10:38.9248840Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine'...
+2026-12-19T16:10:40.1614960Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/krb5'...
+2026-12-19T16:10:41.8058970Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/oqs-provider'...
+2026-12-19T16:10:42.6628800Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider'...
+2026-12-19T16:10:43.6179060Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pyca-cryptography'...
+2026-12-19T16:10:45.6999340Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/python-ecdsa'...
+2026-12-19T16:10:46.7489670Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlsfuzzer'...
+2026-12-19T16:10:47.9268390Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlslite-ng'...
+2026-12-19T16:10:48.8574420Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/wycheproof'...
+2026-12-19T16:10:54.8461980Z From https://github.com/cloudflare/quiche
+2026-12-19T16:10:54.8462650Z  * branch            7ab6a55cfe471267d61e4d28ba43d41defcd87e0 -> FETCH_HEAD
+2026-12-19T16:10:55.5246840Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche': checked out '7ab6a55cfe471267d61e4d28ba43d41defcd87e0'
+2026-12-19T16:10:55.5318590Z Submodule 'boringssl' (https://github.com/google/boringssl.git) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:10:55.5445770Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche/quiche/deps/boringssl'...
+2026-12-19T16:11:05.7065800Z From https://github.com/google/boringssl
+2026-12-19T16:11:05.7074310Z  * branch            f1c75347daa2ea81a941e953f2263e0a4d970c8d -> FETCH_HEAD
+2026-12-19T16:11:07.6304140Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche/quiche/deps/boringssl': checked out 'f1c75347daa2ea81a941e953f2263e0a4d970c8d'
+2026-12-19T16:11:08.9682620Z From https://github.com/openssl/fuzz-corpora
+2026-12-19T16:11:08.9687690Z  * branch              ce771805c094d098c25a218bc8e9f7344eccbc5a -> FETCH_HEAD
+2026-12-19T16:11:11.1671200Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/fuzz/corpora': checked out 'ce771805c094d098c25a218bc8e9f7344eccbc5a'
+2026-12-19T16:11:12.6913950Z From https://github.com/gost-engine/engine
+2026-12-19T16:11:12.6915660Z  * branch            74b1f4fddbc2d6de969815b1992ddc1ae7c643fe -> FETCH_HEAD
+2026-12-19T16:11:12.7921350Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine': checked out '74b1f4fddbc2d6de969815b1992ddc1ae7c643fe'
+2026-12-19T16:11:12.7994430Z Submodule 'libprov' (https://github.com/provider-corner/libprov.git) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine/libprov'
+2026-12-19T16:11:12.8124440Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine/libprov'...
+2026-12-19T16:11:14.5089580Z From https://github.com/provider-corner/libprov
+2026-12-19T16:11:14.5090200Z  * branch            0b445c73ae1e87577430c6884cdeeca1afa36dbd -> FETCH_HEAD
+2026-12-19T16:11:14.5289480Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine/libprov': checked out '0b445c73ae1e87577430c6884cdeeca1afa36dbd'
+2026-12-19T16:11:16.4325350Z From https://github.com/krb5/krb5
+2026-12-19T16:11:16.4326770Z  * branch            784c38f50e70a739400cdd3f2620bac2e2788e6c -> FETCH_HEAD
+2026-12-19T16:11:16.9375390Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/krb5': checked out '784c38f50e70a739400cdd3f2620bac2e2788e6c'
+2026-12-19T16:11:18.3817080Z From https://github.com/open-quantum-safe/oqs-provider
+2026-12-19T16:11:18.3819160Z  * branch            7bc597c04b534ddea9b6654481deb31ded8e1bbc -> FETCH_HEAD
+2026-12-19T16:11:18.4204970Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/oqs-provider': checked out '7bc597c04b534ddea9b6654481deb31ded8e1bbc'
+2026-12-19T16:11:20.0680510Z From https://github.com/latchset/pkcs11-provider
+2026-12-19T16:11:20.0800840Z  * branch            898b1079d95453dc5d0f378dd15a75b99252caf3 -> FETCH_HEAD
+2026-12-19T16:11:20.1050070Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider': checked out '898b1079d95453dc5d0f378dd15a75b99252caf3'
+2026-12-19T16:11:20.1128520Z Submodule 'python-ecdsa' (https://github.com/tlsfuzzer/python-ecdsa.git) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:11:20.1145600Z Submodule 'tlsfuzzer' (https://github.com/tlsfuzzer/tlsfuzzer.git) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:11:20.1148910Z Submodule 'tlslite-ng' (https://github.com/tlsfuzzer/tlslite-ng.git) registered for path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:11:20.1265250Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/python-ecdsa'...
+2026-12-19T16:11:20.8912940Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlsfuzzer'...
+2026-12-19T16:11:22.1405860Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlslite-ng'...
+2026-12-19T16:11:24.3748790Z From https://github.com/tlsfuzzer/python-ecdsa
+2026-12-19T16:11:24.3749270Z  * branch            ea9666903c109a8e88a37eb1c60d4e98f01f0299 -> FETCH_HEAD
+2026-12-19T16:11:24.4074430Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/python-ecdsa': checked out 'ea9666903c109a8e88a37eb1c60d4e98f01f0299'
+2026-12-19T16:11:25.8482150Z From https://github.com/tlsfuzzer/tlsfuzzer
+2026-12-19T16:11:25.8482710Z  * branch            32fcb0d8e78fd9ffc4568d11ba5916936a46af8c -> FETCH_HEAD
+2026-12-19T16:11:25.9382220Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlsfuzzer': checked out '32fcb0d8e78fd9ffc4568d11ba5916936a46af8c'
+2026-12-19T16:11:27.4765860Z From https://github.com/tlsfuzzer/tlslite-ng
+2026-12-19T16:11:27.4774880Z  * branch            4e16574d7c52f17c81c3f5e0aa547776a67fdf8e -> FETCH_HEAD
+2026-12-19T16:11:27.5483680Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlslite-ng': checked out '4e16574d7c52f17c81c3f5e0aa547776a67fdf8e'
+2026-12-19T16:11:29.3638660Z From https://github.com/pyca/cryptography
+2026-12-19T16:11:29.3639080Z  * branch            7e33b0e7739d633c77b8c478620167f693ed13f4 -> FETCH_HEAD
+2026-12-19T16:11:30.0932110Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pyca-cryptography': checked out '7e33b0e7739d633c77b8c478620167f693ed13f4'
+2026-12-19T16:11:31.4937490Z From https://github.com/tlsfuzzer/python-ecdsa
+2026-12-19T16:11:31.4938490Z  * branch            4096fa01715929e08b97e73f3173aee9d57f2a3f -> FETCH_HEAD
+2026-12-19T16:11:31.6049760Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/python-ecdsa': checked out '4096fa01715929e08b97e73f3173aee9d57f2a3f'
+2026-12-19T16:11:33.1479130Z From https://github.com/tlsfuzzer/tlsfuzzer
+2026-12-19T16:11:33.1479790Z  * branch            61f45d9701294fd87ef92d2a7e3dfb076653a562 -> FETCH_HEAD
+2026-12-19T16:11:33.3032790Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlsfuzzer': checked out '61f45d9701294fd87ef92d2a7e3dfb076653a562'
+2026-12-19T16:11:34.6594700Z From https://github.com/tlsfuzzer/tlslite-ng
+2026-12-19T16:11:34.6595190Z  * branch            77ef321dde1a9e6bcf94d73c80f8789a770d8031 -> FETCH_HEAD
+2026-12-19T16:11:34.7137870Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlslite-ng': checked out '77ef321dde1a9e6bcf94d73c80f8789a770d8031'
+2026-12-19T16:11:36.5668770Z From https://github.com/google/wycheproof
+2026-12-19T16:11:36.5670630Z  * branch            2196000605e45d91097147c9c71f26b72af58003 -> FETCH_HEAD
+2026-12-19T16:11:36.7251290Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/wycheproof': checked out '2196000605e45d91097147c9c71f26b72af58003'
+2026-12-19T16:11:37.8197280Z From https://gitlab.com/cmocka/cmocka
+2026-12-19T16:11:37.8201500Z  * branch            a01cc69ee9536f90e57c61a198f2d1944d3d4313 -> FETCH_HEAD
+2026-12-19T16:11:37.8517800Z Submodule path 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/unit_test/cmockalib/cmocka': checked out 'a01cc69ee9536f90e57c61a198f2d1944d3d4313'
+2026-12-19T16:11:39.2912580Z From https://github.com/tianocore/edk2-cmocka
+2026-12-19T16:11:39.2913290Z  * branch            1cc9cde3448cdd2e000886a26acf1caac2db7cf1 -> FETCH_HEAD
+2026-12-19T16:11:39.3208060Z Submodule path 'Mu_Basecore/UnitTestFrameworkPkg/Library/CmockaLib/cmocka': checked out '1cc9cde3448cdd2e000886a26acf1caac2db7cf1'
+2026-12-19T16:11:40.9395370Z From https://github.com/google/googletest
+2026-12-19T16:11:40.9395800Z  * branch            86add13493e5c881d7e4ba77fb91c1f57752b3a4 -> FETCH_HEAD
+2026-12-19T16:11:41.0159140Z Submodule path 'Mu_Basecore/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest': checked out '86add13493e5c881d7e4ba77fb91c1f57752b3a4'
+2026-12-19T16:11:41.0581460Z Submodule path 'Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook': checked out '83d4e1ebef3588fae48b69a7352cc21801cb70bc'
+2026-12-19T16:11:42.7554550Z From https://github.com/Project-Silicium/Silicium-ACPI
+2026-12-19T16:11:42.7555110Z  * branch            2d465ad77c25de908f0ec7bdfcb57f865b61233c -> FETCH_HEAD
+2026-12-19T16:11:42.8983210Z Submodule path 'Silicium-ACPI': checked out '2d465ad77c25de908f0ec7bdfcb57f865b61233c'
+2026-12-19T16:11:49.4911030Z From https://github.com/openssl/openssl
+2026-12-19T16:11:49.4911750Z  * branch            67b5686b4419b4cb8caa502711c41815f5279751 -> FETCH_HEAD
+2026-12-19T16:11:51.1895850Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl': checked out '67b5686b4419b4cb8caa502711c41815f5279751'
+2026-12-19T16:11:51.2030060Z Submodule 'cloudflare-quiche' (https://github.com/cloudflare/quiche) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche'
+2026-12-19T16:11:51.2035440Z Submodule 'fuzz/corpora' (https://github.com/openssl/fuzz-corpora) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/fuzz/corpora'
+2026-12-19T16:11:51.2040430Z Submodule 'gost-engine' (https://github.com/gost-engine/engine) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine'
+2026-12-19T16:11:51.2049760Z Submodule 'krb5' (https://github.com/krb5/krb5) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/krb5'
+2026-12-19T16:11:51.2054010Z Submodule 'oqs-provider' (https://github.com/open-quantum-safe/oqs-provider.git) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/oqs-provider'
+2026-12-19T16:11:51.2068480Z Submodule 'pkcs11-provider' (https://github.com/latchset/pkcs11-provider.git) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider'
+2026-12-19T16:11:51.2077870Z Submodule 'pyca.cryptography' (https://github.com/pyca/cryptography.git) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pyca-cryptography'
+2026-12-19T16:11:51.2082010Z Submodule 'python-ecdsa' (https://github.com/tlsfuzzer/python-ecdsa) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/python-ecdsa'
+2026-12-19T16:11:51.2089220Z Submodule 'tlsfuzzer' (https://github.com/tlsfuzzer/tlsfuzzer) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlsfuzzer'
+2026-12-19T16:11:51.2093240Z Submodule 'tlslite-ng' (https://github.com/tlsfuzzer/tlslite-ng) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlslite-ng'
+2026-12-19T16:11:51.2095970Z Submodule 'wycheproof' (https://github.com/google/wycheproof) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/wycheproof'
+2026-12-19T16:11:51.2280440Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche'...
+2026-12-19T16:11:52.3544410Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/fuzz/corpora'...
+2026-12-19T16:11:54.0488820Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine'...
+2026-12-19T16:11:55.2618700Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/krb5'...
+2026-12-19T16:11:56.2340250Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/oqs-provider'...
+2026-12-19T16:11:57.0317150Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider'...
+2026-12-19T16:11:57.9612240Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pyca-cryptography'...
+2026-12-19T16:12:00.7264520Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/python-ecdsa'...
+2026-12-19T16:12:01.5590220Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlsfuzzer'...
+2026-12-19T16:12:02.7787400Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlslite-ng'...
+2026-12-19T16:12:03.6843370Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/wycheproof'...
+2026-12-19T16:12:06.7965880Z From https://github.com/cloudflare/quiche
+2026-12-19T16:12:06.7966530Z  * branch            7ab6a55cfe471267d61e4d28ba43d41defcd87e0 -> FETCH_HEAD
+2026-12-19T16:12:07.2702330Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche': checked out '7ab6a55cfe471267d61e4d28ba43d41defcd87e0'
+2026-12-19T16:12:07.2771890Z Submodule 'boringssl' (https://github.com/google/boringssl.git) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:12:07.2896320Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche/quiche/deps/boringssl'...
+2026-12-19T16:12:19.5313420Z From https://github.com/google/boringssl
+2026-12-19T16:12:19.5314650Z  * branch            f1c75347daa2ea81a941e953f2263e0a4d970c8d -> FETCH_HEAD
+2026-12-19T16:12:21.1031410Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche/quiche/deps/boringssl': checked out 'f1c75347daa2ea81a941e953f2263e0a4d970c8d'
+2026-12-19T16:12:22.4887080Z From https://github.com/openssl/fuzz-corpora
+2026-12-19T16:12:22.4888370Z  * branch              ce771805c094d098c25a218bc8e9f7344eccbc5a -> FETCH_HEAD
+2026-12-19T16:12:27.7612060Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/fuzz/corpora': checked out 'ce771805c094d098c25a218bc8e9f7344eccbc5a'
+2026-12-19T16:12:29.3748030Z From https://github.com/gost-engine/engine
+2026-12-19T16:12:29.3749530Z  * branch            74b1f4fddbc2d6de969815b1992ddc1ae7c643fe -> FETCH_HEAD
+2026-12-19T16:12:29.4578950Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine': checked out '74b1f4fddbc2d6de969815b1992ddc1ae7c643fe'
+2026-12-19T16:12:29.4666260Z Submodule 'libprov' (https://github.com/provider-corner/libprov.git) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine/libprov'
+2026-12-19T16:12:29.5011080Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine/libprov'...
+2026-12-19T16:12:31.1921040Z From https://github.com/provider-corner/libprov
+2026-12-19T16:12:31.1922660Z  * branch            0b445c73ae1e87577430c6884cdeeca1afa36dbd -> FETCH_HEAD
+2026-12-19T16:12:31.2131060Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine/libprov': checked out '0b445c73ae1e87577430c6884cdeeca1afa36dbd'
+2026-12-19T16:12:33.0312440Z From https://github.com/krb5/krb5
+2026-12-19T16:12:33.0315320Z  * branch            784c38f50e70a739400cdd3f2620bac2e2788e6c -> FETCH_HEAD
+2026-12-19T16:12:33.5591650Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/krb5': checked out '784c38f50e70a739400cdd3f2620bac2e2788e6c'
+2026-12-19T16:12:35.0283670Z From https://github.com/open-quantum-safe/oqs-provider
+2026-12-19T16:12:35.0284380Z  * branch            7bc597c04b534ddea9b6654481deb31ded8e1bbc -> FETCH_HEAD
+2026-12-19T16:12:35.0684940Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/oqs-provider': checked out '7bc597c04b534ddea9b6654481deb31ded8e1bbc'
+2026-12-19T16:12:36.4837960Z From https://github.com/latchset/pkcs11-provider
+2026-12-19T16:12:36.4838600Z  * branch            663dea335c80bec7fd96d544ff875af08d6461a9 -> FETCH_HEAD
+2026-12-19T16:12:36.5905860Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider': checked out '663dea335c80bec7fd96d544ff875af08d6461a9'
+2026-12-19T16:12:36.5974600Z Submodule 'python-ecdsa' (https://github.com/tlsfuzzer/python-ecdsa.git) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:12:36.5978310Z Submodule 'tlsfuzzer' (https://github.com/tlsfuzzer/tlsfuzzer.git) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:12:36.5985930Z Submodule 'tlslite-ng' (https://github.com/tlsfuzzer/tlslite-ng.git) registered for path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:12:36.6273980Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/python-ecdsa'...
+2026-12-19T16:12:37.7356630Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlsfuzzer'...
+2026-12-19T16:12:39.2380110Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlslite-ng'...
+2026-12-19T16:12:42.1696130Z From https://github.com/tlsfuzzer/python-ecdsa
+2026-12-19T16:12:42.1958490Z  * branch            ea9666903c109a8e88a37eb1c60d4e98f01f0299 -> FETCH_HEAD
+2026-12-19T16:12:42.2759280Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/python-ecdsa': checked out 'ea9666903c109a8e88a37eb1c60d4e98f01f0299'
+2026-12-19T16:12:43.8965430Z From https://github.com/tlsfuzzer/tlsfuzzer
+2026-12-19T16:12:43.8966150Z  * branch            32fcb0d8e78fd9ffc4568d11ba5916936a46af8c -> FETCH_HEAD
+2026-12-19T16:12:44.1113910Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlsfuzzer': checked out '32fcb0d8e78fd9ffc4568d11ba5916936a46af8c'
+2026-12-19T16:12:45.6475890Z From https://github.com/tlsfuzzer/tlslite-ng
+2026-12-19T16:12:45.6476490Z  * branch            4e16574d7c52f17c81c3f5e0aa547776a67fdf8e -> FETCH_HEAD
+2026-12-19T16:12:45.7562070Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlslite-ng': checked out '4e16574d7c52f17c81c3f5e0aa547776a67fdf8e'
+2026-12-19T16:12:47.7236700Z From https://github.com/pyca/cryptography
+2026-12-19T16:12:47.7495050Z  * branch            7e33b0e7739d633c77b8c478620167f693ed13f4 -> FETCH_HEAD
+2026-12-19T16:12:48.8584810Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pyca-cryptography': checked out '7e33b0e7739d633c77b8c478620167f693ed13f4'
+2026-12-19T16:12:51.1388930Z From https://github.com/tlsfuzzer/python-ecdsa
+2026-12-19T16:12:51.1405890Z  * branch            4096fa01715929e08b97e73f3173aee9d57f2a3f -> FETCH_HEAD
+2026-12-19T16:12:51.2185870Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/python-ecdsa': checked out '4096fa01715929e08b97e73f3173aee9d57f2a3f'
+2026-12-19T16:12:52.8983440Z From https://github.com/tlsfuzzer/tlsfuzzer
+2026-12-19T16:12:52.8985390Z  * branch            61f45d9701294fd87ef92d2a7e3dfb076653a562 -> FETCH_HEAD
+2026-12-19T16:12:53.0789970Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlsfuzzer': checked out '61f45d9701294fd87ef92d2a7e3dfb076653a562'
+2026-12-19T16:12:54.4962710Z From https://github.com/tlsfuzzer/tlslite-ng
+2026-12-19T16:12:54.4963940Z  * branch            77ef321dde1a9e6bcf94d73c80f8789a770d8031 -> FETCH_HEAD
+2026-12-19T16:12:54.5880570Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlslite-ng': checked out '77ef321dde1a9e6bcf94d73c80f8789a770d8031'
+2026-12-19T16:12:58.4395820Z From https://github.com/google/wycheproof
+2026-12-19T16:12:58.4397430Z  * branch            2196000605e45d91097147c9c71f26b72af58003 -> FETCH_HEAD
+2026-12-19T16:12:58.6717660Z Submodule path 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/wycheproof': checked out '2196000605e45d91097147c9c71f26b72af58003'
+2026-12-19T16:12:58.7043720Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local gc.auto 0
+2026-12-19T16:12:58.9887120Z Entering 'Binaries'
+2026-12-19T16:12:59.0447480Z Entering 'Common/Mu'
+2026-12-19T16:12:59.0810600Z Entering 'Common/Mu_OEM_Sample'
+2026-12-19T16:12:59.1465610Z Entering 'Mu_Basecore'
+2026-12-19T16:12:59.1843010Z Entering 'Mu_Basecore/BaseTools/Source/C/BrotliCompress/brotli'
+2026-12-19T16:12:59.2231710Z Entering 'Mu_Basecore/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'
+2026-12-19T16:12:59.2611440Z Entering 'Mu_Basecore/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma'
+2026-12-19T16:12:59.2954550Z Entering 'Mu_Basecore/MdePkg/Library/BaseFdtLib/libfdt'
+2026-12-19T16:12:59.3302040Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst'
+2026-12-19T16:12:59.3608800Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/googletest'
+2026-12-19T16:12:59.3890960Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/pugixml'
+2026-12-19T16:12:59.4167850Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm'
+2026-12-19T16:12:59.4475500Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls'
+2026-12-19T16:12:59.4813270Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls/framework'
+2026-12-19T16:12:59.5102140Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl'
+2026-12-19T16:12:59.5418770Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche'
+2026-12-19T16:12:59.5715890Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:12:59.5967630Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/fuzz/corpora'
+2026-12-19T16:12:59.6243860Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine'
+2026-12-19T16:12:59.6585110Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine/libprov'
+2026-12-19T16:12:59.6843300Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/krb5'
+2026-12-19T16:12:59.7062680Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/oqs-provider'
+2026-12-19T16:12:59.7309160Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider'
+2026-12-19T16:12:59.7554270Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:12:59.7804330Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:12:59.8110140Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:12:59.8449670Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pyca-cryptography'
+2026-12-19T16:12:59.8694440Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/python-ecdsa'
+2026-12-19T16:12:59.8988480Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlsfuzzer'
+2026-12-19T16:12:59.9286960Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlslite-ng'
+2026-12-19T16:12:59.9680630Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/wycheproof'
+2026-12-19T16:13:00.0004320Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/unit_test/cmockalib/cmocka'
+2026-12-19T16:13:00.0262040Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/CmockaLib/cmocka'
+2026-12-19T16:13:00.0739290Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest'
+2026-12-19T16:13:00.1100640Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook'
+2026-12-19T16:13:00.1392950Z Entering 'Silicium-ACPI'
+2026-12-19T16:13:00.1710670Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl'
+2026-12-19T16:13:00.1996210Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche'
+2026-12-19T16:13:00.2331030Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:13:00.2606840Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/fuzz/corpora'
+2026-12-19T16:13:00.2964970Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine'
+2026-12-19T16:13:00.3562570Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine/libprov'
+2026-12-19T16:13:00.4291060Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/krb5'
+2026-12-19T16:13:00.4590770Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/oqs-provider'
+2026-12-19T16:13:00.4904990Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider'
+2026-12-19T16:13:00.5221500Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:13:00.5560430Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:13:00.5867390Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:13:00.6185290Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pyca-cryptography'
+2026-12-19T16:13:00.6468150Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/python-ecdsa'
+2026-12-19T16:13:00.6745810Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlsfuzzer'
+2026-12-19T16:13:00.6970150Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlslite-ng'
+2026-12-19T16:13:00.7205290Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/wycheproof'
+2026-12-19T16:13:00.7488270Z ##[endgroup]
+2026-12-19T16:13:00.7489690Z ##[group]Persisting credentials for submodules
+2026-12-19T16:13:00.7509670Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/github\.com\/\.insteadOf' && git config --local --unset-all 'url.https://github.com/.insteadOf' || :"
+2026-12-19T16:13:00.8981300Z Entering 'Binaries'
+2026-12-19T16:13:00.9687150Z Entering 'Common/Mu'
+2026-12-19T16:13:01.0191810Z Entering 'Common/Mu_OEM_Sample'
+2026-12-19T16:13:01.0696950Z Entering 'Mu_Basecore'
+2026-12-19T16:13:01.1204040Z Entering 'Mu_Basecore/BaseTools/Source/C/BrotliCompress/brotli'
+2026-12-19T16:13:01.1704290Z Entering 'Mu_Basecore/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'
+2026-12-19T16:13:01.2107320Z Entering 'Mu_Basecore/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma'
+2026-12-19T16:13:01.2813870Z Entering 'Mu_Basecore/MdePkg/Library/BaseFdtLib/libfdt'
+2026-12-19T16:13:01.3215540Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst'
+2026-12-19T16:13:01.3653640Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/googletest'
+2026-12-19T16:13:01.4159880Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/pugixml'
+2026-12-19T16:13:01.4652400Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm'
+2026-12-19T16:13:01.5162890Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls'
+2026-12-19T16:13:01.5661900Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls/framework'
+2026-12-19T16:13:01.6114010Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl'
+2026-12-19T16:13:01.6607190Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche'
+2026-12-19T16:13:01.8021220Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:13:01.8590570Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/fuzz/corpora'
+2026-12-19T16:13:01.9057060Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine'
+2026-12-19T16:13:01.9549920Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine/libprov'
+2026-12-19T16:13:02.0068970Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/krb5'
+2026-12-19T16:13:02.0656830Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/oqs-provider'
+2026-12-19T16:13:02.1182370Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider'
+2026-12-19T16:13:02.1792490Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:13:02.2304720Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:13:02.2838180Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:13:02.3478620Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pyca-cryptography'
+2026-12-19T16:13:02.4111740Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/python-ecdsa'
+2026-12-19T16:13:02.4716270Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlsfuzzer'
+2026-12-19T16:13:02.5352910Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlslite-ng'
+2026-12-19T16:13:02.5865330Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/wycheproof'
+2026-12-19T16:13:02.6416090Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/unit_test/cmockalib/cmocka'
+2026-12-19T16:13:02.6950290Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/CmockaLib/cmocka'
+2026-12-19T16:13:02.7553520Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest'
+2026-12-19T16:13:02.7926680Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook'
+2026-12-19T16:13:02.8372820Z Entering 'Silicium-ACPI'
+2026-12-19T16:13:02.9593830Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl'
+2026-12-19T16:13:02.9989010Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche'
+2026-12-19T16:13:03.0615020Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:13:03.1179050Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/fuzz/corpora'
+2026-12-19T16:13:03.1686980Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine'
+2026-12-19T16:13:03.2290820Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine/libprov'
+2026-12-19T16:13:03.2744680Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/krb5'
+2026-12-19T16:13:03.3324500Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/oqs-provider'
+2026-12-19T16:13:03.3782370Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider'
+2026-12-19T16:13:03.4171440Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:13:03.4691620Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:13:03.5215500Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:13:03.5661530Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pyca-cryptography'
+2026-12-19T16:13:03.6076950Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/python-ecdsa'
+2026-12-19T16:13:03.6484630Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlsfuzzer'
+2026-12-19T16:13:03.6771050Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlslite-ng'
+2026-12-19T16:13:03.7159580Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/wycheproof'
+2026-12-19T16:13:03.7626130Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local 'http.https://github.com/.extraheader' 'AUTHORIZATION: basic ***' && git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-19T16:13:03.9371060Z Entering 'Binaries'
+2026-12-19T16:13:03.9752460Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Binaries/config	remote.origin.url
+2026-12-19T16:13:03.9901900Z Entering 'Common/Mu'
+2026-12-19T16:13:04.0306290Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Common/Mu/config	remote.origin.url
+2026-12-19T16:13:04.0399210Z Entering 'Common/Mu_OEM_Sample'
+2026-12-19T16:13:04.0771990Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Common/Mu_OEM_Sample/config	remote.origin.url
+2026-12-19T16:13:04.0927670Z Entering 'Mu_Basecore'
+2026-12-19T16:13:04.1272020Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/config	remote.origin.url
+2026-12-19T16:13:04.1375030Z Entering 'Mu_Basecore/BaseTools/Source/C/BrotliCompress/brotli'
+2026-12-19T16:13:04.1751340Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/BaseTools/Source/C/BrotliCompress/brotli/config	remote.origin.url
+2026-12-19T16:13:04.1853870Z Entering 'Mu_Basecore/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'
+2026-12-19T16:13:04.2204090Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/config	remote.origin.url
+2026-12-19T16:13:04.2382810Z Entering 'Mu_Basecore/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma'
+2026-12-19T16:13:04.2732050Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma/config	remote.origin.url
+2026-12-19T16:13:04.2860890Z Entering 'Mu_Basecore/MdePkg/Library/BaseFdtLib/libfdt'
+2026-12-19T16:13:04.3150200Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdePkg/Library/BaseFdtLib/libfdt/config	remote.origin.url
+2026-12-19T16:13:04.3271330Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst'
+2026-12-19T16:13:04.3557000Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdePkg/Library/MipiSysTLib/mipisyst/config	remote.origin.url
+2026-12-19T16:13:04.3656230Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/googletest'
+2026-12-19T16:13:04.3944550Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdePkg/Library/MipiSysTLib/mipisyst/modules/external/googletest/config	remote.origin.url
+2026-12-19T16:13:04.4065500Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/pugixml'
+2026-12-19T16:13:04.4400990Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdePkg/Library/MipiSysTLib/mipisyst/modules/external/pugixml/config	remote.origin.url
+2026-12-19T16:13:04.4499020Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm'
+2026-12-19T16:13:04.4856430Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/config	remote.origin.url
+2026-12-19T16:13:04.4961180Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls'
+2026-12-19T16:13:04.5226450Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/mbedtlslib/mbedtls/config	remote.origin.url
+2026-12-19T16:13:04.5331330Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls/framework'
+2026-12-19T16:13:04.5657480Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/mbedtlslib/mbedtls/modules/framework/config	remote.origin.url
+2026-12-19T16:13:04.5741670Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl'
+2026-12-19T16:13:04.6062540Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/config	remote.origin.url
+2026-12-19T16:13:04.6200130Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche'
+2026-12-19T16:13:04.6442630Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/cloudflare-quiche/config	remote.origin.url
+2026-12-19T16:13:04.6574280Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:13:04.6842490Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/cloudflare-quiche/modules/boringssl/config	remote.origin.url
+2026-12-19T16:13:04.7010330Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/fuzz/corpora'
+2026-12-19T16:13:04.7275880Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/fuzz/corpora/config	remote.origin.url
+2026-12-19T16:13:04.7386470Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine'
+2026-12-19T16:13:04.7702990Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/gost-engine/config	remote.origin.url
+2026-12-19T16:13:04.7794190Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine/libprov'
+2026-12-19T16:13:04.8183580Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/gost-engine/modules/libprov/config	remote.origin.url
+2026-12-19T16:13:04.8289020Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/krb5'
+2026-12-19T16:13:04.8642120Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/krb5/config	remote.origin.url
+2026-12-19T16:13:04.8740110Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/oqs-provider'
+2026-12-19T16:13:04.9104030Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/oqs-provider/config	remote.origin.url
+2026-12-19T16:13:04.9235280Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider'
+2026-12-19T16:13:04.9719060Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/pkcs11-provider/config	remote.origin.url
+2026-12-19T16:13:04.9861940Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:13:05.0306420Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/pkcs11-provider/modules/python-ecdsa/config	remote.origin.url
+2026-12-19T16:13:05.0448970Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:13:05.0905030Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/pkcs11-provider/modules/tlsfuzzer/config	remote.origin.url
+2026-12-19T16:13:05.1003960Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:13:05.1373310Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/pkcs11-provider/modules/tlslite-ng/config	remote.origin.url
+2026-12-19T16:13:05.1474740Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pyca-cryptography'
+2026-12-19T16:13:05.1928320Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/pyca.cryptography/config	remote.origin.url
+2026-12-19T16:13:05.2071140Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/python-ecdsa'
+2026-12-19T16:13:05.2391080Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/python-ecdsa/config	remote.origin.url
+2026-12-19T16:13:05.2482110Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlsfuzzer'
+2026-12-19T16:13:05.2776590Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/tlsfuzzer/config	remote.origin.url
+2026-12-19T16:13:05.2867740Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlslite-ng'
+2026-12-19T16:13:05.3166910Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/tlslite-ng/config	remote.origin.url
+2026-12-19T16:13:05.3294660Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/wycheproof'
+2026-12-19T16:13:05.3611430Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/wycheproof/config	remote.origin.url
+2026-12-19T16:13:05.3752680Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/unit_test/cmockalib/cmocka'
+2026-12-19T16:13:05.4224770Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/unit_test/cmockalib/cmocka/config	remote.origin.url
+2026-12-19T16:13:05.4333290Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/CmockaLib/cmocka'
+2026-12-19T16:13:05.4597980Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/UnitTestFrameworkPkg/Library/CmockaLib/cmocka/config	remote.origin.url
+2026-12-19T16:13:05.4687790Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest'
+2026-12-19T16:13:05.4960530Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest/config	remote.origin.url
+2026-12-19T16:13:05.5109660Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook'
+2026-12-19T16:13:05.5365220Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/UnitTestFrameworkPkg/Library/SubhookLib/subhook/config	remote.origin.url
+2026-12-19T16:13:05.5503450Z Entering 'Silicium-ACPI'
+2026-12-19T16:13:05.5868570Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicium-ACPI/config	remote.origin.url
+2026-12-19T16:13:05.6019910Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl'
+2026-12-19T16:13:05.6517510Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/config	remote.origin.url
+2026-12-19T16:13:05.6644910Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche'
+2026-12-19T16:13:05.7003340Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/cloudflare-quiche/config	remote.origin.url
+2026-12-19T16:13:05.7141350Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:13:05.7533830Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/cloudflare-quiche/modules/boringssl/config	remote.origin.url
+2026-12-19T16:13:05.7763500Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/fuzz/corpora'
+2026-12-19T16:13:05.8142010Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/fuzz/corpora/config	remote.origin.url
+2026-12-19T16:13:05.8275170Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine'
+2026-12-19T16:13:05.8622040Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/gost-engine/config	remote.origin.url
+2026-12-19T16:13:05.8719440Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine/libprov'
+2026-12-19T16:13:05.9005860Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/gost-engine/modules/libprov/config	remote.origin.url
+2026-12-19T16:13:05.9106390Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/krb5'
+2026-12-19T16:13:05.9342250Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/krb5/config	remote.origin.url
+2026-12-19T16:13:05.9414720Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/oqs-provider'
+2026-12-19T16:13:05.9726350Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/oqs-provider/config	remote.origin.url
+2026-12-19T16:13:05.9848630Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider'
+2026-12-19T16:13:06.0479500Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/pkcs11-provider/config	remote.origin.url
+2026-12-19T16:13:06.0561670Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:13:06.0813350Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/pkcs11-provider/modules/python-ecdsa/config	remote.origin.url
+2026-12-19T16:13:06.0896040Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:13:06.1146530Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/pkcs11-provider/modules/tlsfuzzer/config	remote.origin.url
+2026-12-19T16:13:06.1244930Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:13:06.1497610Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/pkcs11-provider/modules/tlslite-ng/config	remote.origin.url
+2026-12-19T16:13:06.1576440Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pyca-cryptography'
+2026-12-19T16:13:06.1872780Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/pyca.cryptography/config	remote.origin.url
+2026-12-19T16:13:06.1976650Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/python-ecdsa'
+2026-12-19T16:13:06.2301420Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/python-ecdsa/config	remote.origin.url
+2026-12-19T16:13:06.2413480Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlsfuzzer'
+2026-12-19T16:13:06.2775530Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/tlsfuzzer/config	remote.origin.url
+2026-12-19T16:13:06.2875220Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlslite-ng'
+2026-12-19T16:13:06.3138340Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/tlslite-ng/config	remote.origin.url
+2026-12-19T16:13:06.3282200Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/wycheproof'
+2026-12-19T16:13:06.3549030Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/wycheproof/config	remote.origin.url
+2026-12-19T16:13:06.4150620Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'
+2026-12-19T16:13:06.5488350Z Entering 'Binaries'
+2026-12-19T16:13:06.6099350Z Entering 'Common/Mu'
+2026-12-19T16:13:06.6463450Z Entering 'Common/Mu_OEM_Sample'
+2026-12-19T16:13:06.6725260Z Entering 'Mu_Basecore'
+2026-12-19T16:13:06.7061590Z Entering 'Mu_Basecore/BaseTools/Source/C/BrotliCompress/brotli'
+2026-12-19T16:13:06.7265120Z Entering 'Mu_Basecore/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'
+2026-12-19T16:13:06.7478920Z Entering 'Mu_Basecore/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma'
+2026-12-19T16:13:06.7750100Z Entering 'Mu_Basecore/MdePkg/Library/BaseFdtLib/libfdt'
+2026-12-19T16:13:06.7955010Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst'
+2026-12-19T16:13:06.8223430Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/googletest'
+2026-12-19T16:13:06.8415430Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/pugixml'
+2026-12-19T16:13:06.8641180Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm'
+2026-12-19T16:13:06.8877630Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls'
+2026-12-19T16:13:06.9082880Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls/framework'
+2026-12-19T16:13:06.9290620Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl'
+2026-12-19T16:13:06.9561880Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche'
+2026-12-19T16:13:06.9759660Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:13:06.9996300Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/fuzz/corpora'
+2026-12-19T16:13:07.0260260Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine'
+2026-12-19T16:13:07.0555090Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine/libprov'
+2026-12-19T16:13:07.0938730Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/krb5'
+2026-12-19T16:13:07.1271650Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/oqs-provider'
+2026-12-19T16:13:07.1551130Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider'
+2026-12-19T16:13:07.1965140Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:13:07.2259210Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:13:07.2684120Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:13:07.2988150Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pyca-cryptography'
+2026-12-19T16:13:07.3324120Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/python-ecdsa'
+2026-12-19T16:13:07.3617040Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlsfuzzer'
+2026-12-19T16:13:07.3885400Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlslite-ng'
+2026-12-19T16:13:07.4252880Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/wycheproof'
+2026-12-19T16:13:07.4485860Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/unit_test/cmockalib/cmocka'
+2026-12-19T16:13:07.4764790Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/CmockaLib/cmocka'
+2026-12-19T16:13:07.5046600Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest'
+2026-12-19T16:13:07.5304930Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook'
+2026-12-19T16:13:07.5622500Z Entering 'Silicium-ACPI'
+2026-12-19T16:13:07.5864800Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl'
+2026-12-19T16:13:07.6212600Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche'
+2026-12-19T16:13:07.6460780Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:13:07.6958350Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/fuzz/corpora'
+2026-12-19T16:13:07.7385120Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine'
+2026-12-19T16:13:07.7868940Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine/libprov'
+2026-12-19T16:13:07.8213480Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/krb5'
+2026-12-19T16:13:07.8469470Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/oqs-provider'
+2026-12-19T16:13:07.8761150Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider'
+2026-12-19T16:13:07.9079560Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:13:07.9339310Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:13:07.9737570Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:13:08.0300680Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pyca-cryptography'
+2026-12-19T16:13:08.0774190Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/python-ecdsa'
+2026-12-19T16:13:08.1127950Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlsfuzzer'
+2026-12-19T16:13:08.1446150Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlslite-ng'
+2026-12-19T16:13:08.1783060Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/wycheproof'
+2026-12-19T16:13:08.2162290Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'org-201697007@github.com:'
+2026-12-19T16:13:08.3762860Z Entering 'Binaries'
+2026-12-19T16:13:08.4165500Z Entering 'Common/Mu'
+2026-12-19T16:13:08.4557500Z Entering 'Common/Mu_OEM_Sample'
+2026-12-19T16:13:08.5010790Z Entering 'Mu_Basecore'
+2026-12-19T16:13:08.5378400Z Entering 'Mu_Basecore/BaseTools/Source/C/BrotliCompress/brotli'
+2026-12-19T16:13:08.5646000Z Entering 'Mu_Basecore/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'
+2026-12-19T16:13:08.6065500Z Entering 'Mu_Basecore/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma'
+2026-12-19T16:13:08.6393160Z Entering 'Mu_Basecore/MdePkg/Library/BaseFdtLib/libfdt'
+2026-12-19T16:13:08.6711890Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst'
+2026-12-19T16:13:08.7042890Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/googletest'
+2026-12-19T16:13:08.7408430Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/pugixml'
+2026-12-19T16:13:08.7688080Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm'
+2026-12-19T16:13:08.8073490Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls'
+2026-12-19T16:13:08.8357750Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls/framework'
+2026-12-19T16:13:08.8715690Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl'
+2026-12-19T16:13:08.8970150Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche'
+2026-12-19T16:13:08.9333580Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:13:08.9661310Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/fuzz/corpora'
+2026-12-19T16:13:09.0039550Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine'
+2026-12-19T16:13:09.0322070Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine/libprov'
+2026-12-19T16:13:09.0653260Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/krb5'
+2026-12-19T16:13:09.0938830Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/oqs-provider'
+2026-12-19T16:13:09.1245410Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider'
+2026-12-19T16:13:09.1497690Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:13:09.1786250Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:13:09.2226720Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:13:09.2752120Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pyca-cryptography'
+2026-12-19T16:13:09.3078340Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/python-ecdsa'
+2026-12-19T16:13:09.3327920Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlsfuzzer'
+2026-12-19T16:13:09.3573420Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlslite-ng'
+2026-12-19T16:13:09.3853250Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/wycheproof'
+2026-12-19T16:13:09.4144770Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/unit_test/cmockalib/cmocka'
+2026-12-19T16:13:09.4459760Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/CmockaLib/cmocka'
+2026-12-19T16:13:09.4674560Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest'
+2026-12-19T16:13:09.4930970Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook'
+2026-12-19T16:13:09.5375780Z Entering 'Silicium-ACPI'
+2026-12-19T16:13:09.5653670Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl'
+2026-12-19T16:13:09.6058490Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche'
+2026-12-19T16:13:09.6290830Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:13:09.6540260Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/fuzz/corpora'
+2026-12-19T16:13:09.6856190Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine'
+2026-12-19T16:13:09.7064950Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine/libprov'
+2026-12-19T16:13:09.7280610Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/krb5'
+2026-12-19T16:13:09.7500170Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/oqs-provider'
+2026-12-19T16:13:09.7739970Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider'
+2026-12-19T16:13:09.7960920Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:13:09.8183480Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:13:09.8413120Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:13:09.8663470Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pyca-cryptography'
+2026-12-19T16:13:09.8936950Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/python-ecdsa'
+2026-12-19T16:13:09.9204070Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlsfuzzer'
+2026-12-19T16:13:09.9452830Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlslite-ng'
+2026-12-19T16:13:09.9708640Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/wycheproof'
+2026-12-19T16:13:09.9959860Z ##[endgroup]
+2026-12-19T16:13:10.0110540Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-19T16:13:10.0210760Z c69d1d7d50a15fe1ec2f1f778489a1717510797a

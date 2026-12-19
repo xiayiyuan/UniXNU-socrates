@@ -1,0 +1,153 @@
+﻿2026-12-19T16:14:12.5842470Z Post job cleanup.
+2026-12-19T16:14:12.6988130Z [command]/opt/homebrew/bin/git version
+2026-12-19T16:14:12.7060080Z git version 2.56.1
+2026-12-19T16:14:12.7079090Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/14317825-2000-4fa2-b336-61e5966ea17a/.gitconfig'
+2026-12-19T16:14:12.7087730Z Temporarily overriding HOME='/Users/runner/work/_temp/14317825-2000-4fa2-b336-61e5966ea17a' before making global git config changes
+2026-12-19T16:14:12.7088620Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T16:14:12.7091050Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU
+2026-12-19T16:14:12.7178370Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T16:14:12.7324260Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T16:14:12.8315750Z Entering 'drivers/Adreno740'
+2026-12-19T16:14:12.8611940Z Entering 'drivers/AdrenoMetal'
+2026-12-19T16:14:12.8903050Z Entering 'drivers/AppleKeyStoreState'
+2026-12-19T16:14:12.9163850Z Entering 'drivers/ArmCpu'
+2026-12-19T16:14:12.9408470Z Entering 'drivers/ArmDTPlatform'
+2026-12-19T16:14:12.9655210Z Entering 'drivers/ArmVirtPlatform'
+2026-12-19T16:14:12.9897220Z Entering 'drivers/DarwinBoot'
+2026-12-19T16:14:13.0153020Z Entering 'drivers/GopFramebuffer'
+2026-12-19T16:14:13.0405080Z Entering 'drivers/NativeIOA2Audio'
+2026-12-19T16:14:13.0652350Z Entering 'drivers/NativeMetal'
+2026-12-19T16:14:13.0895380Z Entering 'drivers/QcomBaseband'
+2026-12-19T16:14:13.1164450Z Entering 'drivers/QcomGeniSpi'
+2026-12-19T16:14:13.1444630Z Entering 'drivers/QcomSdx70Baseband'
+2026-12-19T16:14:13.1743040Z Entering 'drivers/RamBlock'
+2026-12-19T16:14:13.1992100Z Entering 'drivers/SoftwareAES'
+2026-12-19T16:14:13.2256070Z Entering 'drivers/VirtioMmioBlock'
+2026-12-19T16:14:13.2510360Z Entering 'drivers/VirtioMmioConsole'
+2026-12-19T16:14:13.2767560Z Entering 'kits/AdrenoFirmware'
+2026-12-19T16:14:13.3019960Z Entering 'kits/AdrenoPM4'
+2026-12-19T16:14:13.3278360Z Entering 'kits/AirNir'
+2026-12-19T16:14:13.3518030Z Entering 'kits/ArmSmmu4K'
+2026-12-19T16:14:13.3766560Z Entering 'kits/VerifiedRoot'
+2026-12-19T16:14:13.4034890Z Entering 'kits/XnuPrelink'
+2026-12-19T16:14:13.4279100Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T16:14:13.4347300Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.4354970Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-19T16:14:13.4435280Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T16:14:13.5340350Z Entering 'drivers/Adreno740'
+2026-12-19T16:14:13.5499430Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.5691440Z Entering 'drivers/AdrenoMetal'
+2026-12-19T16:14:13.5877480Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.6021920Z Entering 'drivers/AppleKeyStoreState'
+2026-12-19T16:14:13.6177310Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.6335740Z Entering 'drivers/ArmCpu'
+2026-12-19T16:14:13.6506210Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.6648840Z Entering 'drivers/ArmDTPlatform'
+2026-12-19T16:14:13.6800710Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.6945510Z Entering 'drivers/ArmVirtPlatform'
+2026-12-19T16:14:13.7095870Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.7236500Z Entering 'drivers/DarwinBoot'
+2026-12-19T16:14:13.7385390Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.7528260Z Entering 'drivers/GopFramebuffer'
+2026-12-19T16:14:13.7690550Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.7834040Z Entering 'drivers/NativeIOA2Audio'
+2026-12-19T16:14:13.7989510Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.8133750Z Entering 'drivers/NativeMetal'
+2026-12-19T16:14:13.8292250Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.8435340Z Entering 'drivers/QcomBaseband'
+2026-12-19T16:14:13.8598020Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.8741860Z Entering 'drivers/QcomGeniSpi'
+2026-12-19T16:14:13.8898450Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.9040040Z Entering 'drivers/QcomSdx70Baseband'
+2026-12-19T16:14:13.9195140Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.9335050Z Entering 'drivers/RamBlock'
+2026-12-19T16:14:13.9491190Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.9633800Z Entering 'drivers/SoftwareAES'
+2026-12-19T16:14:13.9789640Z http.https://github.com/.extraheader
+2026-12-19T16:14:13.9947200Z Entering 'drivers/VirtioMmioBlock'
+2026-12-19T16:14:14.0102080Z http.https://github.com/.extraheader
+2026-12-19T16:14:14.0249140Z Entering 'drivers/VirtioMmioConsole'
+2026-12-19T16:14:14.0405030Z http.https://github.com/.extraheader
+2026-12-19T16:14:14.0555180Z Entering 'kits/AdrenoFirmware'
+2026-12-19T16:14:14.0708450Z http.https://github.com/.extraheader
+2026-12-19T16:14:14.0850620Z Entering 'kits/AdrenoPM4'
+2026-12-19T16:14:14.1009800Z http.https://github.com/.extraheader
+2026-12-19T16:14:14.1157160Z Entering 'kits/AirNir'
+2026-12-19T16:14:14.1315630Z http.https://github.com/.extraheader
+2026-12-19T16:14:14.1460370Z Entering 'kits/ArmSmmu4K'
+2026-12-19T16:14:14.1630950Z http.https://github.com/.extraheader
+2026-12-19T16:14:14.1774970Z Entering 'kits/VerifiedRoot'
+2026-12-19T16:14:14.1935320Z http.https://github.com/.extraheader
+2026-12-19T16:14:14.2079520Z Entering 'kits/XnuPrelink'
+2026-12-19T16:14:14.2235180Z http.https://github.com/.extraheader
+2026-12-19T16:14:14.2400810Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:14.2479460Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T16:14:14.3349560Z Entering 'drivers/Adreno740'
+2026-12-19T16:14:14.3550790Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/Adreno740/config	remote.origin.url
+2026-12-19T16:14:14.3651780Z Entering 'drivers/AdrenoMetal'
+2026-12-19T16:14:14.3853250Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/AdrenoMetal/config	remote.origin.url
+2026-12-19T16:14:14.3954000Z Entering 'drivers/AppleKeyStoreState'
+2026-12-19T16:14:14.4256930Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/AppleKeyStoreState/config	remote.origin.url
+2026-12-19T16:14:14.4357110Z Entering 'drivers/ArmCpu'
+2026-12-19T16:14:14.4559550Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/ArmCpu/config	remote.origin.url
+2026-12-19T16:14:14.4660110Z Entering 'drivers/ArmDTPlatform'
+2026-12-19T16:14:14.4862120Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/ArmDTPlatform/config	remote.origin.url
+2026-12-19T16:14:14.4962210Z Entering 'drivers/ArmVirtPlatform'
+2026-12-19T16:14:14.5164130Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/ArmVirtPlatform/config	remote.origin.url
+2026-12-19T16:14:14.5264630Z Entering 'drivers/DarwinBoot'
+2026-12-19T16:14:14.5366310Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/DarwinBoot/config	remote.origin.url
+2026-12-19T16:14:14.5467220Z Entering 'drivers/GopFramebuffer'
+2026-12-19T16:14:14.5668760Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/GopFramebuffer/config	remote.origin.url
+2026-12-19T16:14:14.5769880Z Entering 'drivers/NativeIOA2Audio'
+2026-12-19T16:14:14.5970770Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/NativeIOA2Audio/config	remote.origin.url
+2026-12-19T16:14:14.6071020Z Entering 'drivers/NativeMetal'
+2026-12-19T16:14:14.6273410Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/NativeMetal/config	remote.origin.url
+2026-12-19T16:14:14.6375560Z Entering 'drivers/QcomBaseband'
+2026-12-19T16:14:14.6576650Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/QcomBaseband/config	remote.origin.url
+2026-12-19T16:14:14.6678270Z Entering 'drivers/QcomGeniSpi'
+2026-12-19T16:14:14.6879510Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/QcomGeniSpi/config	remote.origin.url
+2026-12-19T16:14:14.6980160Z Entering 'drivers/QcomSdx70Baseband'
+2026-12-19T16:14:14.7181930Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/QcomSdx70Baseband/config	remote.origin.url
+2026-12-19T16:14:14.7282170Z Entering 'drivers/RamBlock'
+2026-12-19T16:14:14.7484070Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/RamBlock/config	remote.origin.url
+2026-12-19T16:14:14.7584590Z Entering 'drivers/SoftwareAES'
+2026-12-19T16:14:14.7786830Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/SoftwareAES/config	remote.origin.url
+2026-12-19T16:14:14.7887050Z Entering 'drivers/VirtioMmioBlock'
+2026-12-19T16:14:14.8089110Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/VirtioMmioBlock/config	remote.origin.url
+2026-12-19T16:14:14.8189040Z Entering 'drivers/VirtioMmioConsole'
+2026-12-19T16:14:14.8391230Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/VirtioMmioConsole/config	remote.origin.url
+2026-12-19T16:14:14.8491030Z Entering 'kits/AdrenoFirmware'
+2026-12-19T16:14:14.8593800Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/AdrenoFirmware/config	remote.origin.url
+2026-12-19T16:14:14.8695280Z Entering 'kits/AdrenoPM4'
+2026-12-19T16:14:14.8895830Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/AdrenoPM4/config	remote.origin.url
+2026-12-19T16:14:14.8997550Z Entering 'kits/AirNir'
+2026-12-19T16:14:14.9198740Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/AirNir/config	remote.origin.url
+2026-12-19T16:14:14.9299090Z Entering 'kits/ArmSmmu4K'
+2026-12-19T16:14:14.9500540Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/ArmSmmu4K/config	remote.origin.url
+2026-12-19T16:14:14.9601070Z Entering 'kits/VerifiedRoot'
+2026-12-19T16:14:14.9795390Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/VerifiedRoot/config	remote.origin.url
+2026-12-19T16:14:14.9829180Z Entering 'kits/XnuPrelink'
+2026-12-19T16:14:15.0034890Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/XnuPrelink/config	remote.origin.url
+2026-12-19T16:14:15.0173800Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/Adreno740/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.0304070Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/AdrenoMetal/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.0403660Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/AppleKeyStoreState/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.0533940Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/ArmCpu/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.0703110Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/ArmDTPlatform/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.0801060Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/ArmVirtPlatform/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.0900390Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/DarwinBoot/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.1070290Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/GopFramebuffer/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.1240520Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/NativeIOA2Audio/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.1519260Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/NativeMetal/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.1633270Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/QcomBaseband/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.1786460Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/QcomGeniSpi/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.1818580Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/QcomSdx70Baseband/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.2195350Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/RamBlock/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.2228980Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/SoftwareAES/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.2275800Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/VirtioMmioBlock/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.2456630Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/VirtioMmioConsole/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.2458220Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/AdrenoFirmware/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.2551910Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/AdrenoPM4/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.2651760Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/AirNir/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.2774990Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/ArmSmmu4K/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.2895930Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/VerifiedRoot/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:14:15.2973390Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/XnuPrelink/config --name-only --get-regexp ^includeIf\.gitdir:

@@ -1,0 +1,12 @@
+﻿2026-12-19T16:14:06.0415370Z ##[group]Run actions/upload-artifact@v4
+2026-12-19T16:14:06.0415800Z with:
+2026-12-19T16:14:06.0416680Z   name: socrates-images
+2026-12-19T16:14:06.0416910Z   path: out/*
+2026-12-19T16:14:06.0417110Z   if-no-files-found: warn
+2026-12-19T16:14:06.0418270Z   compression-level: 6
+2026-12-19T16:14:06.0418550Z   overwrite: false
+2026-12-19T16:14:06.0421840Z   include-hidden-files: false
+2026-12-19T16:14:06.0423860Z ##[endgroup]
+2026-12-19T16:14:06.7580290Z (node:12146) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T16:14:06.7581300Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T16:14:06.7707010Z ##[warning]No files were found with the provided path: out/*. No artifacts will be uploaded.

@@ -1,0 +1,5 @@
+﻿2026-12-19T16:14:05.6533810Z ##[group]Run scripts/package.sh --check --no-deps --os "ios-27.0.1-24A446-v57ap" 2>&1 | tail -80
+2026-12-19T16:14:05.6534740Z [36;1mscripts/package.sh --check --no-deps --os "ios-27.0.1-24A446-v57ap" 2>&1 | tail -80[0m
+2026-12-19T16:14:05.6667910Z shell: /bin/bash -e {0}
+2026-12-19T16:14:05.6668270Z ##[endgroup]
+2026-12-19T16:14:05.7543700Z /Users/runner/work/_temp/9c2ab7a4-9e71-44e6-8b8b-f2bec9537cd9.sh: line 1: scripts/package.sh: Permission denied

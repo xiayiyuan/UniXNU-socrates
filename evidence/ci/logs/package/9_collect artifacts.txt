@@ -1,0 +1,9 @@
+﻿2026-12-19T16:14:05.8467870Z ##[group]Run mkdir -p out
+2026-12-19T16:14:05.8468890Z [36;1mmkdir -p out[0m
+2026-12-19T16:14:05.8469930Z [36;1mfind UniXNU-socrates -maxdepth 4 -name '*.img' -exec cp -v {} out/ \;[0m
+2026-12-19T16:14:05.8474090Z [36;1mls -la out[0m
+2026-12-19T16:14:05.8554910Z shell: /bin/bash -e {0}
+2026-12-19T16:14:05.8555960Z ##[endgroup]
+2026-12-19T16:14:06.0263350Z total 0
+2026-12-19T16:14:06.0267880Z drwxr-xr-x  2 runner  staff   64 Dec 19 16:14 .
+2026-12-19T16:14:06.0274870Z drwxr-xr-x  6 runner  staff  192 Dec 19 16:14 ..

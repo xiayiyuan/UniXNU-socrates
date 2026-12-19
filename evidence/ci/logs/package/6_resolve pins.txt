@@ -1,0 +1,7 @@
+﻿2026-12-19T16:14:04.1511630Z ##[group]Run python3 ../UniXNU/unixnu fetch -D . --os "ios-27.0.1-24A446-v57ap" 2>&1 | tail -30
+2026-12-19T16:14:04.1512500Z [36;1mpython3 ../UniXNU/unixnu fetch -D . --os "ios-27.0.1-24A446-v57ap" 2>&1 | tail -30[0m
+2026-12-19T16:14:04.1513070Z [36;1mpython3 ../UniXNU/unixnu status -D . 2>&1 | tail -40 || true[0m
+2026-12-19T16:14:04.1871710Z shell: /bin/bash -e {0}
+2026-12-19T16:14:04.1872200Z ##[endgroup]
+2026-12-19T16:14:05.3980260Z unixnu: --os ios-27.0.1-24A446-v57ap: expected one of ipados-17.7.11-21H461, ipados-26.5.2-23F84, ipados-27.0.1-24A446, macos-27.3-26C5035r or 17, 26, 27, macos-27
+2026-12-19T16:14:05.6293650Z unixnu: SoC sm8550 is not cached; run unixnu fetch -D /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates

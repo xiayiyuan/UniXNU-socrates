@@ -1,0 +1,116 @@
+﻿2026-12-19T16:13:10.0557550Z ##[group]Run brew install dtc llvm lld cmake mtools ninja bison pkgconf openssl@3
+2026-12-19T16:13:10.0558150Z [36;1mbrew install dtc llvm lld cmake mtools ninja bison pkgconf openssl@3[0m
+2026-12-19T16:13:10.0558520Z [36;1m{[0m
+2026-12-19T16:13:10.0558730Z [36;1m  echo "/opt/homebrew/opt/llvm/bin"[0m
+2026-12-19T16:13:10.0559080Z [36;1m  echo "/opt/homebrew/opt/lld/bin"[0m
+2026-12-19T16:13:10.0559380Z [36;1m  echo "/opt/homebrew/opt/bison/bin"[0m
+2026-12-19T16:13:10.0559680Z [36;1m} >> "$GITHUB_PATH"[0m
+2026-12-19T16:13:10.0560100Z [36;1mexport PATH="/opt/homebrew/opt/llvm/bin:/opt/homebrew/opt/lld/bin:/opt/homebrew/opt/bison/bin:$PATH"[0m
+2026-12-19T16:13:10.0560560Z [36;1mok=1[0m
+2026-12-19T16:13:10.0560990Z [36;1mfor t in clang xcodebuild make git ninja cmake dtc fdtget fdtput mformat mcopy openssl bison; do[0m
+2026-12-19T16:13:10.0561520Z [36;1m  command -v "$t" >/dev/null || { echo "missing tool: $t"; ok=0; }[0m
+2026-12-19T16:13:10.0561870Z [36;1mdone[0m
+2026-12-19T16:13:10.0562130Z [36;1m[ "$ok" = 1 ][0m
+2026-12-19T16:13:10.4046450Z shell: /bin/bash -e {0}
+2026-12-19T16:13:10.4046760Z ##[endgroup]
+2026-12-19T16:13:20.3028080Z [33mWarning:[0m cmake 4.5.1 is already installed and up-to-date.
+2026-12-19T16:13:20.3034650Z To reinstall 4.5.1, run:
+2026-12-19T16:13:20.3035640Z   brew reinstall cmake
+2026-12-19T16:13:20.3130770Z [33mWarning:[0m ninja 1.13.2 is already installed and up-to-date.
+2026-12-19T16:13:20.3138260Z To reinstall 1.13.2, run:
+2026-12-19T16:13:20.3139260Z   brew reinstall ninja
+2026-12-19T16:13:20.3203280Z [33mWarning:[0m pkgconf 3.0.11 is already installed and up-to-date.
+2026-12-19T16:13:20.3206210Z To reinstall 3.0.11, run:
+2026-12-19T16:13:20.3207010Z   brew reinstall pkgconf
+2026-12-19T16:13:20.3268930Z [33mWarning:[0m openssl@3 3.5.10 is already installed and up-to-date.
+2026-12-19T16:13:20.3270090Z To reinstall 3.5.10, run:
+2026-12-19T16:13:20.3279900Z   brew reinstall openssl@3
+2026-12-19T16:13:21.4943540Z [32m==>[0m [1mDownloading bottle manifests[0m
+2026-12-19T16:13:21.5022200Z ✔︎ Bottle Manifest dtc (1.8.1)
+2026-12-19T16:13:21.5022940Z ✔︎ Bottle Manifest llvm (23.1.7_1)
+2026-12-19T16:13:21.5023600Z ✔︎ Bottle Manifest lld (23.1.7)
+2026-12-19T16:13:21.5024900Z ✔︎ Bottle Manifest mtools (4.0.50)
+2026-12-19T16:13:21.5045560Z ✔︎ Bottle Manifest bison (3.8.2)
+2026-12-19T16:13:21.6464640Z [34m==>[0m [1mWould install 5 formulae:[0m
+2026-12-19T16:13:21.6547230Z dtc     1.8.1     (145.6KB)
+2026-12-19T16:13:21.6547820Z llvm    23.1.7_1  (457.1MB)
+2026-12-19T16:13:21.6548100Z lld     23.1.7    (1.9MB)
+2026-12-19T16:13:21.6548440Z mtools  4.0.50    (185KB)
+2026-12-19T16:13:21.6548710Z bison   3.8.2     (1.1MB)
+2026-12-19T16:13:21.6553220Z [34m==>[0m [1mWould install 1 dependency for llvm:[0m
+2026-12-19T16:13:21.6553630Z z3 5.5.0
+2026-12-19T16:13:21.6979490Z [34m==>[0m [1mWould install 2 dependencies for lld:[0m
+2026-12-19T16:13:21.6980650Z z3    5.5.0
+2026-12-19T16:13:21.6981000Z llvm  23.1.7_1
+2026-12-19T16:13:21.9351280Z [32m==>[0m [1mFetching downloads for: [32mdtc[39m, [32mllvm[39m, [32mlld[39m, [32mmtools[39m and [32mbison[39m[0m
+2026-12-19T16:13:23.0385760Z ✔︎ Bottle Manifest z3 (5.5.0)
+2026-12-19T16:13:28.6595260Z ✔︎ Bottle dtc (1.8.1)
+2026-12-19T16:13:28.7303700Z ✔︎ Bottle mtools (4.0.50)
+2026-12-19T16:13:28.7405120Z ✔︎ Bottle bison (3.8.2)
+2026-12-19T16:13:28.8213940Z ✔︎ Bottle lld (23.1.7)
+2026-12-19T16:13:29.0326710Z ✔︎ Bottle z3 (5.5.0)
+2026-12-19T16:13:39.5190820Z ✔︎ Bottle llvm (23.1.7_1)
+2026-12-19T16:13:39.5703520Z [34m==>[0m [1mPouring dtc--1.8.1.arm64_tahoe.bottle.tar.gz[0m
+2026-12-19T16:13:41.5457110Z 🍺  /opt/homebrew/Cellar/dtc/1.8.1: 19 files, 588.2KB
+2026-12-19T16:13:41.5833790Z [32m==>[0m [1mInstalling llvm dependency: [32mz3[39m (5.5.0)[0m
+2026-12-19T16:13:41.5935570Z [34m==>[0m [1mPouring z3--5.5.0.arm64_tahoe.bottle.tar.gz[0m
+2026-12-19T16:13:43.4349130Z 🍺  /opt/homebrew/Cellar/z3/5.5.0: 173 files, 48.7MB
+2026-12-19T16:13:43.4351900Z [32m==>[0m [1mInstalling [32mllvm[39m[0m
+2026-12-19T16:13:43.4354930Z [34m==>[0m [1mPouring llvm--23.1.7_1.arm64_tahoe.bottle.tar.gz[0m
+2026-12-19T16:13:58.8005140Z 🍺  /opt/homebrew/Cellar/llvm/23.1.7_1: 9,338 files, 1.9GB
+2026-12-19T16:13:58.8278370Z [34m==>[0m [1mPouring lld--23.1.7.arm64_tahoe.bottle.tar.gz[0m
+2026-12-19T16:14:01.4731590Z 🍺  /opt/homebrew/Cellar/lld/23.1.7: 44 files, 6MB
+2026-12-19T16:14:01.4790840Z [34m==>[0m [1mPouring mtools--4.0.50.arm64_tahoe.bottle.tar.gz[0m
+2026-12-19T16:14:02.9266070Z 🍺  /opt/homebrew/Cellar/mtools/4.0.50: 69 files, 603.2KB
+2026-12-19T16:14:02.9324260Z [34m==>[0m [1mPouring bison--3.8.2.arm64_tahoe.bottle.tar.gz[0m
+2026-12-19T16:14:04.0695970Z 🍺  /opt/homebrew/Cellar/bison/3.8.2: 100 files, 3.9MB
+2026-12-19T16:14:04.0705360Z [32m==>[0m [1mCaveats[0m
+2026-12-19T16:14:04.0708400Z [34m==>[0m [1mllvm[0m
+2026-12-19T16:14:04.0709220Z CLANG_CONFIG_FILE_SYSTEM_DIR: /opt/homebrew/etc/clang
+2026-12-19T16:14:04.0713560Z CLANG_CONFIG_FILE_USER_DIR:   ~/.config/clang
+2026-12-19T16:14:04.0714400Z 
+2026-12-19T16:14:04.0716020Z LLD and LLDB are now provided in separate formulae:
+2026-12-19T16:14:04.0719960Z   brew install lld
+2026-12-19T16:14:04.0720810Z   brew install lldb
+2026-12-19T16:14:04.0722780Z 
+2026-12-19T16:14:04.0723530Z Z3 solver support will be removed in LLVM 24 as it is unsupported upstream,
+2026-12-19T16:14:04.0729040Z see https://github.com/llvm/llvm-project/pull/205370
+2026-12-19T16:14:04.0732080Z 
+2026-12-19T16:14:04.0739150Z Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
+2026-12-19T16:14:04.0740060Z If you don't want to install the CLT, you can write appropriate configuration files pointing to your
+2026-12-19T16:14:04.0740700Z SDK at ~/.config/clang.
+2026-12-19T16:14:04.0741040Z 
+2026-12-19T16:14:04.0742980Z To use the bundled libunwind please use the following LDFLAGS:
+2026-12-19T16:14:04.0745040Z   LDFLAGS="-L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+2026-12-19T16:14:04.0769720Z 
+2026-12-19T16:14:04.0770450Z To use the bundled libc++ please use the following LDFLAGS:
+2026-12-19T16:14:04.0773700Z   LDFLAGS="-L/opt/homebrew/opt/llvm/lib/c++ -L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+2026-12-19T16:14:04.0774270Z Features newer than system libc++ will require the following define to enable
+2026-12-19T16:14:04.0774890Z (support for this may be removed in a future major LLVM release):
+2026-12-19T16:14:04.0775390Z   CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
+2026-12-19T16:14:04.0776290Z 
+2026-12-19T16:14:04.0776610Z NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
+2026-12-19T16:14:04.0777110Z 
+2026-12-19T16:14:04.0777340Z llvm is keg-only, which means it was not symlinked into /opt/homebrew,
+2026-12-19T16:14:04.0779090Z because macOS already provides this software and installing another version in
+2026-12-19T16:14:04.0780290Z parallel can cause all kinds of trouble.
+2026-12-19T16:14:04.0780880Z 
+2026-12-19T16:14:04.0781100Z If you need to have llvm first in your PATH, run:
+2026-12-19T16:14:04.0781630Z   printf '%s\n' export\ PATH\=/opt/homebrew/opt/llvm/bin:\$PATH >> /Users/runner/.bash_profile
+2026-12-19T16:14:04.0781980Z 
+2026-12-19T16:14:04.0782150Z For compilers to find llvm you may need to set:
+2026-12-19T16:14:04.0782490Z   export LDFLAGS=-L/opt/homebrew/opt/llvm/lib
+2026-12-19T16:14:04.0782880Z   export CPPFLAGS=-I/opt/homebrew/opt/llvm/include
+2026-12-19T16:14:04.0783130Z 
+2026-12-19T16:14:04.0783310Z For cmake to find llvm you may need to set:
+2026-12-19T16:14:04.0783690Z   export CMAKE_PREFIX_PATH=/opt/homebrew/opt/llvm
+2026-12-19T16:14:04.0784250Z [34m==>[0m [1mbison[0m
+2026-12-19T16:14:04.0784620Z bison is keg-only, which means it was not symlinked into /opt/homebrew,
+2026-12-19T16:14:04.0785240Z because macOS already provides this software and installing another version in
+2026-12-19T16:14:04.0785680Z parallel can cause all kinds of trouble.
+2026-12-19T16:14:04.0785940Z 
+2026-12-19T16:14:04.0786120Z If you need to have bison first in your PATH, run:
+2026-12-19T16:14:04.0803760Z   printf '%s\n' export\ PATH\=/opt/homebrew/opt/bison/bin:\$PATH >> /Users/runner/.bash_profile
+2026-12-19T16:14:04.0804800Z 
+2026-12-19T16:14:04.0805240Z For compilers to find bison you may need to set:
+2026-12-19T16:14:04.0806200Z   export LDFLAGS=-L/opt/homebrew/opt/bison/lib
