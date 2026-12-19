@@ -66,7 +66,7 @@ def main() -> int:
     skipped = []
     for relative in tracked_files():
         try:
-            text = (ROOT / relative).read_bytes().decode('utf-8')
+            text = (ROOT / relative).read_bytes().decode('utf-8').replace('\r\n', '\n')
         except UnicodeDecodeError:
             skipped.append(relative)
             continue
