@@ -1,0 +1,97 @@
+name: socrates-build
+
+# Phase 1 build: UEFI firmware + XNU payload + boot image.
+# Runs on macOS because the XNU toolchain needs Apple's cctools and xcodebuild.
+
+"on":
+  workflow_dispatch:
+    inputs:
+      os:
+        description: "OS profile"
+        type: string
+        default: "ios-27.0.1-24A446-v57ap"
+      build:
+        description: "Also build the images (otherwise pins and patches only)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths-ignore: ["evidence/**", "docs/**", "*.md"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-26
+    timeout-minutes: 300
+    env:
+      OS_PROFILE: ios-27.0.1-24A446-v57ap
+    steps:
+      - name: checkout device repo
+        uses: actions/checkout@v4
+        with:
+          path: UniXNU-socrates
+
+      - name: checkout framework
+        uses: actions/checkout@v4
+        with:
+          repository: UniXNU/UniXNU
+          path: UniXNU
+          submodules: recursive
+
+      - name: checkout board firmware
+        uses: actions/checkout@v4
+        with:
+          repository: Mrioosts/uefi-fuxi
+          path: uefi-socrates
+          submodules: recursive
+
+      - name: tools
+        run: |
+          brew install dtc llvm lld cmake mtools ninja bison pkgconf openssl@3
+          {
+            echo "/opt/homebrew/opt/llvm/bin"
+            echo "/opt/homebrew/opt/lld/bin"
+            echo "/opt/homebrew/opt/bison/bin"
+          } >> "$GITHUB_PATH"
+
+      - name: register device OS profile
+        run: |
+          # UnixNU discovers OS profiles under UniXNU/profiles/os; the device repo
+          # carries the fuxi-derived v57ap profile and has to publish it there.
+          ln -sfn "$GITHUB_WORKSPACE/UniXNU-socrates/os-profiles/$OS_PROFILE" \
+                  "UniXNU/profiles/os/$OS_PROFILE"
+          chmod +x UniXNU-socrates/scripts/package.sh
+          ls -l UniXNU/profiles/os | tail -8
+
+      - name: resolve pins
+        working-directory: UniXNU-socrates
+        run: |
+          python3 ../UniXNU/unixnu fetch -D . --os "$OS_PROFILE" 2>&1 | tail -40
+          python3 ../UniXNU/unixnu status -D . 2>&1 | tail -50 || true
+
+      - name: check
+        working-directory: UniXNU-socrates
+        run: |
+          bash scripts/package.sh --check --no-deps --os "$OS_PROFILE" 2>&1 | tail -100
+
+      - name: build
+        if: ${{ inputs.build == true }}
+        working-directory: UniXNU-socrates
+        run: |
+          bash scripts/package.sh --os "$OS_PROFILE" --uefi ../uefi-socrates 2>&1 | tail -200
+
+      - name: collect artifacts
+        if: ${{ inputs.build == true }}
+        run: |
+          mkdir -p out
+          find UniXNU-socrates -maxdepth 4 \( -name '*.img' -o -name '*.fd' \) -exec cp -v {} out/ \;
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.build == true }}
+        with:
+          name: socrates-images
+          path: out/*
+          if-no-files-found: warn
