@@ -1,0 +1,304 @@
+﻿2026-12-19T16:23:28.8920630Z ##[group]Run actions/checkout@v4
+2026-12-19T16:23:28.8921430Z with:
+2026-12-19T16:23:28.8922020Z   repository: UniXNU/UniXNU
+2026-12-19T16:23:28.8922700Z   path: UniXNU
+2026-12-19T16:23:28.8923300Z   submodules: recursive
+2026-12-19T16:23:28.8930600Z   token: ***
+2026-12-19T16:23:28.8931190Z   ssh-strict: true
+2026-12-19T16:23:28.8931800Z   ssh-user: git
+2026-12-19T16:23:28.8932420Z   persist-credentials: true
+2026-12-19T16:23:28.8933100Z   clean: true
+2026-12-19T16:23:28.8933730Z   sparse-checkout-cone-mode: true
+2026-12-19T16:23:28.8934470Z   fetch-depth: 1
+2026-12-19T16:23:28.8935090Z   fetch-tags: false
+2026-12-19T16:23:28.8935720Z   show-progress: true
+2026-12-19T16:23:28.8936360Z   lfs: false
+2026-12-19T16:23:28.8937080Z   set-safe-directory: true
+2026-12-19T16:23:28.8937800Z   allow-unsafe-pr-checkout: false
+2026-12-19T16:23:28.8938570Z env:
+2026-12-19T16:23:28.8939170Z   OS_PROFILE: ios-27.0.1-24A446-v57ap
+2026-12-19T16:23:28.8939970Z ##[endgroup]
+2026-12-19T16:23:28.9699470Z Syncing repository: UniXNU/UniXNU
+2026-12-19T16:23:28.9701490Z ##[group]Getting Git version info
+2026-12-19T16:23:28.9702820Z Working directory is '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU'
+2026-12-19T16:23:28.9726040Z [command]/opt/homebrew/bin/git version
+2026-12-19T16:23:28.9786520Z git version 2.56.1
+2026-12-19T16:23:28.9797440Z ##[endgroup]
+2026-12-19T16:23:28.9802720Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/5c0d99d9-59b3-4329-bf55-d1702c5ee679/.gitconfig'
+2026-12-19T16:23:28.9809790Z Temporarily overriding HOME='/Users/runner/work/_temp/5c0d99d9-59b3-4329-bf55-d1702c5ee679' before making global git config changes
+2026-12-19T16:23:28.9812420Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T16:23:28.9814780Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU
+2026-12-19T16:23:28.9873320Z ##[group]Initializing the repository
+2026-12-19T16:23:28.9876760Z [command]/opt/homebrew/bin/git init /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU
+2026-12-19T16:23:28.9971140Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-19T16:23:28.9973220Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-19T16:23:28.9974930Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-19T16:23:28.9976170Z hint: call:
+2026-12-19T16:23:28.9976760Z hint:
+2026-12-19T16:23:28.9977610Z hint: 	git config --global init.defaultBranch <name>
+2026-12-19T16:23:28.9978570Z hint:
+2026-12-19T16:23:28.9979610Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-19T16:23:28.9981040Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-19T16:23:28.9982200Z hint:
+2026-12-19T16:23:28.9982840Z hint: 	git branch -m <name>
+2026-12-19T16:23:28.9983760Z hint:
+2026-12-19T16:23:28.9984810Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-19T16:23:28.9986640Z Initialized empty Git repository in /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/
+2026-12-19T16:23:28.9989820Z [command]/opt/homebrew/bin/git remote add origin https://github.com/UniXNU/UniXNU
+2026-12-19T16:23:29.0045060Z ##[endgroup]
+2026-12-19T16:23:29.0046520Z ##[group]Disabling automatic garbage collection
+2026-12-19T16:23:29.0047890Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-19T16:23:29.0106100Z ##[endgroup]
+2026-12-19T16:23:29.0108020Z ##[group]Setting up auth
+2026-12-19T16:23:29.0112370Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T16:23:29.0185110Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T16:23:29.1056150Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T16:23:29.1114640Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T16:23:29.1846430Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:23:29.1908010Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T16:23:29.2646370Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T16:23:29.2707040Z ##[endgroup]
+2026-12-19T16:23:29.2708220Z ##[group]Determining the default branch
+2026-12-19T16:23:29.2709230Z Retrieving the default branch name
+2026-12-19T16:23:29.6905440Z Default branch 'main'
+2026-12-19T16:23:29.6919330Z ##[endgroup]
+2026-12-19T16:23:29.6919750Z ##[group]Fetching the repository
+2026-12-19T16:23:29.6920630Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+2026-12-19T16:23:31.1328930Z From https://github.com/UniXNU/UniXNU
+2026-12-19T16:23:31.1331270Z  * [new branch]      main       -> origin/main
+2026-12-19T16:23:31.1333570Z ##[endgroup]
+2026-12-19T16:23:31.1333920Z ##[group]Determining the checkout info
+2026-12-19T16:23:31.1335200Z ##[endgroup]
+2026-12-19T16:23:31.1339250Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-19T16:23:31.1417010Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-19T16:23:31.1493630Z ##[group]Checking out the ref
+2026-12-19T16:23:31.1494380Z [command]/opt/homebrew/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-19T16:23:31.5417830Z Switched to a new branch 'main'
+2026-12-19T16:23:31.5421190Z branch 'main' set up to track 'origin/main'.
+2026-12-19T16:23:31.5445000Z ##[endgroup]
+2026-12-19T16:23:31.5445450Z ##[group]Setting up auth for fetching submodules
+2026-12-19T16:23:31.5449880Z [command]/opt/homebrew/bin/git config --global http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T16:23:31.5521520Z [command]/opt/homebrew/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2026-12-19T16:23:31.5628940Z [command]/opt/homebrew/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2026-12-19T16:23:31.5763970Z [command]/opt/homebrew/bin/git config --global --add url.https://github.com/.insteadOf org-201697007@github.com:
+2026-12-19T16:23:31.5821150Z ##[endgroup]
+2026-12-19T16:23:31.5840820Z ##[group]Fetching submodules
+2026-12-19T16:23:31.5864360Z [command]/opt/homebrew/bin/git submodule sync --recursive
+2026-12-19T16:23:31.6682700Z [command]/opt/homebrew/bin/git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+2026-12-19T16:23:31.8249700Z Submodule 'drivers/Adreno740' (https://github.com/UniXNU/Adreno740.git) registered for path 'drivers/Adreno740'
+2026-12-19T16:23:31.8351230Z Submodule 'drivers/AdrenoMetal' (https://github.com/UniXNU/AdrenoMetal.git) registered for path 'drivers/AdrenoMetal'
+2026-12-19T16:23:31.8453140Z Submodule 'drivers/AppleKeyStoreState' (https://github.com/UniXNU/AppleKeyStoreState.git) registered for path 'drivers/AppleKeyStoreState'
+2026-12-19T16:23:31.8555170Z Submodule 'drivers/ArmCpu' (https://github.com/UniXNU/ArmCpu.git) registered for path 'drivers/ArmCpu'
+2026-12-19T16:23:31.8657090Z Submodule 'drivers/ArmDTPlatform' (https://github.com/UniXNU/ArmDTPlatform.git) registered for path 'drivers/ArmDTPlatform'
+2026-12-19T16:23:31.8658870Z Submodule 'drivers/ArmVirtPlatform' (https://github.com/UniXNU/ArmVirtPlatform.git) registered for path 'drivers/ArmVirtPlatform'
+2026-12-19T16:23:31.8659910Z Submodule 'drivers/DarwinBoot' (https://github.com/UniXNU/DarwinBoot.git) registered for path 'drivers/DarwinBoot'
+2026-12-19T16:23:31.8762480Z Submodule 'drivers/GopFramebuffer' (https://github.com/UniXNU/GopFramebuffer.git) registered for path 'drivers/GopFramebuffer'
+2026-12-19T16:23:31.8864870Z Submodule 'drivers/NativeIOA2Audio' (https://github.com/breezeczz/NativeIOA2Audio.git) registered for path 'drivers/NativeIOA2Audio'
+2026-12-19T16:23:31.8966450Z Submodule 'drivers/NativeMetal' (https://github.com/UniXNU/NativeMetal.git) registered for path 'drivers/NativeMetal'
+2026-12-19T16:23:31.9058720Z Submodule 'drivers/QcomBaseband' (https://github.com/UniXNU/QcomBaseband.git) registered for path 'drivers/QcomBaseband'
+2026-12-19T16:23:31.9110250Z Submodule 'drivers/QcomGeniSpi' (https://github.com/UniXNU/QcomGeniSpi.git) registered for path 'drivers/QcomGeniSpi'
+2026-12-19T16:23:31.9143670Z Submodule 'drivers/QcomSdx70Baseband' (https://github.com/UniXNU/QcomSdx70Baseband.git) registered for path 'drivers/QcomSdx70Baseband'
+2026-12-19T16:23:31.9157760Z Submodule 'drivers/RamBlock' (https://github.com/UniXNU/RamBlock.git) registered for path 'drivers/RamBlock'
+2026-12-19T16:23:31.9167130Z Submodule 'drivers/SoftwareAES' (https://github.com/UniXNU/SoftwareAES.git) registered for path 'drivers/SoftwareAES'
+2026-12-19T16:23:31.9231580Z Submodule 'drivers/VirtioMmioBlock' (https://github.com/UniXNU/VirtioMmioBlock.git) registered for path 'drivers/VirtioMmioBlock'
+2026-12-19T16:23:31.9232730Z Submodule 'drivers/VirtioMmioConsole' (https://github.com/UniXNU/VirtioMmioConsole.git) registered for path 'drivers/VirtioMmioConsole'
+2026-12-19T16:23:31.9235190Z Submodule 'kits/AdrenoFirmware' (https://github.com/UniXNU/AdrenoFirmware.git) registered for path 'kits/AdrenoFirmware'
+2026-12-19T16:23:31.9236110Z Submodule 'kits/AdrenoPM4' (https://github.com/UniXNU/AdrenoPM4.git) registered for path 'kits/AdrenoPM4'
+2026-12-19T16:23:31.9236870Z Submodule 'kits/AirNir' (https://github.com/UniXNU/AirNir.git) registered for path 'kits/AirNir'
+2026-12-19T16:23:31.9237630Z Submodule 'kits/ArmSmmu4K' (https://github.com/UniXNU/ArmSmmu4K.git) registered for path 'kits/ArmSmmu4K'
+2026-12-19T16:23:31.9238460Z Submodule 'kits/VerifiedRoot' (https://github.com/UniXNU/VerifiedRoot.git) registered for path 'kits/VerifiedRoot'
+2026-12-19T16:23:31.9239250Z Submodule 'kits/XnuPrelink' (https://github.com/UniXNU/XnuPrelink.git) registered for path 'kits/XnuPrelink'
+2026-12-19T16:23:31.9239970Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/Adreno740'...
+2026-12-19T16:23:32.4253260Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/AdrenoMetal'...
+2026-12-19T16:23:33.0008780Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/AppleKeyStoreState'...
+2026-12-19T16:23:33.6679170Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/ArmCpu'...
+2026-12-19T16:23:34.1306650Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/ArmDTPlatform'...
+2026-12-19T16:23:34.5513150Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/ArmVirtPlatform'...
+2026-12-19T16:23:34.9944170Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/DarwinBoot'...
+2026-12-19T16:23:35.4735980Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/GopFramebuffer'...
+2026-12-19T16:23:36.1834260Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/NativeIOA2Audio'...
+2026-12-19T16:23:36.8723400Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/NativeMetal'...
+2026-12-19T16:23:37.9329360Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/QcomBaseband'...
+2026-12-19T16:23:38.3984320Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/QcomGeniSpi'...
+2026-12-19T16:23:38.8377540Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/QcomSdx70Baseband'...
+2026-12-19T16:23:39.2992130Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/RamBlock'...
+2026-12-19T16:23:39.7837680Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/SoftwareAES'...
+2026-12-19T16:23:40.2335500Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/VirtioMmioBlock'...
+2026-12-19T16:23:40.6657400Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/drivers/VirtioMmioConsole'...
+2026-12-19T16:23:41.1460680Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/kits/AdrenoFirmware'...
+2026-12-19T16:23:41.5943370Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/kits/AdrenoPM4'...
+2026-12-19T16:23:42.0291410Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/kits/AirNir'...
+2026-12-19T16:23:42.5051360Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/kits/ArmSmmu4K'...
+2026-12-19T16:23:42.9336400Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/kits/VerifiedRoot'...
+2026-12-19T16:23:43.3492180Z Cloning into '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/kits/XnuPrelink'...
+2026-12-19T16:23:43.8938180Z Submodule path 'drivers/Adreno740': checked out '0bd6c5e4528833401bd635224862c3f111587866'
+2026-12-19T16:23:43.9712260Z Submodule path 'drivers/AdrenoMetal': checked out 'a28c12ee2abee7ad6297c43f54a2629a6c3c33d1'
+2026-12-19T16:23:44.0057920Z Submodule path 'drivers/AppleKeyStoreState': checked out '4be1a2f7c2d52a233dde3c6c0cb2cc51e8d33f81'
+2026-12-19T16:23:44.0360820Z Submodule path 'drivers/ArmCpu': checked out '1e2da72667d1ec681a15838639f84db534a30a9f'
+2026-12-19T16:23:44.0635830Z Submodule path 'drivers/ArmDTPlatform': checked out 'e8bd8d5de395c6cbc00d762c1bef57dbd15a448d'
+2026-12-19T16:23:44.0910710Z Submodule path 'drivers/ArmVirtPlatform': checked out 'd1423a8bceac4be0478a93d9173587111c040084'
+2026-12-19T16:23:44.1218590Z Submodule path 'drivers/DarwinBoot': checked out '28bf7aead2e1aa5db8433c58db5d3c9bad8bc71d'
+2026-12-19T16:23:44.1516700Z Submodule path 'drivers/GopFramebuffer': checked out '8bb92fc1e1704e56be1f21cc49e606846bc11f9b'
+2026-12-19T16:23:44.1828840Z Submodule path 'drivers/NativeIOA2Audio': checked out 'b96ef3d69b65cd8a63dbb682481dc4711539c235'
+2026-12-19T16:23:44.2503640Z Submodule path 'drivers/NativeMetal': checked out '82c2454f2289ec37954a408a5d9f8cbb690046c2'
+2026-12-19T16:23:44.2875590Z Submodule path 'drivers/QcomBaseband': checked out '22109ca67af785d751fa671517085ed6903aa885'
+2026-12-19T16:23:44.3197600Z Submodule path 'drivers/QcomGeniSpi': checked out 'd73c35bae52f2404477c352239920ca5df8fba01'
+2026-12-19T16:23:44.3550670Z Submodule path 'drivers/QcomSdx70Baseband': checked out 'd9af5fa67daa0610aaed5bac454368c83d170ce0'
+2026-12-19T16:23:44.3835710Z Submodule path 'drivers/RamBlock': checked out '847e7207056bd9d2b93543b43cc272fdf6ebf57d'
+2026-12-19T16:23:44.4110280Z Submodule path 'drivers/SoftwareAES': checked out 'f0a748968973a1eb865d431e358cf1be902dbb11'
+2026-12-19T16:23:44.4381220Z Submodule path 'drivers/VirtioMmioBlock': checked out '4e1013eb8c45077b57f8d38d61b389fe899ea1c3'
+2026-12-19T16:23:44.4651580Z Submodule path 'drivers/VirtioMmioConsole': checked out '70253216890b2afcaa6333948726f896f84fc757'
+2026-12-19T16:23:44.4934560Z Submodule path 'kits/AdrenoFirmware': checked out '20ad3d7aca14bd46aecab6335c780f5413fa054b'
+2026-12-19T16:23:44.5238700Z Submodule path 'kits/AdrenoPM4': checked out '282606b528b2595bc4274ea7490b62b323f35a5f'
+2026-12-19T16:23:44.5539370Z Submodule path 'kits/AirNir': checked out '69ae6f36124e8fa941351dfc6667f7293d95d797'
+2026-12-19T16:23:44.5891350Z Submodule path 'kits/ArmSmmu4K': checked out 'caa70b01196ddc4c19f464076478aece48e1e389'
+2026-12-19T16:23:44.6225620Z Submodule path 'kits/VerifiedRoot': checked out '974f043d0c71ba2e60331483a41c6c6d35274ee3'
+2026-12-19T16:23:44.6577580Z Submodule path 'kits/XnuPrelink': checked out '1e1e0f006da7a807e96e91f5919cff16255aa514'
+2026-12-19T16:23:44.6661440Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local gc.auto 0
+2026-12-19T16:23:44.7368110Z Entering 'drivers/Adreno740'
+2026-12-19T16:23:44.7504290Z Entering 'drivers/AdrenoMetal'
+2026-12-19T16:23:44.7639070Z Entering 'drivers/AppleKeyStoreState'
+2026-12-19T16:23:44.7777470Z Entering 'drivers/ArmCpu'
+2026-12-19T16:23:44.7914430Z Entering 'drivers/ArmDTPlatform'
+2026-12-19T16:23:44.8047890Z Entering 'drivers/ArmVirtPlatform'
+2026-12-19T16:23:44.8187390Z Entering 'drivers/DarwinBoot'
+2026-12-19T16:23:44.8322820Z Entering 'drivers/GopFramebuffer'
+2026-12-19T16:23:44.8469610Z Entering 'drivers/NativeIOA2Audio'
+2026-12-19T16:23:44.8640430Z Entering 'drivers/NativeMetal'
+2026-12-19T16:23:44.8795570Z Entering 'drivers/QcomBaseband'
+2026-12-19T16:23:44.8966980Z Entering 'drivers/QcomGeniSpi'
+2026-12-19T16:23:44.9138300Z Entering 'drivers/QcomSdx70Baseband'
+2026-12-19T16:23:44.9340070Z Entering 'drivers/RamBlock'
+2026-12-19T16:23:44.9508400Z Entering 'drivers/SoftwareAES'
+2026-12-19T16:23:44.9667330Z Entering 'drivers/VirtioMmioBlock'
+2026-12-19T16:23:44.9806280Z Entering 'drivers/VirtioMmioConsole'
+2026-12-19T16:23:44.9952510Z Entering 'kits/AdrenoFirmware'
+2026-12-19T16:23:45.0091630Z Entering 'kits/AdrenoPM4'
+2026-12-19T16:23:45.0230460Z Entering 'kits/AirNir'
+2026-12-19T16:23:45.0363350Z Entering 'kits/ArmSmmu4K'
+2026-12-19T16:23:45.0498220Z Entering 'kits/VerifiedRoot'
+2026-12-19T16:23:45.0628280Z Entering 'kits/XnuPrelink'
+2026-12-19T16:23:45.0768810Z ##[endgroup]
+2026-12-19T16:23:45.0769160Z ##[group]Persisting credentials for submodules
+2026-12-19T16:23:45.0773830Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/github\.com\/\.insteadOf' && git config --local --unset-all 'url.https://github.com/.insteadOf' || :"
+2026-12-19T16:23:45.1411830Z Entering 'drivers/Adreno740'
+2026-12-19T16:23:45.1579600Z Entering 'drivers/AdrenoMetal'
+2026-12-19T16:23:45.1753880Z Entering 'drivers/AppleKeyStoreState'
+2026-12-19T16:23:45.1944520Z Entering 'drivers/ArmCpu'
+2026-12-19T16:23:45.2157350Z Entering 'drivers/ArmDTPlatform'
+2026-12-19T16:23:45.2377950Z Entering 'drivers/ArmVirtPlatform'
+2026-12-19T16:23:45.2558620Z Entering 'drivers/DarwinBoot'
+2026-12-19T16:23:45.2728690Z Entering 'drivers/GopFramebuffer'
+2026-12-19T16:23:45.2904070Z Entering 'drivers/NativeIOA2Audio'
+2026-12-19T16:23:45.3071370Z Entering 'drivers/NativeMetal'
+2026-12-19T16:23:45.3242160Z Entering 'drivers/QcomBaseband'
+2026-12-19T16:23:45.3405650Z Entering 'drivers/QcomGeniSpi'
+2026-12-19T16:23:45.3574550Z Entering 'drivers/QcomSdx70Baseband'
+2026-12-19T16:23:45.3738600Z Entering 'drivers/RamBlock'
+2026-12-19T16:23:45.3902260Z Entering 'drivers/SoftwareAES'
+2026-12-19T16:23:45.4066370Z Entering 'drivers/VirtioMmioBlock'
+2026-12-19T16:23:45.4232370Z Entering 'drivers/VirtioMmioConsole'
+2026-12-19T16:23:45.4397670Z Entering 'kits/AdrenoFirmware'
+2026-12-19T16:23:45.4560240Z Entering 'kits/AdrenoPM4'
+2026-12-19T16:23:45.4727010Z Entering 'kits/AirNir'
+2026-12-19T16:23:45.4895640Z Entering 'kits/ArmSmmu4K'
+2026-12-19T16:23:45.5064550Z Entering 'kits/VerifiedRoot'
+2026-12-19T16:23:45.5254620Z Entering 'kits/XnuPrelink'
+2026-12-19T16:23:45.5458500Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local 'http.https://github.com/.extraheader' 'AUTHORIZATION: basic ***' && git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-19T16:23:45.6346880Z Entering 'drivers/Adreno740'
+2026-12-19T16:23:45.6556630Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/Adreno740/config	remote.origin.url
+2026-12-19T16:23:45.6624360Z Entering 'drivers/AdrenoMetal'
+2026-12-19T16:23:45.6882220Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/AdrenoMetal/config	remote.origin.url
+2026-12-19T16:23:45.6951200Z Entering 'drivers/AppleKeyStoreState'
+2026-12-19T16:23:45.7169400Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/AppleKeyStoreState/config	remote.origin.url
+2026-12-19T16:23:45.7248960Z Entering 'drivers/ArmCpu'
+2026-12-19T16:23:45.7567130Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/ArmCpu/config	remote.origin.url
+2026-12-19T16:23:45.7626080Z Entering 'drivers/ArmDTPlatform'
+2026-12-19T16:23:45.7799580Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/ArmDTPlatform/config	remote.origin.url
+2026-12-19T16:23:45.7867990Z Entering 'drivers/ArmVirtPlatform'
+2026-12-19T16:23:45.8090960Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/ArmVirtPlatform/config	remote.origin.url
+2026-12-19T16:23:45.8167340Z Entering 'drivers/DarwinBoot'
+2026-12-19T16:23:45.8374570Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/DarwinBoot/config	remote.origin.url
+2026-12-19T16:23:45.8448040Z Entering 'drivers/GopFramebuffer'
+2026-12-19T16:23:45.8618980Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/GopFramebuffer/config	remote.origin.url
+2026-12-19T16:23:45.8686750Z Entering 'drivers/NativeIOA2Audio'
+2026-12-19T16:23:45.8866530Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/NativeIOA2Audio/config	remote.origin.url
+2026-12-19T16:23:45.8928000Z Entering 'drivers/NativeMetal'
+2026-12-19T16:23:45.9089260Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/NativeMetal/config	remote.origin.url
+2026-12-19T16:23:45.9150590Z Entering 'drivers/QcomBaseband'
+2026-12-19T16:23:45.9334920Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/QcomBaseband/config	remote.origin.url
+2026-12-19T16:23:45.9398700Z Entering 'drivers/QcomGeniSpi'
+2026-12-19T16:23:45.9703450Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/QcomGeniSpi/config	remote.origin.url
+2026-12-19T16:23:45.9792420Z Entering 'drivers/QcomSdx70Baseband'
+2026-12-19T16:23:46.0101960Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/QcomSdx70Baseband/config	remote.origin.url
+2026-12-19T16:23:46.0168270Z Entering 'drivers/RamBlock'
+2026-12-19T16:23:46.0406350Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/RamBlock/config	remote.origin.url
+2026-12-19T16:23:46.0474770Z Entering 'drivers/SoftwareAES'
+2026-12-19T16:23:46.0675630Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/SoftwareAES/config	remote.origin.url
+2026-12-19T16:23:46.0745450Z Entering 'drivers/VirtioMmioBlock'
+2026-12-19T16:23:46.0946830Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/VirtioMmioBlock/config	remote.origin.url
+2026-12-19T16:23:46.1009120Z Entering 'drivers/VirtioMmioConsole'
+2026-12-19T16:23:46.1197870Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/drivers/VirtioMmioConsole/config	remote.origin.url
+2026-12-19T16:23:46.1254420Z Entering 'kits/AdrenoFirmware'
+2026-12-19T16:23:46.1422250Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/AdrenoFirmware/config	remote.origin.url
+2026-12-19T16:23:46.1479440Z Entering 'kits/AdrenoPM4'
+2026-12-19T16:23:46.1648000Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/AdrenoPM4/config	remote.origin.url
+2026-12-19T16:23:46.1701370Z Entering 'kits/AirNir'
+2026-12-19T16:23:46.1880650Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/AirNir/config	remote.origin.url
+2026-12-19T16:23:46.1937030Z Entering 'kits/ArmSmmu4K'
+2026-12-19T16:23:46.2102720Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/ArmSmmu4K/config	remote.origin.url
+2026-12-19T16:23:46.2159600Z Entering 'kits/VerifiedRoot'
+2026-12-19T16:23:46.2320220Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/VerifiedRoot/config	remote.origin.url
+2026-12-19T16:23:46.2372920Z Entering 'kits/XnuPrelink'
+2026-12-19T16:23:46.2542730Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/.git/modules/kits/XnuPrelink/config	remote.origin.url
+2026-12-19T16:23:46.2690510Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'
+2026-12-19T16:23:46.3332040Z Entering 'drivers/Adreno740'
+2026-12-19T16:23:46.3471920Z Entering 'drivers/AdrenoMetal'
+2026-12-19T16:23:46.3614590Z Entering 'drivers/AppleKeyStoreState'
+2026-12-19T16:23:46.3746650Z Entering 'drivers/ArmCpu'
+2026-12-19T16:23:46.3879640Z Entering 'drivers/ArmDTPlatform'
+2026-12-19T16:23:46.4022580Z Entering 'drivers/ArmVirtPlatform'
+2026-12-19T16:23:46.4170360Z Entering 'drivers/DarwinBoot'
+2026-12-19T16:23:46.4329670Z Entering 'drivers/GopFramebuffer'
+2026-12-19T16:23:46.4467500Z Entering 'drivers/NativeIOA2Audio'
+2026-12-19T16:23:46.4611570Z Entering 'drivers/NativeMetal'
+2026-12-19T16:23:46.4751710Z Entering 'drivers/QcomBaseband'
+2026-12-19T16:23:46.4890910Z Entering 'drivers/QcomGeniSpi'
+2026-12-19T16:23:46.5030670Z Entering 'drivers/QcomSdx70Baseband'
+2026-12-19T16:23:46.5172470Z Entering 'drivers/RamBlock'
+2026-12-19T16:23:46.5309630Z Entering 'drivers/SoftwareAES'
+2026-12-19T16:23:46.5460130Z Entering 'drivers/VirtioMmioBlock'
+2026-12-19T16:23:46.5608020Z Entering 'drivers/VirtioMmioConsole'
+2026-12-19T16:23:46.5741270Z Entering 'kits/AdrenoFirmware'
+2026-12-19T16:23:46.5876650Z Entering 'kits/AdrenoPM4'
+2026-12-19T16:23:46.6008650Z Entering 'kits/AirNir'
+2026-12-19T16:23:46.6152320Z Entering 'kits/ArmSmmu4K'
+2026-12-19T16:23:46.6290300Z Entering 'kits/VerifiedRoot'
+2026-12-19T16:23:46.6442700Z Entering 'kits/XnuPrelink'
+2026-12-19T16:23:46.6609590Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'org-201697007@github.com:'
+2026-12-19T16:23:46.7354050Z Entering 'drivers/Adreno740'
+2026-12-19T16:23:46.7518590Z Entering 'drivers/AdrenoMetal'
+2026-12-19T16:23:46.7685010Z Entering 'drivers/AppleKeyStoreState'
+2026-12-19T16:23:46.7854930Z Entering 'drivers/ArmCpu'
+2026-12-19T16:23:46.8023470Z Entering 'drivers/ArmDTPlatform'
+2026-12-19T16:23:46.8182670Z Entering 'drivers/ArmVirtPlatform'
+2026-12-19T16:23:46.8342120Z Entering 'drivers/DarwinBoot'
+2026-12-19T16:23:46.8498960Z Entering 'drivers/GopFramebuffer'
+2026-12-19T16:23:46.8662700Z Entering 'drivers/NativeIOA2Audio'
+2026-12-19T16:23:46.8956110Z Entering 'drivers/NativeMetal'
+2026-12-19T16:23:46.9115300Z Entering 'drivers/QcomBaseband'
+2026-12-19T16:23:46.9257980Z Entering 'drivers/QcomGeniSpi'
+2026-12-19T16:23:46.9397190Z Entering 'drivers/QcomSdx70Baseband'
+2026-12-19T16:23:46.9534370Z Entering 'drivers/RamBlock'
+2026-12-19T16:23:46.9689980Z Entering 'drivers/SoftwareAES'
+2026-12-19T16:23:46.9860720Z Entering 'drivers/VirtioMmioBlock'
+2026-12-19T16:23:47.0019860Z Entering 'drivers/VirtioMmioConsole'
+2026-12-19T16:23:47.0160280Z Entering 'kits/AdrenoFirmware'
+2026-12-19T16:23:47.0300500Z Entering 'kits/AdrenoPM4'
+2026-12-19T16:23:47.0438060Z Entering 'kits/AirNir'
+2026-12-19T16:23:47.0576470Z Entering 'kits/ArmSmmu4K'
+2026-12-19T16:23:47.0716760Z Entering 'kits/VerifiedRoot'
+2026-12-19T16:23:47.0854980Z Entering 'kits/XnuPrelink'
+2026-12-19T16:23:47.1018550Z ##[endgroup]
+2026-12-19T16:23:47.1094880Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-19T16:23:47.1152970Z 185d7baba4d5402c680982607f5dc7d68f119336

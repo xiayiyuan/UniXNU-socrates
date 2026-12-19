@@ -41,19 +41,25 @@
         status = "okay";
     };
 
-    // REQUIRED_SOCRATES_MEMORY_WINDOW — one contiguous XNU handoff window inside
-    // the largest unreserved DRAM run, at least 4 GiB and never above 8 GiB
-    // (DarwinWindowSizeValid).
+    // XNU handoff window: one contiguous, unreserved DRAM interval, at most 8 GiB
+    // (DarwinWindowSizeValid), 16 KiB aligned.
     //
-    // The running phone cannot be read for this: on OS3.0.304.0.WMKCNXM the shell
-    // user is denied /proc/iomem, /proc/partitions and /sys/firmware/fdt, and adbd
-    // refuses root on a production build. The banks and the reserved-memory list
-    // come from the DTB inside boot.img (BOARD_INCLUDE_DTB_IN_BOOTIMG := true) or
-    // from android_kernel_xiaomi_sm8550-devicetrees, then scripts/make-dts.py
-    // derives dts/socrates-reserved.dtsi and the window from that blob.
+    // PROVISIONAL. This is the window the hardware-verified fuxi port uses on the
+    // same SoC (SM8550, 12 GB): bank 0x8c0000000, window 0x8c0004000, 8 GiB, which
+    // sits 926 MiB below the earliest high dynamic reservation. KALAMA's low-DRAM
+    // reserved-memory table is platform-wide (kalama.dtsi: hyp@0x80000000,
+    // mpss@0x8a800000, cdsp@0x9c900000, adspslpi@0x9ea00000, mpss_dsm@0xd4d00000,
+    // qtee@0xd8300000, hwfence@0xe6440000), so the same high bank is the reasonable
+    // first guess on socrates.
+    //
+    // A wrong window does not brick anything under `fastboot boot`: XNU either
+    // starts or the phone resets. The real banks are read from the live device tree
+    // once a root shell is available, then scripts/make-dts.py regenerates this
+    // node and dts/socrates-reserved.dtsi together.
     memory@80000000 {
         device_type = "memory";
-        reg = <0x8 0x40000000 0x1 0x80000000>;
+        // base 0x8c0004000, size 0x200000000 (8 GiB)
+        reg = <0x8 0xc0004000 0x2 0x00000000>;
     };
 
     cpus {

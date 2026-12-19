@@ -1,0 +1,333 @@
+﻿2026-12-19T16:28:54.2455800Z Post job cleanup.
+2026-12-19T16:28:56.1182020Z [command]/opt/homebrew/bin/git version
+2026-12-19T16:28:56.1283290Z git version 2.56.1
+2026-12-19T16:28:56.1339080Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/59fea899-8a69-4769-aa62-6179d18f58fa/.gitconfig'
+2026-12-19T16:28:56.1353690Z Temporarily overriding HOME='/Users/runner/work/_temp/59fea899-8a69-4769-aa62-6179d18f58fa' before making global git config changes
+2026-12-19T16:28:56.1357930Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T16:28:56.1359760Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates
+2026-12-19T16:28:56.1470300Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T16:28:56.1564550Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T16:28:56.3065960Z Entering 'Binaries'
+2026-12-19T16:28:56.3692820Z Entering 'Common/Mu'
+2026-12-19T16:28:56.4096890Z Entering 'Common/Mu_OEM_Sample'
+2026-12-19T16:28:56.4483120Z Entering 'Mu_Basecore'
+2026-12-19T16:28:56.4992260Z Entering 'Mu_Basecore/BaseTools/Source/C/BrotliCompress/brotli'
+2026-12-19T16:28:56.5405010Z Entering 'Mu_Basecore/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'
+2026-12-19T16:28:56.5842260Z Entering 'Mu_Basecore/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma'
+2026-12-19T16:28:56.6183650Z Entering 'Mu_Basecore/MdePkg/Library/BaseFdtLib/libfdt'
+2026-12-19T16:28:56.6576090Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst'
+2026-12-19T16:28:56.6979670Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/googletest'
+2026-12-19T16:28:56.7330960Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/pugixml'
+2026-12-19T16:28:56.7745290Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm'
+2026-12-19T16:28:56.8069690Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls'
+2026-12-19T16:28:56.8382720Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls/framework'
+2026-12-19T16:28:56.8766070Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl'
+2026-12-19T16:28:56.9260000Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche'
+2026-12-19T16:28:56.9597850Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:28:56.9953340Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/fuzz/corpora'
+2026-12-19T16:28:57.0367760Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine'
+2026-12-19T16:28:57.0779590Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine/libprov'
+2026-12-19T16:28:57.1148910Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/krb5'
+2026-12-19T16:28:57.1467670Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/oqs-provider'
+2026-12-19T16:28:57.1949870Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider'
+2026-12-19T16:28:57.2379060Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:28:57.2894070Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:28:57.3276100Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:28:57.3618620Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pyca-cryptography'
+2026-12-19T16:28:57.4000500Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/python-ecdsa'
+2026-12-19T16:28:57.4379320Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlsfuzzer'
+2026-12-19T16:28:57.4683830Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlslite-ng'
+2026-12-19T16:28:57.5128390Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/wycheproof'
+2026-12-19T16:28:57.5439950Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/unit_test/cmockalib/cmocka'
+2026-12-19T16:28:57.5738540Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/CmockaLib/cmocka'
+2026-12-19T16:28:57.6075390Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest'
+2026-12-19T16:28:57.6452000Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook'
+2026-12-19T16:28:57.6773740Z Entering 'Silicium-ACPI'
+2026-12-19T16:28:57.7155000Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl'
+2026-12-19T16:28:57.7529650Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche'
+2026-12-19T16:28:57.8037950Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:28:57.8491860Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/fuzz/corpora'
+2026-12-19T16:28:57.8936540Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine'
+2026-12-19T16:28:57.9629680Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine/libprov'
+2026-12-19T16:28:57.9973450Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/krb5'
+2026-12-19T16:28:58.0250380Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/oqs-provider'
+2026-12-19T16:28:58.0516580Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider'
+2026-12-19T16:28:58.0808610Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:28:58.1072180Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:28:58.1367940Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:28:58.1651720Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pyca-cryptography'
+2026-12-19T16:28:58.1927630Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/python-ecdsa'
+2026-12-19T16:28:58.2206400Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlsfuzzer'
+2026-12-19T16:28:58.2480760Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlslite-ng'
+2026-12-19T16:28:58.2739370Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/wycheproof'
+2026-12-19T16:28:58.3032900Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T16:28:58.3101570Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.3114140Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-19T16:28:58.3208340Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T16:28:58.4174200Z Entering 'Binaries'
+2026-12-19T16:28:58.4351090Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.4650520Z Entering 'Common/Mu'
+2026-12-19T16:28:58.4848000Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.5002080Z Entering 'Common/Mu_OEM_Sample'
+2026-12-19T16:28:58.5198090Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.5355160Z Entering 'Mu_Basecore'
+2026-12-19T16:28:58.5519180Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.5671500Z Entering 'Mu_Basecore/BaseTools/Source/C/BrotliCompress/brotli'
+2026-12-19T16:28:58.5849590Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.6026150Z Entering 'Mu_Basecore/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'
+2026-12-19T16:28:58.6193230Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.6332350Z Entering 'Mu_Basecore/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma'
+2026-12-19T16:28:58.6496910Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.6646460Z Entering 'Mu_Basecore/MdePkg/Library/BaseFdtLib/libfdt'
+2026-12-19T16:28:58.6822620Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.6975600Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst'
+2026-12-19T16:28:58.7144220Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.7287390Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/googletest'
+2026-12-19T16:28:58.7444760Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.7596770Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/pugixml'
+2026-12-19T16:28:58.7749900Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.7905460Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm'
+2026-12-19T16:28:58.8075470Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.8233230Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls'
+2026-12-19T16:28:58.8402610Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.8555080Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls/framework'
+2026-12-19T16:28:58.8715920Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.8877010Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl'
+2026-12-19T16:28:58.9061580Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.9216180Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche'
+2026-12-19T16:28:58.9381130Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.9532220Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:28:58.9709140Z http.https://github.com/.extraheader
+2026-12-19T16:28:58.9935820Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/fuzz/corpora'
+2026-12-19T16:28:59.0106070Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.0315640Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine'
+2026-12-19T16:28:59.0496650Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.0732950Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine/libprov'
+2026-12-19T16:28:59.0904820Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.1072890Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/krb5'
+2026-12-19T16:28:59.1249620Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.1404910Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/oqs-provider'
+2026-12-19T16:28:59.1577150Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.1728160Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider'
+2026-12-19T16:28:59.1963330Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.2113610Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:28:59.2304960Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.2467180Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:28:59.2636400Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.2797460Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:28:59.2969590Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.3216630Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pyca-cryptography'
+2026-12-19T16:28:59.3391240Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.3552330Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/python-ecdsa'
+2026-12-19T16:28:59.3720110Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.3874060Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlsfuzzer'
+2026-12-19T16:28:59.4045770Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.4207120Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlslite-ng'
+2026-12-19T16:28:59.4381610Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.4536260Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/wycheproof'
+2026-12-19T16:28:59.4705720Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.4863110Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/unit_test/cmockalib/cmocka'
+2026-12-19T16:28:59.5059370Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.5241190Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/CmockaLib/cmocka'
+2026-12-19T16:28:59.5427090Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.5583890Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest'
+2026-12-19T16:28:59.5741610Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.6007780Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook'
+2026-12-19T16:28:59.6362970Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.6595110Z Entering 'Silicium-ACPI'
+2026-12-19T16:28:59.6856720Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.7090410Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl'
+2026-12-19T16:28:59.7249520Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.7401560Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche'
+2026-12-19T16:28:59.7558190Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.7707460Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:28:59.8126340Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.8579750Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/fuzz/corpora'
+2026-12-19T16:28:59.8756820Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.9346760Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine'
+2026-12-19T16:28:59.9545690Z http.https://github.com/.extraheader
+2026-12-19T16:28:59.9692290Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine/libprov'
+2026-12-19T16:28:59.9878140Z http.https://github.com/.extraheader
+2026-12-19T16:29:00.0026650Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/krb5'
+2026-12-19T16:29:00.0193490Z http.https://github.com/.extraheader
+2026-12-19T16:29:00.0359310Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/oqs-provider'
+2026-12-19T16:29:00.0924420Z http.https://github.com/.extraheader
+2026-12-19T16:29:00.1347010Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider'
+2026-12-19T16:29:00.1614670Z http.https://github.com/.extraheader
+2026-12-19T16:29:00.1770400Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:29:00.1984720Z http.https://github.com/.extraheader
+2026-12-19T16:29:00.2150570Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:29:00.2411210Z http.https://github.com/.extraheader
+2026-12-19T16:29:00.2577760Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:29:00.2763530Z http.https://github.com/.extraheader
+2026-12-19T16:29:00.2923470Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pyca-cryptography'
+2026-12-19T16:29:00.3109220Z http.https://github.com/.extraheader
+2026-12-19T16:29:00.3309040Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/python-ecdsa'
+2026-12-19T16:29:00.3479010Z http.https://github.com/.extraheader
+2026-12-19T16:29:00.3629450Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlsfuzzer'
+2026-12-19T16:29:00.3869700Z http.https://github.com/.extraheader
+2026-12-19T16:29:00.4020010Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlslite-ng'
+2026-12-19T16:29:00.4189230Z http.https://github.com/.extraheader
+2026-12-19T16:29:00.4343740Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/wycheproof'
+2026-12-19T16:29:00.4521850Z http.https://github.com/.extraheader
+2026-12-19T16:29:00.4695930Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:00.4775660Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T16:29:00.6064010Z Entering 'Binaries'
+2026-12-19T16:29:00.6367250Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Binaries/config	remote.origin.url
+2026-12-19T16:29:00.6572030Z Entering 'Common/Mu'
+2026-12-19T16:29:00.6773600Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Common/Mu/config	remote.origin.url
+2026-12-19T16:29:00.6875400Z Entering 'Common/Mu_OEM_Sample'
+2026-12-19T16:29:00.7135820Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Common/Mu_OEM_Sample/config	remote.origin.url
+2026-12-19T16:29:00.7233820Z Entering 'Mu_Basecore'
+2026-12-19T16:29:00.7497820Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/config	remote.origin.url
+2026-12-19T16:29:00.7580390Z Entering 'Mu_Basecore/BaseTools/Source/C/BrotliCompress/brotli'
+2026-12-19T16:29:00.7702850Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/BaseTools/Source/C/BrotliCompress/brotli/config	remote.origin.url
+2026-12-19T16:29:00.7787870Z Entering 'Mu_Basecore/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli'
+2026-12-19T16:29:00.7906790Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/config	remote.origin.url
+2026-12-19T16:29:00.7994020Z Entering 'Mu_Basecore/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma'
+2026-12-19T16:29:00.8194850Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma/config	remote.origin.url
+2026-12-19T16:29:00.8396550Z Entering 'Mu_Basecore/MdePkg/Library/BaseFdtLib/libfdt'
+2026-12-19T16:29:00.8598580Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdePkg/Library/BaseFdtLib/libfdt/config	remote.origin.url
+2026-12-19T16:29:00.8699610Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst'
+2026-12-19T16:29:00.9002710Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdePkg/Library/MipiSysTLib/mipisyst/config	remote.origin.url
+2026-12-19T16:29:00.9104540Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/googletest'
+2026-12-19T16:29:00.9407850Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdePkg/Library/MipiSysTLib/mipisyst/modules/external/googletest/config	remote.origin.url
+2026-12-19T16:29:00.9471680Z Entering 'Mu_Basecore/MdePkg/Library/MipiSysTLib/mipisyst/external/pugixml'
+2026-12-19T16:29:00.9627520Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdePkg/Library/MipiSysTLib/mipisyst/modules/external/pugixml/config	remote.origin.url
+2026-12-19T16:29:00.9714820Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm'
+2026-12-19T16:29:00.9850970Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/config	remote.origin.url
+2026-12-19T16:29:00.9946130Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls'
+2026-12-19T16:29:01.0059950Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/mbedtlslib/mbedtls/config	remote.origin.url
+2026-12-19T16:29:01.0139160Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/mbedtlslib/mbedtls/framework'
+2026-12-19T16:29:01.0254870Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/mbedtlslib/mbedtls/modules/framework/config	remote.origin.url
+2026-12-19T16:29:01.0333720Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl'
+2026-12-19T16:29:01.0484610Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/config	remote.origin.url
+2026-12-19T16:29:01.0684440Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche'
+2026-12-19T16:29:01.0886930Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/cloudflare-quiche/config	remote.origin.url
+2026-12-19T16:29:01.0990830Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:29:01.1297400Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/cloudflare-quiche/modules/boringssl/config	remote.origin.url
+2026-12-19T16:29:01.1402920Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/fuzz/corpora'
+2026-12-19T16:29:01.1703730Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/fuzz/corpora/config	remote.origin.url
+2026-12-19T16:29:01.1805790Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine'
+2026-12-19T16:29:01.2008970Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/gost-engine/config	remote.origin.url
+2026-12-19T16:29:01.2108860Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/gost-engine/libprov'
+2026-12-19T16:29:01.2313320Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/gost-engine/modules/libprov/config	remote.origin.url
+2026-12-19T16:29:01.2414110Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/krb5'
+2026-12-19T16:29:01.2616960Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/krb5/config	remote.origin.url
+2026-12-19T16:29:01.2717420Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/oqs-provider'
+2026-12-19T16:29:01.3049140Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/oqs-provider/config	remote.origin.url
+2026-12-19T16:29:01.3154490Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider'
+2026-12-19T16:29:01.3354410Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/pkcs11-provider/config	remote.origin.url
+2026-12-19T16:29:01.3557110Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:29:01.3810130Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/pkcs11-provider/modules/python-ecdsa/config	remote.origin.url
+2026-12-19T16:29:01.4215150Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:29:01.4518400Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/pkcs11-provider/modules/tlsfuzzer/config	remote.origin.url
+2026-12-19T16:29:01.4620540Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:29:01.4924500Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/pkcs11-provider/modules/tlslite-ng/config	remote.origin.url
+2026-12-19T16:29:01.5025940Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/pyca-cryptography'
+2026-12-19T16:29:01.5229470Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/pyca.cryptography/config	remote.origin.url
+2026-12-19T16:29:01.5330700Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/python-ecdsa'
+2026-12-19T16:29:01.5532130Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/python-ecdsa/config	remote.origin.url
+2026-12-19T16:29:01.5634450Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlsfuzzer'
+2026-12-19T16:29:01.5837780Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/tlsfuzzer/config	remote.origin.url
+2026-12-19T16:29:01.5936760Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/tlslite-ng'
+2026-12-19T16:29:01.6166540Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/tlslite-ng/config	remote.origin.url
+2026-12-19T16:29:01.6368240Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/os_stub/openssllib/openssl/wycheproof'
+2026-12-19T16:29:01.6572740Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/wycheproof/config	remote.origin.url
+2026-12-19T16:29:01.6646730Z Entering 'Mu_Basecore/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/unit_test/cmockalib/cmocka'
+2026-12-19T16:29:01.6860030Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/unit_test/cmockalib/cmocka/config	remote.origin.url
+2026-12-19T16:29:01.7030930Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/CmockaLib/cmocka'
+2026-12-19T16:29:01.7267910Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/UnitTestFrameworkPkg/Library/CmockaLib/cmocka/config	remote.origin.url
+2026-12-19T16:29:01.7389170Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest'
+2026-12-19T16:29:01.7593440Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest/config	remote.origin.url
+2026-12-19T16:29:01.7764880Z Entering 'Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook'
+2026-12-19T16:29:01.7972300Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/UnitTestFrameworkPkg/Library/SubhookLib/subhook/config	remote.origin.url
+2026-12-19T16:29:01.8121910Z Entering 'Silicium-ACPI'
+2026-12-19T16:29:01.8324040Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicium-ACPI/config	remote.origin.url
+2026-12-19T16:29:01.8425980Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl'
+2026-12-19T16:29:01.8677810Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/config	remote.origin.url
+2026-12-19T16:29:01.8802090Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche'
+2026-12-19T16:29:01.9010450Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/cloudflare-quiche/config	remote.origin.url
+2026-12-19T16:29:01.9122570Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/cloudflare-quiche/quiche/deps/boringssl'
+2026-12-19T16:29:01.9364810Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/cloudflare-quiche/modules/boringssl/config	remote.origin.url
+2026-12-19T16:29:01.9475530Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/fuzz/corpora'
+2026-12-19T16:29:01.9713800Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/fuzz/corpora/config	remote.origin.url
+2026-12-19T16:29:01.9836350Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine'
+2026-12-19T16:29:02.0046840Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/gost-engine/config	remote.origin.url
+2026-12-19T16:29:02.0140420Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/gost-engine/libprov'
+2026-12-19T16:29:02.0420570Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/gost-engine/modules/libprov/config	remote.origin.url
+2026-12-19T16:29:02.0535420Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/krb5'
+2026-12-19T16:29:02.0839310Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/krb5/config	remote.origin.url
+2026-12-19T16:29:02.0935720Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/oqs-provider'
+2026-12-19T16:29:02.1132880Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/oqs-provider/config	remote.origin.url
+2026-12-19T16:29:02.1309670Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider'
+2026-12-19T16:29:02.1579680Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/pkcs11-provider/config	remote.origin.url
+2026-12-19T16:29:02.1636960Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/python-ecdsa'
+2026-12-19T16:29:02.1844850Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/pkcs11-provider/modules/python-ecdsa/config	remote.origin.url
+2026-12-19T16:29:02.1944890Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlsfuzzer'
+2026-12-19T16:29:02.2077650Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/pkcs11-provider/modules/tlsfuzzer/config	remote.origin.url
+2026-12-19T16:29:02.2174530Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pkcs11-provider/tlslite-ng'
+2026-12-19T16:29:02.2299390Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/pkcs11-provider/modules/tlslite-ng/config	remote.origin.url
+2026-12-19T16:29:02.2447640Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/pyca-cryptography'
+2026-12-19T16:29:02.2644400Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/pyca.cryptography/config	remote.origin.url
+2026-12-19T16:29:02.2721390Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/python-ecdsa'
+2026-12-19T16:29:02.2854660Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/python-ecdsa/config	remote.origin.url
+2026-12-19T16:29:02.2958760Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlsfuzzer'
+2026-12-19T16:29:02.3107210Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/tlsfuzzer/config	remote.origin.url
+2026-12-19T16:29:02.3186730Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/tlslite-ng'
+2026-12-19T16:29:02.3309240Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/tlslite-ng/config	remote.origin.url
+2026-12-19T16:29:02.3386410Z Entering 'Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/wycheproof'
+2026-12-19T16:29:02.3558610Z file:/Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/wycheproof/config	remote.origin.url
+2026-12-19T16:29:02.3713070Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Binaries/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.3967710Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Common/Mu/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.4073550Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Common/Mu_OEM_Sample/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.4075790Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.4134770Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/BaseTools/Source/C/BrotliCompress/brotli/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.4230740Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.4314930Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdeModulePkg/Universal/RegularExpressionDxe/oniguruma/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.4443200Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdePkg/Library/BaseFdtLib/libfdt/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.4522960Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdePkg/Library/MipiSysTLib/mipisyst/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.4607010Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdePkg/Library/MipiSysTLib/mipisyst/modules/external/googletest/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.4780120Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/MdePkg/Library/MipiSysTLib/mipisyst/modules/external/pugixml/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.4882300Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.4999760Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/mbedtlslib/mbedtls/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.5084310Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/mbedtlslib/mbedtls/modules/framework/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.5160970Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.5242530Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/cloudflare-quiche/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.5324530Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/cloudflare-quiche/modules/boringssl/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.5660230Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/fuzz/corpora/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.6263450Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/gost-engine/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.6571810Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/gost-engine/modules/libprov/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.6895300Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/krb5/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7092610Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/oqs-provider/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7112120Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/pkcs11-provider/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7116290Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/pkcs11-provider/modules/python-ecdsa/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7119640Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/pkcs11-provider/modules/tlsfuzzer/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7122600Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/pkcs11-provider/modules/tlslite-ng/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7128110Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/pyca.cryptography/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7131630Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/python-ecdsa/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7197000Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/tlsfuzzer/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7277920Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/tlslite-ng/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7364800Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/os_stub/openssllib/openssl/modules/wycheproof/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7453030Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/modules/unit_test/cmockalib/cmocka/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7540340Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/UnitTestFrameworkPkg/Library/CmockaLib/cmocka/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7620280Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/UnitTestFrameworkPkg/Library/GoogleTestLib/googletest/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7696840Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Mu_Basecore/modules/UnitTestFrameworkPkg/Library/SubhookLib/subhook/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7771510Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicium-ACPI/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7842880Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.7933170Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/cloudflare-quiche/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.8012700Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/cloudflare-quiche/modules/boringssl/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.8098980Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/fuzz/corpora/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.8172070Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/gost-engine/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.8245170Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/gost-engine/modules/libprov/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.8326420Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/krb5/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.8400270Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/oqs-provider/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.8476720Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/pkcs11-provider/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.8556440Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/pkcs11-provider/modules/python-ecdsa/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.8649150Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/pkcs11-provider/modules/tlsfuzzer/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.8932400Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/pkcs11-provider/modules/tlslite-ng/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.9233570Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/pyca.cryptography/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.9336660Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/python-ecdsa/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.9338590Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/tlsfuzzer/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.9340250Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/tlslite-ng/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T16:29:02.9341950Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/UniXNU-socrates/UniXNU-socrates/uefi-socrates/.git/modules/Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl/modules/wycheproof/config --name-only --get-regexp ^includeIf\.gitdir:
