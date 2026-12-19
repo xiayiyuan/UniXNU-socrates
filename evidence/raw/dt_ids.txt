@@ -1,0 +1,3 @@
+﻿== /proc/device-tree/qcom,msm-id
+== /proc/device-tree/qcom,board-id
+== /proc/device-tree/model

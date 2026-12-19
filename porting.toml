@@ -1,0 +1,189 @@
+schema_version = 1
+
+[device]
+name = "socrates"
+soc = "SM8550"
+os_profile = "ios-27.0.1-24A446-v57ap"
+summary = "Redmi K60 Pro (socrates, SM8550 / Snapdragon 8 Gen 2). Skeleton port: the device repository, the board DTS template, the evidence capture and the Phase 1 kernel/payload configuration exist and resolve against the shared SM8550 layer. No hardware verification yet."
+
+[[area]]
+id = "configuration"
+status = "planned"
+components = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "XnuPrelink", "DarwinBoot", "ShengUfs", "RamBlock", "GopFramebuffer", "AppleKeyStoreState"]
+paths = ["board.toml", "feeds.toml", "configs/**", "dts/**", "scripts/package.sh", "scripts/apply-socrates-storage-source.py", "scripts/fetch-sm8550-dts.py"]
+inputs = ["Identify the configuration hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for configuration."]
+procedure = ["Follow the configuration stage in the porting guide and record the actual commands."]
+findings = ["Skeleton derived from the hardware-verified fuxi port (Xiaomi 13, same SM8550) and the shared UniXNU-sm8550-common layer. Every REQUIRED_ value is unresolved until scripts/collect-evidence.ps1 runs on the phone.", "board.toml keeps example = true because [userdata] bounds, the memory window, the wifi compatible string and the artwork subtype still need board evidence.", "Kernel selection is deliberately narrower than fuxi: no touch protocol source and no native Adreno until the panel path works, so the first payload cannot fail for a reason further down the stack than the one under test."]
+completion = ["All source pins resolve; every selected component has a record; status shows the intended overrides and patch order."]
+limits = ["Nothing has been built or booted. The patch series is inherited from fuxi and unaudited per patch."]
+next_action = ["Run scripts/package.sh --check --os ios-27.0.1-24A446-v57ap against a UniXNU checkout and resolve the pin/profile errors it reports."]
+evidence = [{ kind = "source", reference = "board.toml", result = "Implementation of this area." }, { kind = "source", reference = "configs/socrates_defconfig", result = "Implementation of this area." }]
+
+[[area]]
+id = "firmware"
+status = "planned"
+components = []
+paths = ["docs/PORTING-PLAN.md"]
+inputs = ["Identify the firmware and boot hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for firmware and boot."]
+procedure = ["Follow the firmware and boot stage in the porting guide and record the actual commands."]
+findings = ["The firmware lives in a separate repository (uefi-socrates), forked from the Mu-Silicium tree behind uefi-fuxi. board.toml already names Platforms/Xiaomi/socratesPkg/socrates.dsc, which does not exist yet.", "The Redmi K60 Pro bootloader is Xiaomi ABL, not the Lenovo ABL of the elden reference: the AVB-independent path used there does not transfer. This model's community route is a 9008 engineering-bootloader load followed by an engineering ABL, which the K60 Pro shares with the K70 and the Xiaomi 13 family."]
+completion = ["Firmware image builds, enters UniXNU, publishes the framebuffer and preserves the documented memory reservations."]
+limits = ["No firmware repository, no FD, no boot image."]
+next_action = ["Fork the uefi-fuxi tree into uefi-socrates, rename the platform package, and build an FD that reaches the UEFI menu on GOP only."]
+evidence = [{ kind = "source", reference = "https://unixnu.com/porting/uefi-firmware", result = "Required firmware integration steps." }]
+
+[[area]]
+id = "cpu"
+status = "planned"
+components = ["ArmCpu"]
+paths = ["dts/socrates.dts", "package/*CpuFreq*"]
+inputs = ["Identify the cpu and interrupts hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for cpu and interrupts."]
+procedure = ["Follow the cpu and interrupts stage in the porting guide and record the actual commands."]
+findings = ["SM8550 is 3x A510 + 4x A715/A710 + 1x Cortex-X3 with flat MPIDR affinities 0x000..0x700; fuxi's per-core unixnu,cluster-type tags carry over unchanged because they describe the SoC, not the phone.", "ARMCPU affinity values are hardware identifiers: confirm them from /proc/device-tree/cpus/cpu@*/reg on socrates rather than assuming the fuxi capture applies."]
+completion = ["Every enabled CPU reaches its entry checkpoint and timer/IPI handling works on each enabled CPU."]
+limits = ["CPU topology is a claim inherited from the SoC layer; no socrates capture yet."]
+next_action = ["Capture the CPU affinities with scripts/collect-evidence.ps1 and diff them against dts/socrates.dts."]
+evidence = [{ kind = "source", reference = "dts/socrates.dts", result = "Implementation of this area." }]
+
+[[area]]
+id = "memory"
+status = "planned"
+components = []
+paths = ["dts/socrates.dts", "dts/socrates-reserved.dtsi", "scripts/make-dts.py"]
+inputs = ["Identify the memory and dma hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for memory and dma."]
+procedure = ["Follow the memory and dma stage in the porting guide and record the actual commands."]
+findings = ["The XNU window must be one contiguous unreserved DRAM interval, at most 8 GiB (DarwinWindowSizeValid). scripts/make-dts.py computes the candidate from the captured FDT and writes dts/socrates-reserved.dtsi so the window and the reservations come from one source.", "fuxi's window (0x8c0004000, 8 GiB) is a property of the Xiaomi 13 DRAM map and must not be reused. A window over a firmware reservation resets the phone with no panic."]
+completion = ["All handoff regions are accounted for and each enabled DMA engine accesses its allocated range with the documented cache policy."]
+limits = ["The skeleton memory node is a placeholder, not a measured window."]
+next_action = ["Capture the FDT, run scripts/make-dts.py, and replace the placeholder memory node with the reported window."]
+evidence = [{ kind = "source", reference = "scripts/make-dts.py", result = "Implementation of this area." }]
+
+[[area]]
+id = "storage"
+status = "planned"
+components = ["ShengUfs", "RamBlock"]
+paths = ["patches/components/ShengUfs-socrates-root.patch", "scripts/apply-socrates-storage-source.py"]
+inputs = ["Identify the storage and root hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for storage and root."]
+procedure = ["Follow the storage and root stage in the porting guide and record the actual commands."]
+findings = ["ShengUfs with the vermeer-root-partition selection keeps Android's userdata and puts the root image in a dedicated unixnu GPT partition; the component patch is board-agnostic and is carried over by file name only.", "SM8550 UFS on this platform family is UFS 4.0. The flash vendor decides the bootloader route: Kioxia/Toshiba parts brick under the 9008 engineering-ABL path, so scripts/collect-evidence.ps1 reports it as a gate item before anything is flashed.", "The unixnu partition is created by shrinking userdata online in recovery (UniXNU scripts/dual_sys/partition.py). LineageOS maintains a socrates device tree, so a TWRP with F2FS resize support can be built rather than borrowed."]
+completion = ["Host: register, clock, link and SMMU facts match the board inventory.", "Reads: SCSI capacity, GPT and known blocks are correct; OS/SystemOS windows stay within userdata.", "Root: the configured volume mounts and launchd starts. Persistence: writes survive reboot within the allocated Data region."]
+limits = ["[userdata] LBA bounds are zero placeholders. No partition has been created."]
+next_action = ["Capture sda geometry, then set [userdata] first_lba/last_lba and generate a fresh CONFIG_XNU_OWNER_DATA_VOLUME_UUID."]
+evidence = [{ kind = "source", reference = "patches/components/ShengUfs-socrates-root.patch", result = "Implementation of this area." }]
+
+[[area]]
+id = "display"
+status = "planned"
+components = ["GopFramebuffer", "AppleKeyStoreState"]
+paths = ["board.toml", "dts/socrates.dts"]
+inputs = ["Identify the display hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for display."]
+procedure = ["Follow the display stage in the porting guide and record the actual commands."]
+findings = ["Measured on the unit (OS3.0.304.0.WMKCNXM): the panel is qcom,mdss_dsi_m11_42_02_0a_dsc_cmd, native 1440x3200, DSC compressed and command mode, panel id oled_wp=01f4020909030105. The vendor display config publishes a 1080x2400 scaling mode at density 405 against 540 native.", "Because the panel is command-mode DSC of the same class as fuxi's, Phase 1 runs at 1080x2400 (fuxi's proven geometry, artwork subtype 2436) and native 1440p120 becomes a DSC configuration task for Phase 3 rather than a bandwidth wall.", "Phase 1 presentation is CPU into the UEFI GOP framebuffer, offline-legacy-* arguments, no GPU: the path fuxi used before its DPU work.", "/sys/class/backlight, /sys/class/drm and /sys/class/input are denied to the shell user on this production build, so panel timing and backlight limits must come from the DTB, not from sysfs."]
+completion = ["A known frame appears with correct geometry and colors, then userland presentation and backlight controls work."]
+limits = ["No GOP mode has been produced on this board; the panel timings are unknown."]
+next_action = ["Build the UEFI FD with SimpleFbDxe, boot it, and record the GOP mode list it publishes."]
+evidence = [{ kind = "source", reference = "https://unixnu.com/porting/", result = "Display stage order and inputs." }]
+
+[[area]]
+id = "input"
+status = "planned"
+components = ["ShengHidInput"]
+paths = ["feeds.toml", "board.toml"]
+inputs = ["Identify the input hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for input."]
+procedure = ["Follow the input stage in the porting guide and record the actual commands."]
+findings = ["Measured: the touch controller is a Goodix part driven by xiaomi_touch + goodix_core, with an under-display fingerprint node (goodix_fod) and touch IRQ 321 (irq/321-xiaomi_tpgoodix_ts). It is not fuxi's STM FingerTip FTS.", "feeds.toml therefore leaves the protocol source unpinned and board.toml leaves touch-hid=1 commented out: ShengHidInput alone produces no contacts without a Goodix protocol source.", "/proc/bus/input/devices and /sys/class/input/*/name are denied to the shell user on this build, so the I2C/SPI address and report width must come from the DTB."]
+completion = ["Touch produces contacts with correct coordinates, rotation and edge mapping, and releases without a stuck contact."]
+limits = ["No controller identified, no protocol source selected."]
+next_action = ["From the evidence capture, name the touch IC, then pin its protocol source and enable touch-hid=1."]
+evidence = [{ kind = "source", reference = "feeds.toml", result = "Implementation of this area." }]
+
+[[area]]
+id = "gpu"
+status = "planned"
+components = ["Adreno740", "AdrenoMetal"]
+paths = ["board.toml", "configs/socrates_defconfig"]
+inputs = ["Identify the gpu hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for gpu."]
+procedure = ["Follow the gpu stage in the porting guide and record the actual commands."]
+findings = ["SM8550 carries Adreno 740; the SoC repository already selects Adreno740 and AdrenoMetal and drops the deprecated legacy Metal frontend to optional.", "The board-side inputs are the ZAP firmware from this model's vendor image (a test-key-signed a740_zap.mbn does not initialize) and the GMU/GPU SMMU power votes, both of which fuxi prepares with its own scripts. Those scripts are per-board and are commented out in board.toml until Phase 3."]
+completion = ["The accelerator publishes, several hundred mappings complete, and the render server composites through the GPU."]
+limits = ["GPU components are intentionally disabled in Phase 1."]
+next_action = ["Extract a740_zap.mbn from the socrates vendor image and verify its signer before enabling the Adreno components."]
+evidence = [{ kind = "source", reference = "https://github.com/UniXNU/UniXNU-sm8550-common", result = "SoC-level Adreno 740 and GMU support." }]
+
+[[area]]
+id = "network"
+status = "planned"
+components = ["Ath12kWifi", "QcomGeniSpi"]
+paths = ["dts/socrates.dts", "feeds.toml"]
+inputs = ["Identify the network hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for network."]
+procedure = ["Follow the network stage in the porting guide and record the actual commands."]
+findings = ["The skeleton exports wlan and bluetooth nodes with the WCN7850 compatible string, copied from fuxi. This is a placeholder: confirm the part on socrates from the PCI device id and the vendor DT before trusting the node.", "wifid's launchd job is limited to a device-tree node named wlan, so the node must exist and be named exactly that even before the radio works."]
+completion = ["The interface associates and the radio enumerates as an Apple-compatible WiFi device."]
+limits = ["Untested and unconfirmed part number."]
+next_action = ["Capture /sys/bus/pci/devices/*/device and fix the compatible strings in dts/socrates.dts."]
+evidence = [{ kind = "source", reference = "dts/socrates.dts", result = "Implementation of this area." }]
+
+[[area]]
+id = "audio"
+status = "planned"
+components = ["NativeIOA2Audio"]
+paths = ["package/**"]
+inputs = ["Identify the audio hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for audio."]
+procedure = ["Follow the audio stage in the porting guide and record the actual commands."]
+findings = ["UniXNU-sm8550-common selects NativeIOA2Audio. The board supplies the codec and amplifier wiring, which is model-specific: identify the speaker amplifier (CS35L41 on fuxi) from the vendor DT before writing the HAL.", "fuxi needed VirtualAudio text fixups because its board has no closed-loop speaker protection. Expect a different set of fixups here, not the same offsets."]
+completion = ["Playback and capture route to the correct devices without a HAL protection abort."]
+limits = ["No audio work started."]
+next_action = ["Capture the codec and amplifier nodes from the vendor DT with the evidence script."]
+evidence = [{ kind = "source", reference = "https://unixnu.com/reference/components", result = "NativeIOA2Audio component contract." }]
+
+[[area]]
+id = "power"
+status = "planned"
+components = []
+paths = ["package/*Battery*", "package/*Power*"]
+inputs = ["Identify the power hardware, resources and existing component interfaces for this board."]
+configuration = ["Record the board.toml fields, DTS properties and defconfig values used for power."]
+procedure = ["Follow the power stage in the porting guide and record the actual commands."]
+findings = ["SM8550 PM8550 family plus a model-specific charger. [adt.defaults.u32] sleep-disabled = 1 stays set: suspend is unimplemented across this port family, so power work is limited to reporting and charge control."]
+completion = ["Battery state is reported correctly and charging follows the board policy."]
+limits = ["No power work started."]
+next_action = ["Capture /sys/class/power_supply/*/uevent for the board inventory."]
+evidence = [{ kind = "source", reference = "board.toml", result = "Implementation of this area." }]
+
+[[area]]
+id = "packaging"
+status = "planned"
+components = ["XnuPrelink"]
+paths = ["scripts/package.sh", "board.toml"]
+inputs = ["Identify the payload packaging inputs and the image layout for this board."]
+configuration = ["Record the board.toml [payload], [bootimg] and [package] fields used for packaging."]
+procedure = ["Follow the payload and boot image steps in the porting guide and record the actual commands."]
+findings = ["[payload] targets a 192 MiB FAT volume named SOCRATESESP with loader = firmware, matching the fuxi layout that reserves room for SourceStorage and the trust cache.", "[payload.adt] unique_chip_id = required: the identity seed is supplied at build time and never stored in the repository."]
+completion = ["The payload, boot image and firmware build reproducibly from a clean checkout with pinned sources."]
+limits = ["No build has run; the UEFI checkout it points at does not exist yet."]
+next_action = ["Clone UniXNU next to this repository and run scripts/package.sh --check."]
+evidence = [{ kind = "source", reference = "scripts/package.sh", result = "Implementation of this area." }]
+
+[[area]]
+id = "diagnostics"
+status = "planned"
+components = []
+paths = ["scripts/collect-evidence.ps1", "scripts/make-dts.py"]
+inputs = ["Identify the capture path, the console and the failure signals for this board."]
+configuration = ["Record the boot arguments and the capture commands used to diagnose this board."]
+procedure = ["Follow the debugging guide and record the actual commands and outputs."]
+findings = ["Two read-only host tools exist before any hardware work: collect-evidence.ps1 (device inventory and the three gate items) and make-dts.py (FDT to reserved-memory include plus the memory window candidates, with a self-test).", "QcomXnuUsbDebug is pinned in feeds.toml so kernel logs and screenshots arrive over USB CDC-ACM rather than needing a UART."]
+completion = ["A failed boot names its stage without a serial console."]
+limits = ["Neither tool has run against a device yet."]
+next_action = ["Run collect-evidence.ps1 with the phone connected and commit the JSON summaries."]
+evidence = [{ kind = "source", reference = "scripts/collect-evidence.ps1", result = "Implementation of this area." }]

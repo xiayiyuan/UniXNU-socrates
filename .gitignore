@@ -1,0 +1,33 @@
+# Local unpinned checkouts
+refs/
+*.orig
+*.rej
+
+# Build output
+build/
+out/
+dist/
+*.img
+*.iso
+*.fd
+*.efi
+*.macho
+*.dylib
+*.a
+
+# Local configuration and secrets
+unixnu.local.toml
+unixnu.lock
+.env
+local.toml
+
+# Captures: keep the JSON summaries, drop the raw dumps
+evidence/*.xml
+evidence/*.zip
+evidence/*.bin
+evidence/*.fdt
+evidence/*.dtb
+evidence/*.log
+# Python
+__pycache__/
+*.pyc

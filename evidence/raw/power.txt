@@ -1,0 +1,4 @@
+﻿== /sys/class/power_supply/battery
+== /sys/class/power_supply/ucsi-source-psy-soc:qcom,pmic_glink:qcom,ucsi1
+== /sys/class/power_supply/usb
+== /sys/class/power_supply/wireless

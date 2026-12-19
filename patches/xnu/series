@@ -1,0 +1,24 @@
+﻿# Board patch paths, one per line in application order.
+# Every entry below is carried over from the hardware-verified fuxi port and is
+# assumed board-agnostic until docs/PATCH-AUDIT.md records a per-patch review.
+# Adreno / Metal / Edge-scheduler patches are intentionally absent: Phase 3 first.
+armcpu-platform-sleep-hook.patch
+prelinked-corecrypto-start.patch
+socrates-source-storage.patch
+socrates-jetsam-thread-wake-guard.patch
+socrates-shared-region-size.patch
+socrates-ios27-bringup.patch
+socrates-dyld-pager-source-release.patch
+socrates-watchdog-policy.patch
+socrates-qcom-usb-debug.patch
+socrates-cpu-idle.patch
+socrates-staged-apps-union.patch
+socrates-8gib-bootstrap-tables.patch
+socrates-jetsam-floor.patch
+socrates-dataprotect-create.patch
+socrates-vmm-present-proc-filter.patch
+socrates-interrupt-masked-off.patch
+socrates-psci-idle.patch
+socrates-size-diagnostics.patch
+socrates-union-one-volume.patch
+socrates-bindfs-vol-uuid.patch

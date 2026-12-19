@@ -1,0 +1,6 @@
+﻿== /sys/block/sda
+== /sys/block/sdb
+== /sys/block/sdc
+== /sys/block/sdd
+== /sys/block/sde
+== /sys/block/sdf

@@ -1,0 +1,12 @@
+﻿__symbols__
+aliases
+chosen
+cpus
+ddr-regions
+firmware
+hypervisor
+idle-states
+memory
+reserved-memory
+soc
+sram@17D09400

@@ -1,0 +1,7 @@
+﻿adb.exe : cat: /proc/partitions: Permission denied
+At D:\gongzuo11111111111\unixnu-socrates\scripts\collect-evidence.ps1:51 char:19
++         $output = & $Adb @AdbArgs 2>&1
++                   ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (cat: /proc/partitions: Permission denied:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

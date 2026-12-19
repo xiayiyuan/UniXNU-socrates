@@ -1,0 +1,11 @@
+# Copy to unixnu.local.toml and fill in the board inputs.
+# The identity seed and the firmware checkout are never committed.
+#
+# [local]
+# unique_chip_id = "<32 hex characters>"
+# uefi = "../uefi-socrates"
+#
+# [device]
+# serial = "<adb/fastboot serial of the test unit>"
+# adb = "D:\\Android\\platform-tools\\adb.exe"
+# fastboot = "D:\\Android\\platform-tools\\fastboot.exe"

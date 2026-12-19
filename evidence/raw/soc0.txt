@@ -1,0 +1,3 @@
+﻿machine: KALAMA
+family: Snapdragon
+soc_id: 519

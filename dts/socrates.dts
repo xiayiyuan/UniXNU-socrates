@@ -1,0 +1,135 @@
+/dts-v1/;
+/include/ "sm8550.dtsi"
+/include/ "socrates-reserved.dtsi"
+
+// Redmi K60 Pro (socrates, SM8550 / Snapdragon 8 Gen 2)
+//
+// THIS FILE IS A SKELETON. Every node marked REQUIRED_ must come from the live
+// device tree captured with scripts/collect-evidence.ps1:
+//   adb pull /sys/firmware/fdt  ->  evidence/socrates.fdt
+//   scripts/make-dts.py         ->  dts/socrates-reserved.dtsi + a filled memory node
+//
+// Do not copy fuxi's memory@ or reserved-memory values: they describe a
+// different phone's DRAM layout, and an XNU window over reserved firmware
+// regions resets the device with no panic.
+/ {
+    model = "Qualcomm Technologies, Inc. 8550 socrates";
+    // From qcom/socrates-sm8550-overlay.dts in the vendor device-tree repository.
+    // 519 is SM8550 and matches /sys/devices/soc0/soc_id on the unit.
+    compatible = "xiaomi,socrates", "qcom,kalama", "qcom,sm8550";
+    qcom,msm-id = <519 0x10000>, <536 0x10000>, <519 0x20000>, <536 0x20000>,
+                  <600 0x20000>, <601 0x20000>, <604 0x20000>;
+    qcom,board-id = <0x10008 0>;
+
+    // Export the radio before launchd evaluates wifid's device-tree condition
+    // (com.apple.wifid.plist _LimitLoadToDeviceTree = wlan).
+    // Measured: the vendor module set carries qca_cld3_kiwi_v2 + cnss2, i.e. the
+    // kiwi_v2 generation. "kiwi_v2" is a driver codename, not a part number, so
+    // the compatible string below stays a guess until the DTB's wcn node is read.
+    wlan {
+        compatible = "qcom,wcn7850";
+        unixnu,adt-name = "wlan";
+        status = "okay";
+    };
+
+    bluetooth {
+        device_type = "bluetooth";
+        compatible = "qcom,wcn7850-bt";
+        unixnu,adt-name = "bluetooth";
+        transport-encoding = <1>;
+        transport-speed = <3200000>;
+        status = "okay";
+    };
+
+    // REQUIRED_SOCRATES_MEMORY_WINDOW — one contiguous XNU handoff window inside
+    // the largest unreserved DRAM run, at least 4 GiB and never above 8 GiB
+    // (DarwinWindowSizeValid).
+    //
+    // The running phone cannot be read for this: on OS3.0.304.0.WMKCNXM the shell
+    // user is denied /proc/iomem, /proc/partitions and /sys/firmware/fdt, and adbd
+    // refuses root on a production build. The banks and the reserved-memory list
+    // come from the DTB inside boot.img (BOARD_INCLUDE_DTB_IN_BOOTIMG := true) or
+    // from android_kernel_xiaomi_sm8550-devicetrees, then scripts/make-dts.py
+    // derives dts/socrates-reserved.dtsi and the window from that blob.
+    memory@80000000 {
+        device_type = "memory";
+        reg = <0x8 0x40000000 0x1 0x80000000>;
+    };
+
+    cpus {
+        // UniXNU derives CPU identity from the SoC dtsi; the map stays disabled.
+        cpu-map {
+            status = "disabled";
+            cluster0 {
+                core0 { cpu = <&cpu0>; };
+                core1 { cpu = <&cpu1>; };
+                core2 { cpu = <&cpu2>; };
+            };
+            cluster1 {
+                core0 { cpu = <&cpu3>; };
+                core1 { cpu = <&cpu4>; };
+                core2 { cpu = <&cpu5>; };
+                core3 { cpu = <&cpu6>; };
+            };
+            cluster2 {
+                core0 { cpu = <&cpu7>; };
+            };
+        };
+    };
+};
+
+// SM8550 3x A510 + 4x A715/A710 + 1x X3, flat MPIDR affinities 0x000..0x700.
+&cpu0 {
+    enable-method = "psci";
+    capacity-dmips-mhz = <0x334>;
+    unixnu,cluster-type = "E";
+};
+
+&cpu1 {
+    enable-method = "psci";
+    capacity-dmips-mhz = <0x334>;
+    unixnu,cluster-type = "E";
+};
+
+&cpu2 {
+    enable-method = "psci";
+    capacity-dmips-mhz = <0x334>;
+    unixnu,cluster-type = "E";
+};
+
+&cpu3 {
+    enable-method = "psci";
+    capacity-dmips-mhz = <0x708>;
+    unixnu,cluster-type = "P";
+};
+
+&cpu4 {
+    enable-method = "psci";
+    capacity-dmips-mhz = <0x708>;
+    unixnu,cluster-type = "P";
+};
+
+&cpu5 {
+    enable-method = "psci";
+    capacity-dmips-mhz = <0x708>;
+    unixnu,cluster-type = "P";
+};
+
+&cpu6 {
+    enable-method = "psci";
+    capacity-dmips-mhz = <0x708>;
+    unixnu,cluster-type = "P";
+};
+
+&cpu7 {
+    enable-method = "psci";
+    capacity-dmips-mhz = <0x766>;
+    unixnu,cluster-type = "P";
+};
+
+// SM8550 SoC-level windows, identical across devices on this platform and
+// shared with the sm8550-common layer: ufshc@1d84000 (stream 0x60 on
+// apps-smmu@15000000), ufsphy@1d80000. Confirm on the live socrates DTB before
+// the first storage commit.
+&ufs { status = "okay"; };
+&ufsphy { status = "okay"; };

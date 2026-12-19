@@ -1,0 +1,41 @@
+# Kernel configuration for Redmi K60 Pro (socrates, SM8550).
+# CONFIG_XNU_<NAME> becomes XNU_<NAME> for the kernel build script.
+# y and n are 1 and 0, a quoted string or a number is passed through, {tree} is the build tree.
+#
+# Derived from the hardware-verified fuxi defconfig with two removals:
+#   * no touch library yet  (the socrates controller is not fuxi's FTS part)
+#   * no native Adreno yet  (GPU lands in Phase 3, after the panel path works)
+
+CONFIG_XNU_SOURCE_CORECRYPTO14=y
+CONFIG_XNU_SOURCE_PTHREAD=y
+CONFIG_XNU_ARM_DT_PLATFORM=y
+CONFIG_XNU_ARMCPU=y
+CONFIG_XNU_CRYPTO_BOOTSTRAP="source"
+CONFIG_XNU_KERNEL_CHAINED_FIXUPS=y
+
+# Deferred SourceStorage runtime: hash tables live in the unixnu partition, the
+# fastboot boot image only carries the signed policy headers.
+CONFIG_XNU_SOURCE_STORAGE=y
+CONFIG_XNU_SOURCE_STORAGE_TABLES="userdata"
+
+CONFIG_XNU_EXTRA_CFLAGS="-Wno-reserved-identifier -Wno-pre-c11-compat -Wno-missing-designated-field-initializers -Wno-suggest-override -Wno-unnecessary-virtual-specifier -Wno-suggest-destructor-override -Wno-ms-bitfield-padding -I{tree}/refer/QcomXnuUsbDebug/include -DXNU_QCOM_USB_DEBUG=1"
+CONFIG_XNU_EXTRA_LD_ARCHIVES="-Wl,-force_load,{tree}/build/sheng-source-storage/libShengSourceStorage.a -Wl,-force_load,{tree}/build/qcom-usb-debug/libQcomXnuUsbDebug.a"
+
+CONFIG_XNU_OWNER_ROOT_AUDIT=y
+CONFIG_XNU_OWNER_ROOT_TRUST=y
+CONFIG_XNU_OWNER_CACHE_MOUNT=y
+CONFIG_XNU_OWNER_CACHE_STARTUP=y
+CONFIG_XNU_OWNER_BOOT_MANIFEST=y
+CONFIG_XNU_OWNER_UNION_SYSTEMOS=y
+CONFIG_XNU_OWNER_DATA_MOUNT=y
+CONFIG_XNU_NATIVE_RAM_BLOCK=y
+
+# REQUIRED_SOCRATES_DATA_VOLUME_UUID: generate a fresh UUID for this board so the
+# volatile Data volume never collides with a fuxi install on the same host.
+CONFIG_XNU_OWNER_DATA_VOLUME_UUID="00000000-0000-0000-0000-000000000000"
+
+# Phase 1 display: CPU presentation into the UEFI GOP framebuffer.
+CONFIG_XNU_NATIVE_LEGACY_DISPLAY=y
+
+# Phase 3+:
+# CONFIG_XNU_NATIVE_ADRENO=y

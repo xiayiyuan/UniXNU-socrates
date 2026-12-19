@@ -1,0 +1,39 @@
+# Pinned sources for the socrates port.
+# The SM8550 commit is the one the hardware-verified fuxi port uses; bump it only
+# after re-running scripts/package.sh --check and reading the resolved profiles.
+
+[[source]]
+name = "sm8550"
+kind = "soc"
+git = "https://github.com/UniXNU/UniXNU-sm8550-common"
+commit = "507be685956d29a7e0f256f44547b732618c5375"
+
+# ShengUfs: UFS storage family plus the vermeer-root-partition selection that
+# points the root at the dedicated "unixnu" GPT partition instead of userdata.
+[[source]]
+name = "ShengUfs"
+kind = "driver"
+git = "https://github.com/UniXNU/ShengUfs.git"
+commit = "31f953f472bc6c06a0483585583283a7fb3ff2ce"
+
+# Freestanding SM8550 DWC3 USB CDC-ACM kernel log, control, and screenshot module.
+[[source]]
+name = "QcomXnuUsbDebug"
+kind = "refer"
+git = "https://github.com/ljhhkx529/QcomXnuUsbDebug.git"
+commit = "de6d7548cf85f7c4f10eee3d6936790eb30bf97d"
+
+# IOHIDDevice multitouch digitizer and iOS 27 (24A446) edge-gesture bridge.
+# Used once the socrates touch controller is identified; the controller-specific
+# protocol source is pinned below at that point, not before.
+[[source]]
+name = "ShengHidInput"
+kind = "refer"
+git = "https://github.com/UniXNU/ShengHidInput.git"
+commit = "d28309218dc11839d1478d384dcc5bdfc5d3563c"
+
+# [[source]]  # REQUIRED_SOCRATES_TOUCH_SOURCE
+# name = "SocratesTouch"
+# kind = "refer"
+# git = "https://github.com/<owner>/<SocratesTouch>.git"
+# commit = "<40-hex>"
