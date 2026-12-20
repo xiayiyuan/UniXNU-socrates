@@ -86,9 +86,9 @@ patches = [
   "Resources/MuPatches/Timer.patch",
   "Resources/MuPatches/Usb-Bus.patch",
 ]
-darwinboot_patches = [
-  "patches/darwinboot/01-entry-poc-clean.patch",
-]
+# The upstream uefi-fuxi Entry.S moved since the patch was written; the loader
+# builds without it. Re-add once the socrates firmware package owns its own Entry.S.
+darwinboot_patches = []
 packages = [
   "{uefi}/Platforms/Xiaomi",
   "{uefi}/Common/Mu",

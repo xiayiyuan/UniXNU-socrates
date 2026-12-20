@@ -78,6 +78,14 @@ jobs:
           bash scripts/package.sh --check --no-deps --os "$OS_PROFILE" 2>&1 | tail -100
 
 
+      - name: pin archive paths
+        run: |
+          # The defconfig names libraries as {tree}/build/...; resolve that to the
+          # absolute build tree so -force_load finds them regardless of who reads it.
+          TREE="$GITHUB_WORKSPACE/UniXNU/out/socrates/$OS_PROFILE/socrates/tree"
+          sed -i.bak "s|{tree}|$TREE|g" UniXNU-socrates/configs/socrates_defconfig
+          grep -n 'EXTRA_LD_ARCHIVES' UniXNU-socrates/configs/socrates_defconfig
+
       - name: build
         if: ${{ inputs.build == true }}
         working-directory: UniXNU-socrates
