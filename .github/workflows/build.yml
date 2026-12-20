@@ -77,6 +77,15 @@ jobs:
           set -o pipefail
           bash scripts/package.sh --check --no-deps --os "$OS_PROFILE" 2>&1 | tail -100
 
+      - name: diagnose build tree
+        if: always()
+        run: |
+          echo "--- archives the linker should have seen"
+          find UniXNU-socrates/UniXNU/out -maxdepth 6 -name '*.a' 2>/dev/null | head -40 || true
+          find UniXNU/out -maxdepth 6 -name '*.a' 2>/dev/null | head -40 || true
+          echo "--- device tree products"
+          find UniXNU-socrates/UniXNU/out -name '*.dtb' -o -name '*.adt' 2>/dev/null | head -20 || true
+
       - name: build
         if: ${{ inputs.build == true }}
         working-directory: UniXNU-socrates
