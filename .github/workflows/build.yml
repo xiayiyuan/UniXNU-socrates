@@ -77,14 +77,6 @@ jobs:
           set -o pipefail
           bash scripts/package.sh --check --no-deps --os "$OS_PROFILE" 2>&1 | tail -100
 
-      - name: diagnose build tree
-        if: always()
-        run: |
-          echo "--- archives the linker should have seen"
-          find UniXNU-socrates/UniXNU/out -maxdepth 6 -name '*.a' 2>/dev/null | head -40 || true
-          find UniXNU/out -maxdepth 6 -name '*.a' 2>/dev/null | head -40 || true
-          echo "--- device tree products"
-          find UniXNU-socrates/UniXNU/out -name '*.dtb' -o -name '*.adt' 2>/dev/null | head -20 || true
 
       - name: build
         if: ${{ inputs.build == true }}
@@ -93,11 +85,24 @@ jobs:
           set -o pipefail
           bash scripts/package.sh --os "$OS_PROFILE" --uefi ../uefi-socrates 2>&1 | tail -200
 
+      - name: diagnose build tree
+        if: always()
+        run: |
+          echo "--- archives built"
+          find UniXNU-socrates/UniXNU/out -maxdepth 8 -name '*.a' 2>/dev/null | head -60 || true
+          find UniXNU/out -maxdepth 8 -name '*.a' 2>/dev/null | head -60 || true
+          echo "--- sheng-source-storage"
+          ls -la UniXNU-socrates/UniXNU/out/*/*/*/tree/build/sheng-source-storage 2>/dev/null || true
+          echo "--- device tree / adt"
+          find UniXNU-socrates/UniXNU/out -name '*.dtb' -o -name '*.adt' 2>/dev/null | head -20 || true
+          echo "--- images"
+          find UniXNU-socrates/UniXNU/out -name 'boot.img' -o -name 'payload.img' 2>/dev/null | head -10 || true
+
       - name: collect artifacts
         if: ${{ inputs.build == true }}
         run: |
           mkdir -p out
-          find UniXNU-socrates -maxdepth 4 \( -name '*.img' -o -name '*.fd' \) -exec cp -v {} out/ \;
+          find UniXNU-socrates -maxdepth 9 \( -name 'boot.img' -o -name 'payload.img' -o -name 'kernel.macho' -o -name '*.fd' -o -name 'package.manifest.json' \) -exec cp -v {} out/ \;
           ls -la out
 
       - uses: actions/upload-artifact@v4
