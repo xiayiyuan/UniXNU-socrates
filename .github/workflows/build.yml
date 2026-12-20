@@ -91,6 +91,13 @@ jobs:
         working-directory: UniXNU-socrates
         run: |
           set -o pipefail
+          # CONFIG_XNU_EXTRA_LD_ARCHIVES in the defconfig does not reach the XNU
+          # build script as an environment variable, so the SourceStorage archive
+          # is exported here. Without it the kernel links with five undefined
+          # native_* symbols.
+          TREE="$GITHUB_WORKSPACE/UniXNU/out/socrates/$OS_PROFILE/socrates/tree"
+          export XNU_EXTRA_LD_ARCHIVES="-Wl,-force_load,$TREE/build/sheng-source-storage/libShengSourceStorage.a"
+          echo "XNU_EXTRA_LD_ARCHIVES=$XNU_EXTRA_LD_ARCHIVES"
           bash scripts/package.sh --os "$OS_PROFILE" --uefi ../uefi-socrates 2>&1 | tail -200
 
       - name: diagnose build tree
