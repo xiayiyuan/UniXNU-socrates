@@ -15,7 +15,7 @@ example = false
 name = "socrates"
 soc = "SM8550"
 soc_source = "sm8550"
-os_profile = "ipados-27.0.1-24A446"
+os_profile = "ios-27.0.1-24A446-v57ap"
 description = "Redmi K60 Pro (socrates) SM8550 bring-up"
 kit = "socrates"
 
@@ -27,10 +27,11 @@ kit = "socrates"
 include = [
   "ArmDTPlatform",
   "ArmCpu",
+  "SoftwareAES",
   "XnuPrelink",
   "DarwinBoot",
-  "ShengPreflight",
   "ShengUfs",
+  "VerifiedRoot",
   "RamBlock",
   "GopFramebuffer",
   "AppleKeyStoreState",
@@ -43,6 +44,7 @@ archives = [
   "build-corecrypto-14.py --namespace",
   "component:ArmDTPlatform",
   "component:ArmCpu",
+  "component:SoftwareAES",
   "build-libpthread-kernel.py",
   "component:ShengUfs",
   # Builds libShengSourceStorage.a, which defines native_source_storage_start and
@@ -72,9 +74,9 @@ include_dirs = ["soc:dts"]
 # the closest published SM8550 platform package): same SoC, same UFS generation,
 # same Kailua platform support. The memory table still carries sheng's carve-outs
 # and is replaced in a follow-up; everything else is renamed, not re-authored.
-config = "sheng"
-dsc = "Platforms/Xiaomi/shengPkg/sheng.dsc"
-fd = "Build/shengPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+config = "socrates"
+dsc = "Platforms/Xiaomi/socratesPkg/socrates.dsc"
+fd = "Build/socratesPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
 patches = [
   "Resources/MuPatches/AsmMacroLib.patch",
   "Resources/MuPatches/Auth-Service.patch",
@@ -107,6 +109,9 @@ shim = "Platforms/Xiaomi/fuxiPkg/Tools/InPlace.S"
 dtb = "../device-tree/hardware.dtb"
 
 [firmware.defines]
+DEVICE_MODEL = "0"
+SOCRATES_VENDOR_HW = "0"
+USE_CUSTOM_DISPLAY_DRIVER = "0"
 ENABLE_SECUREBOOT = "0"
 MEMORY_PROTECTION = "TRUE"
 SHIP_MODE = "FALSE"
@@ -186,7 +191,7 @@ root_policies = "{tree}/build/sheng-source-storage/root-policies.bin"
 unixnu = "../UniXNU"
 
 [package.defconfig]
-"ipados-27.0.1-24A446" = "socrates_defconfig"
+"ios-27.0.1-24A446-v57ap" = "socrates_defconfig"
 
 [payload.install]
 title = "Install and boot"
