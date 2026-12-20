@@ -14,7 +14,7 @@ name: package
       os:
         description: "OS profile"
         type: string
-        default: "ios-27.0.1-24A446-v57ap"
+        default: "ipados-27.0.1-24A446"
       check_only:
         description: "Resolve pins and patches only, do not build"
         type: boolean
@@ -30,6 +30,9 @@ jobs:
   package:
     runs-on: macos-26
     timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash --noprofile --norc -eo pipefail {0}
     steps:
       - name: checkout device repo
         uses: actions/checkout@v4
@@ -68,25 +71,25 @@ jobs:
       - name: resolve pins
         working-directory: UniXNU-socrates
         run: |
-          python3 ../UniXNU/unixnu fetch -D . --os "${{ inputs.os || 'ios-27.0.1-24A446-v57ap' }}" 2>&1 | tail -30
-          python3 ../UniXNU/unixnu status -D . 2>&1 | tail -40 || true
+          python3 ../UniXNU/unixnu fetch -D . --os "${{ inputs.os || 'ipados-27.0.1-24A446' }}"
+          python3 ../UniXNU/unixnu status -D .
 
       - name: check
         working-directory: UniXNU-socrates
         run: |
-          scripts/package.sh --check --no-deps --os "${{ inputs.os || 'ios-27.0.1-24A446-v57ap' }}" 2>&1 | tail -80
+          bash scripts/package.sh --check --no-deps --os "${{ inputs.os || 'ipados-27.0.1-24A446' }}"
 
       - name: build
         if: ${{ inputs.check_only == false }}
         working-directory: UniXNU-socrates
         run: |
-          scripts/package.sh --os "${{ inputs.os || 'ios-27.0.1-24A446-v57ap' }}" --uefi ../uefi-socrates 2>&1 | tail -150
+          bash scripts/package.sh --os "${{ inputs.os || 'ipados-27.0.1-24A446' }}" --uefi ../uefi-socrates
 
       - name: collect artifacts
         if: ${{ inputs.check_only == false }}
         run: |
           mkdir -p out
-          find UniXNU-socrates -maxdepth 4 -name '*.img' -exec cp -v {} out/ \;
+          find UniXNU-socrates -maxdepth 6 \( -name '*.img' -o -name '*.fd' \) -exec cp -v {} out/ \;
           ls -la out
 
       - uses: actions/upload-artifact@v4
@@ -94,4 +97,4 @@ jobs:
         with:
           name: socrates-images
           path: out/*
-          if-no-files-found: warn
+          if-no-files-found: error
