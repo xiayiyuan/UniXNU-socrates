@@ -1,0 +1,145 @@
+﻿2026-12-20T05:47:26.9598610Z ##[group]Run bash scripts/package.sh --os "$OS_PROFILE" --uefi ../uefi-socrates 2>&1 | tail -200
+2026-12-20T05:47:26.9599720Z [36;1mbash scripts/package.sh --os "$OS_PROFILE" --uefi ../uefi-socrates 2>&1 | tail -200[0m
+2026-12-20T05:47:26.9643170Z shell: /bin/bash -e {0}
+2026-12-20T05:47:26.9643390Z env:
+2026-12-20T05:47:26.9643590Z   OS_PROFILE: ios-27.0.1-24A446-v57ap
+2026-12-20T05:47:26.9643850Z ##[endgroup]
+2026-12-20T05:47:32.7141600Z == step deps
+2026-12-20T05:47:32.7170570Z == submodules /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU
+2026-12-20T05:47:32.7172340Z == wrote /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/unixnu.lock
+2026-12-20T05:47:32.7174890Z == ipsw: remote https://updates.cdn-apple.com/2026FallFCS/052dd27b-a831-4746-b00a-2e6a7f5a5586/iPhone18,3_27.0.1_24A446_Restore.ipsw
+2026-12-20T05:47:32.7177070Z /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/ipsw/24A446/kernelcache.decompressed
+2026-12-20T05:47:32.7178410Z == ipsw: extracting DeviceTree (Firmware/all_flash/DeviceTree.v57ap.im4p, 0 MiB)
+2026-12-20T05:47:32.7179860Z == ipsw: DeviceTree - up to 1 parallel ranges - 8 MiB per range
+2026-12-20T05:47:32.7181170Z == ipsw: DeviceTree - 100.0% - 0.1/0.1 MiB - 0.7 MiB/s - elapsed 0s - ETA 0s
+2026-12-20T05:47:32.7182450Z /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/ipsw/24A446/DeviceTree.v57ap.im4p
+2026-12-20T05:47:32.7183840Z == ipsw: extracting StaticTrustCache (Firmware/043-70219-666.dmg.aea.trustcache, 0 MiB)
+2026-12-20T05:47:32.7185010Z == ipsw: StaticTrustCache - up to 1 parallel ranges - 8 MiB per range
+2026-12-20T05:47:32.7186060Z == ipsw: StaticTrustCache - 100.0% - 0.1/0.1 MiB - 1.1 MiB/s - elapsed 0s - ETA 0s
+2026-12-20T05:47:32.7187860Z /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/ipsw/24A446/043-70219-666.dmg.aea.trustcache
+2026-12-20T05:47:32.7189370Z == ipsw: extracting Cryptex1,SystemTrustCache (Firmware/043-69319-711.dmg.aea.trustcache, 0 MiB)
+2026-12-20T05:47:32.7189910Z == ipsw: Cryptex1,SystemTrustCache - up to 1 parallel ranges - 8 MiB per range
+2026-12-20T05:47:32.7190520Z == ipsw: Cryptex1,SystemTrustCache - 100.0% - 0.0/0.0 MiB - 0.0 MiB/s - elapsed 0s - ETA 0s
+2026-12-20T05:47:32.7191060Z /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/ipsw/24A446/043-69319-711.dmg.aea.trustcache
+2026-12-20T05:47:32.7191490Z == step preflight
+2026-12-20T05:47:32.7191960Z == configuration socrates_defconfig -> /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/socrates/ios-27.0.1-24A446-v57ap/socrates/.config
+2026-12-20T05:47:32.7192460Z == step patches
+2026-12-20T05:47:32.7192840Z == patch 01 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/bcm2837-machine-config.patch
+2026-12-20T05:47:32.7193480Z == patch 02 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/local-availability.patch
+2026-12-20T05:47:32.7194130Z == patch 03 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/cxx-flag-dependencies.patch
+2026-12-20T05:47:32.7194960Z == patch 04 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/external-archive-dependencies.patch
+2026-12-20T05:47:32.7195690Z == patch 05 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/public-entitlements-header.patch
+2026-12-20T05:47:32.7196370Z == patch 06 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/apple-only-cpu-tunables.patch
+2026-12-20T05:47:32.7197040Z == patch 07 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/non-apple-cache-monitor.patch
+2026-12-20T05:47:32.7197720Z == patch 08 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-4k-bootstrap-capacity.patch
+2026-12-20T05:47:32.7198380Z == patch 09 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-dt-panic-region.patch
+2026-12-20T05:47:32.7199060Z == patch 10 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/armvirt-platform-personality.patch
+2026-12-20T05:47:32.7200430Z == patch 11 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-aes-personality.patch
+2026-12-20T05:47:32.7201120Z == patch 12 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/null-root-media.patch
+2026-12-20T05:47:32.7201780Z == patch 13 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/zzx-pmap-sync-64bit-pa.patch
+2026-12-20T05:47:32.7202550Z == patch 14 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-quiet-managed-page-report.patch
+2026-12-20T05:47:32.7203280Z == patch 15 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-priv-work-interval.patch
+2026-12-20T05:47:32.7203980Z == patch 16 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-work-interval-instance.patch
+2026-12-20T05:47:32.7204780Z == patch 17 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-work-interval-soft-fail.patch
+2026-12-20T05:47:32.7205440Z == patch 18 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/kernel-sdk-root.patch
+2026-12-20T05:47:32.7206080Z == patch 19 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/source-machine-layer.patch
+2026-12-20T05:47:32.7206700Z == patch 20 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-pac-keys.patch
+2026-12-20T05:47:32.7207360Z == patch 21 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-pac-arm64-user-jop.patch
+2026-12-20T05:47:32.7208010Z == patch 22 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-at-par-sync.patch
+2026-12-20T05:47:32.7209010Z == patch 23 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/public-entitlements-v2-header.patch
+2026-12-20T05:47:32.7209820Z == patch 24 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/no-apple-cpu-counters.patch
+2026-12-20T05:47:32.7210560Z == patch 25 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/apple-only-core-type.patch
+2026-12-20T05:47:32.7211190Z == patch 26 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/public-pmap-sart.patch
+2026-12-20T05:47:32.7211860Z == patch 27 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/public-pmap-without-monitor.patch
+2026-12-20T05:47:32.7212620Z == patch 28 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/optional-kernel-support-archive.patch
+2026-12-20T05:47:32.7213390Z == patch 29 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/public-missing-definitions.patch
+2026-12-20T05:47:32.7214150Z == patch 30 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/source-corecrypto14-bootstrap.patch
+2026-12-20T05:47:32.7214860Z == patch 31 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/source-pthread-bootstrap.patch
+2026-12-20T05:47:32.7215510Z == patch 32 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-arm-pan.patch
+2026-12-20T05:47:32.7216140Z == patch 33 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/mockfs-intermediate-lookup.patch
+2026-12-20T05:47:32.7216830Z == patch 34 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/mockfs-memory-device-width.patch
+2026-12-20T05:47:32.7217480Z == patch 35 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/mockfs-statfs.patch
+2026-12-20T05:47:32.7218060Z == patch 36 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/mockfs-test-file.patch
+2026-12-20T05:47:32.7218690Z == patch 37 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/mockfs-typed-allocation.patch
+2026-12-20T05:47:32.7219380Z == patch 38 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-lookup-trace.patch
+2026-12-20T05:47:32.7220350Z == patch 39 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-union-getattrlistbulk.patch
+2026-12-20T05:47:32.7221130Z == patch 40 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-union-lower-directory.patch
+2026-12-20T05:47:32.7221810Z == patch 41 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-union-statfs-fsid.patch
+2026-12-20T05:47:32.7222500Z == patch 42 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-work-interval-trace.patch
+2026-12-20T05:47:32.7223170Z == patch 43 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/offline-component-load-probes.patch
+2026-12-20T05:47:32.7223850Z == patch 44 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/offline-legacy-start.patch
+2026-12-20T05:47:32.7224490Z == patch 45 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/offline-native-gpu-broker.patch
+2026-12-20T05:47:32.7225180Z == patch 46 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/offline-owner-boot-manifest.patch
+2026-12-20T05:47:32.7225860Z == patch 47 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/offline-owner-cache-carrier.patch
+2026-12-20T05:47:32.7226560Z == patch 48 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/offline-owner-root-binding-audit.patch
+2026-12-20T05:47:32.7227270Z == patch 49 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/offline-owner-root-crypto-probe.patch
+2026-12-20T05:47:32.7227960Z == patch 50 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/offline-owner-z-air-init.patch
+2026-12-20T05:47:32.7228790Z == patch 51 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/zzw-native-adreno-sandbox-grant.patch
+2026-12-20T05:47:32.7229530Z == patch 52 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/zzwb-native-sandbox-grant-set-properties.patch
+2026-12-20T05:47:32.7230360Z == patch 53 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/zzyc-owner-skip-launch-constraints.patch
+2026-12-20T05:47:32.7231150Z == patch 54 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-4k-user-abi.patch
+2026-12-20T05:47:32.7231910Z == patch 55 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-4k-signature-hash-cache.patch
+2026-12-20T05:47:32.7232690Z == patch 56 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-4k-shared-region-slide.patch
+2026-12-20T05:47:32.7233510Z == patch 57 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-text-fixup.patch
+2026-12-20T05:47:32.7234410Z == patch 58 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/non-apple-iommu-bootstrap.patch
+2026-12-20T05:47:32.7235160Z == patch 59 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/offline-owner-systemos-mount.patch
+2026-12-20T05:47:32.7235900Z == patch 60 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/zzy-native-gpu-addon-mount.patch
+2026-12-20T05:47:32.7236550Z == patch 61 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/zzy-staged-system-apps.patch
+2026-12-20T05:47:32.7237290Z == patch 62 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/zzyb-native-cryptex-os-view.patch
+2026-12-20T05:47:32.7237950Z == patch 63 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/arm64e-threaded-starts.patch
+2026-12-20T05:47:32.7238580Z == patch 64 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-security-init.patch
+2026-12-20T05:47:32.7239230Z == patch 65 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/trustcache-runtime-layout.patch
+2026-12-20T05:47:32.7240190Z == patch 66 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/fileset-unmapped-call.patch
+2026-12-20T05:47:32.7240870Z == patch 67 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-4k-block-split.patch
+2026-12-20T05:47:32.7241550Z == patch 68 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-modload-lock-order.patch
+2026-12-20T05:47:32.7242270Z == patch 69 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-union-readdir-eof.patch
+2026-12-20T05:47:32.7243000Z == patch 70 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/arm64-ccidx-cache-info.patch
+2026-12-20T05:47:32.7243670Z == patch 71 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/arm64-pmap-remove-batch.patch
+2026-12-20T05:47:32.7244360Z == patch 72 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/arm64e-workloop-active-eventsource.patch
+2026-12-20T05:47:32.7245060Z == patch 73 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/arm64-hotpath-cache-idle.patch
+2026-12-20T05:47:32.7245830Z == patch 74 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/arm64-memorystatus-idle-warn.patch
+2026-12-20T05:47:32.7246510Z == patch 75 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/arm64-ui-critical-tg-ageout.patch
+2026-12-20T05:47:32.7247160Z == patch 76 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/arm64-bcm2837-16k-option.patch
+2026-12-20T05:47:32.7247890Z == patch 77 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/bindfs-stable-fsid-uuid-and-ls-store-persist.patch
+2026-12-20T05:47:32.7248790Z == patch 78 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-wifi-association-event.patch
+2026-12-20T05:47:32.7249650Z == patch 79 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-non-cprotect-compat.patch
+2026-12-20T05:47:32.7250310Z == patch 80 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/native-ktrace-bg-policy.patch
+2026-12-20T05:47:32.7250980Z == patch 81 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/arm64-connectivity-tg-isolation.patch
+2026-12-20T05:47:32.7251700Z == patch 82 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/arm64-user-ssbs-default.patch
+2026-12-20T05:47:32.7252440Z == patch 83 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/arm64-commpage-crypto-from-isar0.patch
+2026-12-20T05:47:32.7253420Z == patch 84 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/necp-signing-id-without-appid.patch
+2026-12-20T05:47:32.7254230Z == patch 85 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/iokit-platform-serial-string.patch
+2026-12-20T05:47:32.7255090Z == patch 86 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/shutdown-initproc-fault-and-proc-rele-guard.patch
+2026-12-20T05:47:32.7255970Z == patch 87 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/arm-save-panic-info-null-guard.patch
+2026-12-20T05:47:32.7256830Z == patch 88 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/pe-nested-panic-null-info.patch
+2026-12-20T05:47:32.7257680Z == patch 89 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/arm64-aff2-mpidr-and-16cpus.patch
+2026-12-20T05:47:32.7258510Z == patch 90 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/feeds/UniXNU-sm8550-common-ed47f610/patches/xnu-12377/sheng-platform-power.patch
+2026-12-20T05:47:32.7259500Z == patch 91 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/feeds/UniXNU-sm8550-common-ed47f610/patches/xnu-12377/native-smp-secondary.patch
+2026-12-20T05:47:32.7260370Z == patch 92 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/zzz-boot-progress.patch
+2026-12-20T05:47:32.7261280Z == patch 93 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/darwin26-syscalls.patch
+2026-12-20T05:47:32.7262000Z == patch 94 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/darwin26-kpi.patch
+2026-12-20T05:47:32.7262700Z == patch 95 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/patches/xnu-12377/darwin26-shared-region.patch
+2026-12-20T05:47:32.7263500Z == patch 96 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/armcpu-platform-sleep-hook.patch
+2026-12-20T05:47:32.7264320Z == patch 97 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/prelinked-corecrypto-start.patch
+2026-12-20T05:47:32.7265180Z == patch 98 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-source-storage.patch
+2026-12-20T05:47:32.7268640Z == patch 99 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-jetsam-thread-wake-guard.patch
+2026-12-20T05:47:32.7270920Z == patch 100 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-shared-region-size.patch
+2026-12-20T05:47:32.7272930Z == patch 101 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-ios27-bringup.patch
+2026-12-20T05:47:32.7275030Z == patch 102 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-dyld-pager-source-release.patch
+2026-12-20T05:47:32.7277190Z == patch 103 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-watchdog-policy.patch
+2026-12-20T05:47:32.7279170Z == patch 104 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-qcom-usb-debug.patch
+2026-12-20T05:47:32.7281740Z == patch 105 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-cpu-idle.patch
+2026-12-20T05:47:32.7283600Z == patch 106 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-staged-apps-union.patch
+2026-12-20T05:47:32.7285690Z == patch 107 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-8gib-bootstrap-tables.patch
+2026-12-20T05:47:32.7287610Z == patch 108 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-jetsam-floor.patch
+2026-12-20T05:47:32.7289590Z == patch 109 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-dataprotect-create.patch
+2026-12-20T05:47:32.7291800Z == patch 110 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-vmm-present-proc-filter.patch
+2026-12-20T05:47:32.7294010Z == patch 111 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-interrupt-masked-off.patch
+2026-12-20T05:47:32.7295820Z == patch 112 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-psci-idle.patch
+2026-12-20T05:47:32.7297610Z == patch 113 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-size-diagnostics.patch
+2026-12-20T05:47:32.7299680Z == patch 114 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-union-one-volume.patch
+2026-12-20T05:47:32.7301730Z == patch 115 /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU-socrates/patches/xnu/socrates-bindfs-vol-uuid.patch
+2026-12-20T05:47:32.7302960Z == step build
+2026-12-20T05:47:32.7303680Z == submodules /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU
+2026-12-20T05:47:32.7305100Z == tree /Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/socrates/ios-27.0.1-24A446-v57ap/socrates/tree
+2026-12-20T05:47:32.7308700Z unixnu: Root policy preflight failed: [Errno 2] No such file or directory: '/Users/runner/work/UniXNU-socrates/UniXNU-socrates/UniXNU/out/socrates/ios-27.0.1-24A446-v57ap/socrates/tree/scripts/policies/ios-27.0.1-24A446-v57ap/OS/verification.json'

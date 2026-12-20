@@ -1,0 +1,11 @@
+﻿2026-12-20T05:47:32.7373210Z ##[group]Run mkdir -p out
+2026-12-20T05:47:32.7373490Z [36;1mmkdir -p out[0m
+2026-12-20T05:47:32.7373860Z [36;1mfind UniXNU-socrates -maxdepth 4 \( -name '*.img' -o -name '*.fd' \) -exec cp -v {} out/ \;[0m
+2026-12-20T05:47:32.7374360Z [36;1mls -la out[0m
+2026-12-20T05:47:32.7433910Z shell: /bin/bash -e {0}
+2026-12-20T05:47:32.7434210Z env:
+2026-12-20T05:47:32.7434420Z   OS_PROFILE: ios-27.0.1-24A446-v57ap
+2026-12-20T05:47:32.7434690Z ##[endgroup]
+2026-12-20T05:47:32.8535400Z total 0
+2026-12-20T05:47:32.8541920Z drwxr-xr-x  2 runner  staff   64 Dec 20 05:47 .
+2026-12-20T05:47:32.8542880Z drwxr-xr-x  6 runner  staff  192 Dec 20 05:47 ..
