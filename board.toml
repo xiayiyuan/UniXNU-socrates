@@ -39,7 +39,6 @@ include = [
 [kernel]
 defconfig = "socrates_defconfig"
 archives = [
-  "device:scripts/apply-socrates-storage-source.py",
   "build-corecrypto-14.py",
   "build-corecrypto-14.py --namespace",
   "component:ArmDTPlatform",
@@ -49,7 +48,6 @@ archives = [
   "component:ShengUfs",
   "component:RamBlock",
   "component:AppleKeyStoreState",
-  "device:scripts/fetch-sm8550-dts.py",
   # Phase 3+: uncomment together with the Adreno740/AdrenoMetal components.
   # "fetch-adreno-inputs.py",
   # "device:scripts/prepare-socrates-gmu.py",
