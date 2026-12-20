@@ -78,33 +78,16 @@ jobs:
           bash scripts/package.sh --check --no-deps --os "$OS_PROFILE" 2>&1 | tail -100
 
 
-      - name: pin archive paths
-        run: |
-          # The defconfig names libraries as {tree}/build/...; resolve that to the
-          # absolute build tree so -force_load finds them regardless of who reads it.
-          TREE="$GITHUB_WORKSPACE/UniXNU/out/socrates/$OS_PROFILE/socrates/tree"
-          sed -i.bak "s|{tree}|$TREE|g" UniXNU-socrates/configs/socrates_defconfig
-          grep -n 'EXTRA_LD_ARCHIVES' UniXNU-socrates/configs/socrates_defconfig
-          # The defconfig value is not reaching the XNU build script, so patch the
-          # script itself: hard-wire the SourceStorage archive into the one place it
-          # reads. Remove this once the defconfig path is understood.
-          ARCHIVE="$TREE/build/sheng-source-storage/libShengSourceStorage.a"
-          sed -i '' "s|\${XNU_EXTRA_LD_ARCHIVES:-}|-Wl,-force_load,$ARCHIVE|" UniXNU/scripts/build-xnu-4k-baseline.sh
-          grep -n 'ld_archives_placeholder\|force_load,\$TREE\|libShengSourceStorage' UniXNU/scripts/build-xnu-4k-baseline.sh | head -5
 
       - name: build
         if: ${{ inputs.build == true }}
         working-directory: UniXNU-socrates
         run: |
           set -o pipefail
-          # CONFIG_XNU_EXTRA_LD_ARCHIVES in the defconfig does not reach the XNU
-          # build script as an environment variable, so the SourceStorage archive
-          # is exported here. Without it the kernel links with five undefined
-          # native_* symbols.
-          TREE="$GITHUB_WORKSPACE/UniXNU/out/socrates/$OS_PROFILE/socrates/tree"
-          export XNU_EXTRA_LD_ARCHIVES="-Wl,-force_load,$TREE/build/sheng-source-storage/libShengSourceStorage.a"
-          echo "XNU_EXTRA_LD_ARCHIVES=$XNU_EXTRA_LD_ARCHIVES"
-          bash scripts/package.sh --os "$OS_PROFILE" --uefi ../uefi-socrates 2>&1 | tail -200
+          # xnu_env() turns CONFIG_XNU_* into XNU_* and replaces {tree} itself, so
+          # the defconfig alone carries the archive. The bootstrap pass that runs
+          # first links without archives by design.
+          bash scripts/package.sh --os "$OS_PROFILE" --uefi ../uefi-socrates 2>&1 | tail -800
 
       - name: diagnose build tree
         if: always()
