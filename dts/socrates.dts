@@ -57,8 +57,13 @@
     // node and dts/socrates-reserved.dtsi together.
     memory@80000000 {
         device_type = "memory";
-        // base 0x8c0004000, size 0x200000000 (8 GiB)
-        reg = <0x8 0xc0004000 0x2 0x00000000>;
+        // 8 GB device (MemTotal 7,373,276 kB). The stock Kalama device tree
+        // reserves 27 regions, the highest ending at 0xFFE00000, so the whole low
+        // 4 GiB is spoken for and the window must live in the high bank at
+        // 0x880000000. 4 GiB is the conservative choice for the first boot; the
+        // bank can hold about 6.25 GiB on an 8 GB unit.
+        // base 0x880000000, size 0x100000000 (4 GiB)
+        reg = <0x8 0x80000000 0x1 0x00000000>;
     };
 
     cpus {

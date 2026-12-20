@@ -1,0 +1,22 @@
+{
+  "source": "evidence\\socrates.fdt",
+  "sha256": "fba2085c28175a468e067ad5253e72139ae7e24fc6e9accd892e7b2453311f2b",
+  "model": "Qualcomm Technologies, Inc. Kalama SoC",
+  "compatible": [
+    "qcom,kalama"
+  ],
+  "msm_id": [
+    "0x207",
+    "0x10000"
+  ],
+  "board_id": [
+    "0x0",
+    "0x0"
+  ],
+  "address_cells": 2,
+  "size_cells": 2,
+  "memory": [],
+  "reserved_count": 30,
+  "free_runs": [],
+  "window": null
+}

@@ -206,7 +206,7 @@ confirm_args = ["data-reset=1", "data-reset=2"]
 unique_chip_id = "0123456789abcdef"
 # 8 GiB is DarwinWindowSizeValid's hard ceiling; raise only after the memory
 # area records the real socrates banks and the chosen window.
-owned_memory_size = 0x200000000
+owned_memory_size = 0x100000000
 packed_data_ramdisk = false
 persistent_data = false
 
