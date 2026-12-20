@@ -104,6 +104,9 @@ packages = [
 # image so the payload ramdisk driver mounts it for UniXNU.
 payload = "image"
 shim = "Platforms/Xiaomi/fuxiPkg/Tools/InPlace.S"
+# dtc writes this from [device_tree] source before pack runs; without it pack
+# fails with "device tree (--dtb) not found: None".
+dtb = "device-tree/hardware.dtb"
 
 [firmware.defines]
 DEVICE_MODEL = "0"
