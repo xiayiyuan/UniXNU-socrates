@@ -15,7 +15,7 @@ example = false
 name = "socrates"
 soc = "SM8550"
 soc_source = "sm8550"
-os_profile = "ios-27.0.1-24A446-v57ap"
+os_profile = "ipados-27.0.1-24A446"
 description = "Redmi K60 Pro (socrates) SM8550 bring-up"
 kit = "socrates"
 
@@ -186,7 +186,7 @@ root_policies = "{tree}/build/sheng-source-storage/root-policies.bin"
 unixnu = "../UniXNU"
 
 [package.defconfig]
-"ios-27.0.1-24A446-v57ap" = "socrates_defconfig"
+"ipados-27.0.1-24A446" = "socrates_defconfig"
 
 [payload.install]
 title = "Install and boot"
