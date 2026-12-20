@@ -40,4 +40,5 @@ CONFIG_XNU_OWNER_DATA_VOLUME_UUID="00000000-0000-0000-0000-000000000000"
 # CONFIG_XNU_NATIVE_LEGACY_DISPLAY is not set
 
 # Phase 3+:
-# CONFIG_XNU_NATIVE_ADRENO=y
+# The SM8550 SoC fragment turns native Adreno on; Phase 1 has no GPU firmware, so turn it off explicitly.
+# CONFIG_XNU_NATIVE_ADRENO is not set
