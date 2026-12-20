@@ -36,7 +36,8 @@ CONFIG_XNU_NATIVE_RAM_BLOCK=y
 CONFIG_XNU_OWNER_DATA_VOLUME_UUID="00000000-0000-0000-0000-000000000000"
 
 # Phase 1 display: CPU presentation into the UEFI GOP framebuffer.
-CONFIG_XNU_NATIVE_LEGACY_DISPLAY=y
+# Phase 1 boots to the text console; the legacy display late archive is a per-board build script.
+# CONFIG_XNU_NATIVE_LEGACY_DISPLAY is not set
 
 # Phase 3+:
 # CONFIG_XNU_NATIVE_ADRENO=y
