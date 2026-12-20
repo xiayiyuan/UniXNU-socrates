@@ -113,3 +113,44 @@ extern "C" int native_verified_block_volume_device(const char *uuid, dev_t *devi
     strlcpy(path, candidatePath, size);
     return 1;
 }
+
+// ---------------------------------------------------------------------------
+// Phase 1 link stubs (socrates)
+//
+// build-sheng-source-storage.py assembles its objects from an explicit list that
+// still includes the board probes inherited from the fuxi port. Those probes
+// reference six symbols owned by modules socrates does not build yet. They are
+// defined weakly here, in a translation unit the builder does compile.
+//
+// Replace each one as its subsystem lands:
+//   armcpu_blackbox / armcpu_sample  -> ArmCpu telemetry (Phase 2)
+//   fuxi_latch_count                 -> Goodix GT9916S input (Phase 3)
+//   native_adsp_stats                -> ADSP probe (Phase 5)
+//   native_gpu_addon_stage           -> Adreno addon (Phase 4)
+//   native_ufs_root_diagnostics      -> ShengUfs root policy patch
+extern "C" {
+
+__attribute__((weak)) volatile uint64_t *volatile armcpu_blackbox;
+__attribute__((weak)) volatile uint64_t armcpu_sample[8][16];
+
+// Touch latch counter; nothing increments it until a touch driver exists.
+__attribute__((weak)) uint32_t fuxi_latch_count;
+
+// ADSP statistics: [0] state, [2] irq count, [15] resource count.
+__attribute__((weak)) volatile int32_t native_adsp_stats[16];
+
+// 0 = addon not ready. WifiFirmware.c and BluetoothFirmware.c return EAGAIN
+// while it is below 1, so the radio firmware readers stay closed.
+__attribute__((weak)) volatile int native_gpu_addon_stage;
+
+// Root diagnostics formatter: 0 means "no extra detail".
+__attribute__((weak)) int
+native_ufs_root_diagnostics(char *buffer, size_t capacity, const char *reason)
+{
+    (void)buffer;
+    (void)capacity;
+    (void)reason;
+    return 0;
+}
+
+}  // extern "C"
