@@ -106,7 +106,9 @@ jobs:
         if: ${{ inputs.build == true }}
         run: |
           mkdir -p out
-          find UniXNU-socrates -maxdepth 9 \( -name 'boot.img' -o -name 'payload.img' -o -name 'kernel.macho' -o -name '*.fd' -o -name 'package.manifest.json' \) -exec cp -v {} out/ \;
+          # Out lives under the framework checkout (UniXNU/out), not the device repo.
+          find UniXNU/out -maxdepth 9 \( -name 'boot.img' -o -name 'payload.img' -o -name 'kernel.macho' -o -name '*.fd' -o -name 'package.manifest.json' \) -exec cp -v {} out/ \;
+          find UniXNU-socrates/UniXNU/out -maxdepth 9 \( -name 'boot.img' -o -name 'package.manifest.json' \) -exec cp -v {} out/ \; 2>/dev/null || true
           ls -la out
 
       - uses: actions/upload-artifact@v4
