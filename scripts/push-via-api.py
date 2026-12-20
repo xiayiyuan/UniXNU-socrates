@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
-"""Push this repository through the GitHub REST API.
+"""Push this repository through the GitHub REST API, binary files included.
 
 Direct git-over-https to github.com is not reachable from this host (port 443
 times out) while api.github.com is reachable, so the tree goes up through the Git
-Data API.
-
-A brand-new empty repository rejects a bare tree creation, so the first file is
-committed with the Contents API, then the remaining files land in one tree on top
-of that commit.
+Data API: one blob per file (base64, so binary survives), one tree, one commit.
 
 Usage:
     GITHUB_TOKEN=... python scripts/push-via-api.py --repo owner/name --message "..."
@@ -62,48 +58,48 @@ def main() -> int:
     if not token:
         raise SystemExit('GITHUB_TOKEN is not set')
 
-    files = []
-    skipped = []
-    for relative in tracked_files():
-        try:
-            text = (ROOT / relative).read_bytes().decode('utf-8').replace('\r\n', '\n')
-        except UnicodeDecodeError:
-            skipped.append(relative)
-            continue
-        files.append((relative, text))
-    print(f'{len(files)} text files, {len(skipped)} binary skipped')
+    paths = tracked_files()
+    print(f'{len(paths)} tracked files')
 
-    # 1. bootstrap: one file through the Contents API so the repository is not empty
-    seed_path, seed_text = files[0]
+    # 1. bootstrap so the repository is no longer empty
     try:
-        call('PUT', f'/repos/{args.repo}/contents/{seed_path}', token, {
-            'message': 'init', 'content': base64.b64encode(seed_text.encode()).decode(),
+        call('GET', f'/repos/{args.repo}/git/ref/heads/{args.branch}', token)
+    except RuntimeError:
+        seed = 'README.md' if 'README.md' in paths else paths[0]
+        call('PUT', f'/repos/{args.repo}/contents/{seed}', token, {
+            'message': 'init',
+            'content': base64.b64encode((ROOT / seed).read_bytes()).decode(),
         })
-        print(f'bootstrap commit with {seed_path}')
-    except RuntimeError as error:
-        if '422' not in str(error) and '409' not in str(error):
-            raise
-        print(f'{seed_path} already present, continuing')
+        print(f'bootstrap commit with {seed}')
 
-    # 2. the rest in a single tree on top of the bootstrap commit
     ref = call('GET', f'/repos/{args.repo}/git/ref/heads/{args.branch}', token)
     head = ref['object']['sha']
     parent_tree = call('GET', f'/repos/{args.repo}/git/commits/{head}', token)['tree']['sha']
     print(f'head {head[:8]} tree {parent_tree[:8]}')
 
-    entries = [{'path': path, 'mode': '100644', 'type': 'blob', 'content': text}
-               for path, text in files[1:]]
+    # 2. one blob per file; base64 keeps binaries intact
+    entries = []
+    binary = 0
+    for index, relative in enumerate(paths, 1):
+        raw = (ROOT / relative).read_bytes()
+        blob = call('POST', f'/repos/{args.repo}/git/blobs', token, {
+            'content': base64.b64encode(raw).decode(),
+            'encoding': 'base64',
+        })
+        entries.append({'path': relative, 'mode': '100644', 'type': 'blob', 'sha': blob['sha']})
+        if b'\0' in raw[:8000]:
+            binary += 1
+        if index % 20 == 0:
+            print(f'  {index}/{len(paths)} blobs')
+    print(f'{len(entries)} blobs uploaded ({binary} look binary)')
+
     tree = call('POST', f'/repos/{args.repo}/git/trees', token,
                 {'base_tree': parent_tree, 'tree': entries})
-    print(f'tree {tree["sha"][:8]} with {len(entries)} entries')
-
     commit = call('POST', f'/repos/{args.repo}/git/commits', token,
                   {'message': args.message, 'tree': tree['sha'], 'parents': [head]})
-    print(f'commit {commit["sha"][:8]}')
-
     call('PATCH', f'/repos/{args.repo}/git/refs/heads/{args.branch}', token,
          {'sha': commit['sha'], 'force': True})
-    print(f'ref refs/heads/{args.branch} -> {commit["sha"][:8]}')
+    print(f'commit {commit["sha"][:8]} -> refs/heads/{args.branch}')
     return 0
 
 

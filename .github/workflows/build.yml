@@ -74,12 +74,14 @@ jobs:
       - name: check
         working-directory: UniXNU-socrates
         run: |
+          set -o pipefail
           bash scripts/package.sh --check --no-deps --os "$OS_PROFILE" 2>&1 | tail -100
 
       - name: build
         if: ${{ inputs.build == true }}
         working-directory: UniXNU-socrates
         run: |
+          set -o pipefail
           bash scripts/package.sh --os "$OS_PROFILE" --uefi ../uefi-socrates 2>&1 | tail -200
 
       - name: collect artifacts

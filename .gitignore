@@ -31,3 +31,6 @@ evidence/*.log
 # Python
 __pycache__/
 *.pyc
+
+# CI log dumps
+evidence/ci*/
