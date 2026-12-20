@@ -43,7 +43,7 @@ jobs:
       - name: checkout board firmware
         uses: actions/checkout@v4
         with:
-          repository: Mrioosts/uefi-fuxi
+          repository: xiayiyuan/uefi-fuxi
           path: uefi-socrates
           submodules: recursive
 

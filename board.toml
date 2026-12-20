@@ -70,15 +70,13 @@ include_dirs = ["soc:dts"]
 [firmware]
 # Board UEFI configuration and paths.
 #
-# FAST PATH: this points at the fuxi platform package inside a fork of
-# uefi-fuxi. The two boards share SM8550, the GIC, the UFS controller and the
-# DPU generation, so this firmware can reach the UEFI menu and hand off a
-# framebuffer. It is NOT a socrates port: DRAM banks, panel timing, GPIO map and
-# power rails are Xiaomi 13's. Replace `config`/`dsc`/`fd`/`shim` with
-# socratesPkg once that package exists (see docs/PORTING-PLAN.md, gate P1).
-config = "fuxi"
-dsc = "Platforms/Xiaomi/fuxiPkg/fuxi.dsc"
-fd = "Build/fuxiPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+# socratesPkg lives in the same fork, derived from shengPkg (Xiaomi Pad 6S Pro,
+# the closest published SM8550 platform package): same SoC, same UFS generation,
+# same Kailua platform support. The memory table still carries sheng's carve-outs
+# and is replaced in a follow-up; everything else is renamed, not re-authored.
+config = "socrates"
+dsc = "Platforms/Xiaomi/socratesPkg/socrates.dsc"
+fd = "Build/socratesPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
 patches = [
   "Resources/MuPatches/AsmMacroLib.patch",
   "Resources/MuPatches/Auth-Service.patch",
