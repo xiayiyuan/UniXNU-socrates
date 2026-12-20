@@ -47,6 +47,10 @@ archives = [
   "component:SoftwareAES",
   "build-libpthread-kernel.py",
   "component:ShengUfs",
+  # Builds libShengSourceStorage.a, which defines native_source_storage_start and
+  # the native_verified_block_* surface that the XNU patches call into. Without it
+  # the kernel links with five undefined symbols.
+  "build-sheng-source-storage.py",
   "component:RamBlock",
   "component:AppleKeyStoreState",
   # Phase 3+: uncomment together with the Adreno740/AdrenoMetal components.
