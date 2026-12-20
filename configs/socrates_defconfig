@@ -27,7 +27,8 @@ CONFIG_XNU_OWNER_CACHE_MOUNT=y
 CONFIG_XNU_OWNER_CACHE_STARTUP=y
 CONFIG_XNU_OWNER_BOOT_MANIFEST=y
 CONFIG_XNU_OWNER_UNION_SYSTEMOS=y
-# Phase 1 has no persistent Data seed, so the Data volume is not mounted yet.\n# CONFIG_XNU_OWNER_DATA_MOUNT is not set
+# Phase 1 has no persistent Data seed, so the Data volume is not mounted yet.
+# CONFIG_XNU_OWNER_DATA_MOUNT is not set
 CONFIG_XNU_NATIVE_RAM_BLOCK=y
 
 # REQUIRED_SOCRATES_DATA_VOLUME_UUID: generate a fresh UUID for this board so the

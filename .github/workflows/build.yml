@@ -36,7 +36,7 @@ jobs:
       - name: checkout framework
         uses: actions/checkout@v4
         with:
-          repository: UniXNU/UniXNU
+          repository: Mrioosts/UniXNU
           path: UniXNU
           submodules: recursive
 
