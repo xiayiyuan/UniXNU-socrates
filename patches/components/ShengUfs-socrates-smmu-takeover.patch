@@ -1,0 +1,43 @@
+--- a/SmmuTakeover.h
++++ b/SmmuTakeover.h
+@@ -18,6 +18,21 @@
+     default: return 0;
+   }
+ }
++// True when no translating stream other than `slot` aims at `bank`: taking that
++// context bank over cannot disturb another device.
++template <class Read>
++static bool smmuBankSolelyMapped(Read read, unsigned count, unsigned bank, unsigned slot)
++{
++  for (unsigned i = 0; i < count; ++i) {
++    if (i == slot) continue;
++    uint32_t smr = read(0x800 + 4 * i);
++    if (!(smr & 0x80000000U)) continue;
++    uint32_t s2cr = read(0xc00 + 4 * i);
++    if (((s2cr >> 16) & 3) == 0 && (s2cr & 255) == bank) return false;
++  }
++  return true;
++}
++
+ // One attempt with a given context bank (counted from the top). The caller falls back to lower banks when this one is held by another stream.
+ // `movable`: with a nonzero count, our stream's own entry may be taken off any of that many banks at the top, or its bank be reset.
+ template <class Read>
+@@ -58,9 +73,17 @@
+     bool translates = ((s2cr >> 16) & 3) == 0;
+     bool ourBank = translates && (s2cr & 255) == p.bank;
+     bool canMove = translates && (s2cr & 255) < banks && (s2cr & 255) + movable >= banks;
++    // socrates: XBL hands the UFS host over with stream 0x60 already translated on bank 0,
++    // the bottom of the window. canMove counts down from the top, so it never covers that
++    // entry and the boot stops on "conflicting UFS stream mapping". An unmasked single
++    // entry for our own stream may be taken over from any bank below ours when no other
++    // translating stream shares that bank; the target bank is set up from scratch and the
++    // entry is repointed at it, which is what the move path already does.
++    bool soleOccupant = translates && (s2cr & 255) < banks &&
++                        smmuBankSolelyMapped(read, count, s2cr & 255, i);
+     if (match) {
+       ++matches;
+-      if (matches > 1 || mask || (!ourBank && !canMove)) {
++      if (matches > 1 || mask || (!ourBank && !canMove && !soleOccupant)) {
+         p.slot = i; p.smr = smr; p.s2cr = s2cr;
+         p.error = "conflicting UFS stream mapping"; return p;
+       }

@@ -15,6 +15,7 @@ source = root / 'drivers/ShengUfs'
 patches = [
     device / 'patches/components/ShengUfs-socrates-root.patch',
     device / 'patches/components/ShengUfs-socrates-smmu-dump.patch',
+    device / 'patches/components/ShengUfs-socrates-smmu-takeover.patch',
 ]
 
 
@@ -36,7 +37,8 @@ for patch in patches:
     apply(patch, '--reverse', '--check')
 
 text = (source / 'NativeUfs.cpp').read_text()
-for marker in ('int native_ufs_root_diagnostics (', 'NATIVE_UFS smmu: %s stream='):
+for marker in ('int native_ufs_root_diagnostics (', 'NATIVE_UFS smmu: %s stream=',
+               'smmuBankSolelyMapped'):
     if marker not in text:
         raise SystemExit(f'Missing {marker} after patching ShengUfs')
 print('Verified ShengUfs socrates root partition policy and SMMU diagnostics')
