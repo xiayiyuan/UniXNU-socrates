@@ -36,9 +36,13 @@ for patch in patches:
         apply(patch)
     apply(patch, '--reverse', '--check')
 
-text = (source / 'NativeUfs.cpp').read_text()
-for marker in ('int native_ufs_root_diagnostics (', 'NATIVE_UFS smmu: %s stream=',
-               'smmuBankSolelyMapped'):
-    if marker not in text:
-        raise SystemExit(f'Missing {marker} after patching ShengUfs')
+checks = {
+    'NativeUfs.cpp': ('int native_ufs_root_diagnostics (', 'NATIVE_UFS smmu: %s stream='),
+    'SmmuTakeover.h': ('smmuBankSolelyMapped',),
+}
+for name, markers in checks.items():
+    text = (source / name).read_text()
+    for marker in markers:
+        if marker not in text:
+            raise SystemExit(f'Missing {marker} in {name} after patching ShengUfs')
 print('Verified ShengUfs socrates root partition policy and SMMU diagnostics')
