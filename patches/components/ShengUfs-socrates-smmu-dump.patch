@@ -1,0 +1,22 @@
+--- a/NativeUfs.cpp
++++ b/NativeUfs.cpp
+@@ -404,7 +404,7 @@
+     gRootDiagnostic.result = static_cast<uint32_t> (kIOReturnNotReady);
+     gRootDiagnostic.smr = plan.smr; gRootDiagnostic.s2cr = plan.s2cr;
+     rootDiagnosticFailure (plan.error);
+-    panic ("NATIVE_UFS smmu: %s slot=%u smr=%x s2cr=%x", plan.error, plan.slot, plan.smr, plan.s2cr);
++    // socrates has no UART. The panic screen is the only console, so the message carries
+    // the firmware's apps-SMMU state at hand-off: which stream the driver asked for, what
+    // the planner decided, and the first eight stream-match groups.
+    panic ("NATIVE_UFS smmu: %s stream=%x slot=%u bank=%u smr=%x s2cr=%x scr0=%x idr=%x/%x/%x"
+           "\nsmr=%x %x %x %x %x %x %x %x"
+           "\ns2cr=%x %x %x %x %x %x %x %x",
+           plan.error, (unsigned) stream, plan.slot, plan.bank, plan.smr, plan.s2cr,
+           read32 (smmu, 0x00), read32 (smmu, 0x20), read32 (smmu, 0x24), read32 (smmu, 0x28),
+           read32 (smmu, 0x800), read32 (smmu, 0x804), read32 (smmu, 0x808), read32 (smmu, 0x80c),
+           read32 (smmu, 0x810), read32 (smmu, 0x814), read32 (smmu, 0x818), read32 (smmu, 0x81c),
+           read32 (smmu, 0xc00), read32 (smmu, 0xc04), read32 (smmu, 0xc08), read32 (smmu, 0xc0c),
+           read32 (smmu, 0xc10), read32 (smmu, 0xc14), read32 (smmu, 0xc18), read32 (smmu, 0xc1c));
+   }
+   unsigned bank = plan.bank, index = plan.slot;
+   uintptr_t cb = smmu + (plan.pages + bank) * 4096;

@@ -12,10 +12,13 @@ import subprocess
 root = Path.cwd()
 device = Path(os.environ.get('UNIXNU_DEVICE', Path(__file__).resolve().parents[1]))
 source = root / 'drivers/ShengUfs'
-patch = device / 'patches/components/ShengUfs-socrates-root.patch'
+patches = [
+    device / 'patches/components/ShengUfs-socrates-root.patch',
+    device / 'patches/components/ShengUfs-socrates-smmu-dump.patch',
+]
 
 
-def apply(*flags, check=True):
+def apply(patch, *flags, check=True):
     return subprocess.run(
         ['git', '-C', str(source.resolve()), 'apply', *flags, str(patch.resolve())],
         check=check, capture_output=not check)
@@ -24,11 +27,16 @@ def apply(*flags, check=True):
 if not source.exists():
     raise SystemExit(f'Missing ShengUfs checkout at {source}; run "unixnu fetch" first')
 
-if apply('--reverse', '--check', check=False).returncode:
-    apply('--check')
-    apply()
-apply('--reverse', '--check')
+for patch in patches:
+    if not patch.exists():
+        raise SystemExit(f'Missing patch {patch}')
+    if apply(patch, '--reverse', '--check', check=False).returncode:
+        apply(patch, '--check')
+        apply(patch)
+    apply(patch, '--reverse', '--check')
 
-if 'int native_ufs_root_diagnostics (' not in (source / 'NativeUfs.cpp').read_text():
-    raise SystemExit('Missing socrates UFS root diagnostics after patch')
-print('Verified ShengUfs socrates root partition policy')
+text = (source / 'NativeUfs.cpp').read_text()
+for marker in ('int native_ufs_root_diagnostics (', 'NATIVE_UFS smmu: %s stream='):
+    if marker not in text:
+        raise SystemExit(f'Missing {marker} after patching ShengUfs')
+print('Verified ShengUfs socrates root partition policy and SMMU diagnostics')
