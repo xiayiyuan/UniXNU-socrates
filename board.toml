@@ -53,6 +53,9 @@ archives = [
   "build-sheng-source-storage.py",
   "component:RamBlock",
   "component:AppleKeyStoreState",
+  # Phase 1 link stubs: the six symbols the fuxi-derived probes and patches call
+  # into. Built from package/SocratesLinkStubs.c and force-loaded by the defconfig.
+  "device:scripts/build-socrates-link-stubs.py",
   # Phase 3+: uncomment together with the Adreno740/AdrenoMetal components.
   # "fetch-adreno-inputs.py",
   # "device:scripts/prepare-socrates-gmu.py",
