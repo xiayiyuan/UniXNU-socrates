@@ -1,0 +1,40 @@
+name: relay
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: source run id
+        required: true
+      tag:
+        description: release tag
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: move artifact to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RID: ${{ inputs.run_id }}
+          TAG: ${{ inputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          AID=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/actions/runs/$RID/artifacts" \
+            | python3 -c 'import json,sys; a=[x for x in json.load(sys.stdin)["artifacts"] if x["name"]=="socrates-images"]; print(a[0]["id"])')
+          echo "artifact $AID"
+          curl -sSL -H "Authorization: Bearer $GH_TOKEN" -o art.zip \
+            "https://api.github.com/repos/$REPO/actions/artifacts/$AID/zip"
+          ls -l art.zip
+          RID2=$(curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            -d "{\"tag_name\":\"$TAG\",\"name\":\"$TAG\"}" \
+            "https://api.github.com/repos/$REPO/releases" | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
+          echo "release $RID2"
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Content-Type: application/zip" --data-binary @art.zip \
+            "https://uploads.github.com/repos/$REPO/releases/$RID2/assets?name=art.zip"
+          echo uploaded
