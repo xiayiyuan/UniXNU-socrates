@@ -178,9 +178,11 @@ kernel_args = [
   "armcpu-edge=1",
   "edge-prime-cpu=7",
   "jetsam-min-mb=256",
-  # Storage: root comes from the dedicated "unixnu" GPT partition, Android userdata stays intact.
+  # Storage: there is no dedicated unixnu partition on socrates. The iOS root image
+  # lives at the start of Android userdata; flashing it erases Android.
   "native-source-storage=1",
   "native-ufs-root=1",
+  "vermeer-root-partition=userdata",
   "data-persist=2",
   "owner-staged-apps=1",
   "-apfs_shared_datavolume",
@@ -248,14 +250,15 @@ unique_chip_id = "0123456789abcdef"
 # 8 GiB is DarwinWindowSizeValid's hard ceiling; raise only after the memory
 # area records the real socrates banks and the chosen window.
 owned_memory_size = 0x100000000
-packed_data_ramdisk = false
-persistent_data = false
+packed_data_ramdisk = true
+persistent_data = true
 
 [userdata]
-# REQUIRED_ after scripts/collect-evidence.ps1: use 4096-byte LBAs from
-# /sys/class/block/sda/size and keep the window inside Android userdata.
-first_lba = 0 # REQUIRED_SOCRATES_UNIXNU_FIRST_LBA
-last_lba = 0  # REQUIRED_SOCRATES_UNIXNU_LAST_LBA
+# Redmi K60 Pro (socrates) Android userdata: /dev/block/sdc95 starts at 512-byte
+# sector 36159488 and is 463126464 sectors long, i.e. 4096-byte LBAs 4519936..62410743
+# (220.8 GiB). Verified on the phone with getprop/sysfs before this was written.
+first_lba = 4519936
+last_lba = 62410743
 lba_bytes = 4096
 
 [adt.chosen.u32]

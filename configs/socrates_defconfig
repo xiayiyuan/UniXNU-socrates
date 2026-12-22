@@ -27,12 +27,12 @@ CONFIG_XNU_OWNER_CACHE_MOUNT=y
 CONFIG_XNU_OWNER_CACHE_STARTUP=y
 CONFIG_XNU_OWNER_BOOT_MANIFEST=y
 CONFIG_XNU_OWNER_UNION_SYSTEMOS=y
-# Phase 1 has no persistent Data seed, so the Data volume is not mounted yet.
-# CONFIG_XNU_OWNER_DATA_MOUNT is not set
+# Persistent Data: prepare-fuxi-data-seed.py builds a 119 GiB packed APFS seed
+# from the IPSW's /private/var and rewrites the UUID line below for this install.
+CONFIG_XNU_OWNER_DATA_MOUNT=y
 CONFIG_XNU_NATIVE_RAM_BLOCK=y
 
-# REQUIRED_SOCRATES_DATA_VOLUME_UUID: generate a fresh UUID for this board so the
-# volatile Data volume never collides with a fuxi install on the same host.
+# Filled in by scripts/prepare-fuxi-data-seed.py --update-defconfig during CI.
 CONFIG_XNU_OWNER_DATA_VOLUME_UUID="00000000-0000-0000-0000-000000000000"
 
 # Phase 1 display: CPU presentation into the UEFI GOP framebuffer.
