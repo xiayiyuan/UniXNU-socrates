@@ -1,0 +1,21 @@
+name: probe-macos
+
+on:
+  push:
+    paths:
+      - .github/workflows/probe.yml
+
+jobs:
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        label: [macos-15, macos-14, macos-15-intel]
+    runs-on: ${{ matrix.label }}
+    steps:
+      - run: |
+          sw_vers
+          uname -m
+          xcodebuild -version || true
+          command -v aea || true
+          command -v hdiutil || true
