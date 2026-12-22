@@ -83,7 +83,7 @@ jobs:
 
 
       - name: build
-        if: ${{ inputs.build == true }}
+        if: ${{ inputs.build == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[build]')) }}
         working-directory: UniXNU-socrates
         run: |
           set -o pipefail
@@ -106,7 +106,7 @@ jobs:
           find UniXNU-socrates/UniXNU/out -name 'boot.img' -o -name 'payload.img' 2>/dev/null | head -10 || true
 
       - name: collect artifacts
-        if: ${{ inputs.build == true }}
+        if: ${{ inputs.build == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[build]')) }}
         run: |
           mkdir -p out
           # Out lives under the framework checkout (UniXNU/out), not the device repo.
@@ -115,7 +115,7 @@ jobs:
           ls -la out
 
       - uses: actions/upload-artifact@v4
-        if: ${{ inputs.build == true }}
+        if: ${{ inputs.build == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[build]')) }}
         with:
           name: socrates-images
           path: out/*
