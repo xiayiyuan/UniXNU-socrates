@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add the GMU kit, firmware planner, Adreno 740 driver objects, and fuxi-signed ZAP firmware to libAdreno740.a."""
+"""Add the GMU kit, firmware planner, Adreno 740 driver objects, and socrates-signed ZAP firmware to libAdreno740.a."""
 import hashlib
 import json
 import os
@@ -13,10 +13,12 @@ DEVICE = Path(os.environ.get('UNIXNU_DEVICE') or Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from kernel_target import TRIPLE
 
-# Xiaomi 13 (fuxi) production Xiaomi SecureBoot-signed ZAP ELF
-# (from modem / /vendor/firmware_mnt/image/a740_zap.mdt + .b00/.b01/.b02; supplied out-of-band via FUXI_A740_ZAP_MBN).
-FUXI_ZAP_BYTES = 12088
-FUXI_ZAP_SHA256 = '4d6dc27cd353e5833e18c7566e0d7f8d91e2357eb99dac1ff4915d7a581ed587'
+# Redmi K60 Pro (socrates) production Xiaomi SecureBoot-signed ZAP ELF, taken from the
+# device's own stock firmware (odm/firmware/a740_zap.mbn, HyperOS V816.0.8.0.UMKCNXM).
+# The blob is device-signed, so fuxi's a740_zap.mbn (a different signature) cannot be
+# substituted. It is committed at firmware/a740_zap.mbn; SOCRATES_A740_ZAP_MBN overrides.
+SOCRATES_ZAP_BYTES = 12088
+SOCRATES_ZAP_SHA256 = '2e069a36502f24a18733eb963d9bcf214dfcdcb797998b1fe7e6d40969343166'
 
 c_recipe = json.loads((ROOT / 'build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/bsd/DEVELOPMENT/bsd_init.o.json').read_text().strip().rstrip(','))
 cxx_recipe = json.loads((ROOT / 'build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/iokit/DEVELOPMENT/IOPlatformExpert.cpo.json').read_text().strip().rstrip(','))
@@ -96,21 +98,21 @@ for source in sources:
     objects.append(obj)
 
 # GMU and SQE firmware come from fetch-adreno-inputs.py (pinned in UniXNU scripts/data/adreno-inputs.json);
-# the Xiaomi 13 TrustZone-signed ZAP ELF comes from FUXI_A740_ZAP_MBN (never committed to Git).
+# the socrates TrustZone-signed ZAP ELF comes from firmware/a740_zap.mbn (or SOCRATES_A740_ZAP_MBN).
 pins = json.loads((ROOT / 'scripts/data/adreno-inputs.json').read_text())['firmware']['files']
 local = ROOT / '.cache/firmware/sheng-gpu'
-zap_env = os.environ.get('FUXI_A740_ZAP_MBN')
-zap_path = Path(zap_env).expanduser().resolve() if zap_env else (ROOT / '.cache/firmware/fuxi-gpu/a740_zap.mbn')
-# socrates bring-up: the Xiaomi-signed a740_zap.mbn blob is not in this repository.
-# Until it is supplied (FUXI_A740_ZAP_MBN), stage a zero placeholder of the pinned
-# length so the link and object layout can be validated. The placeholder is NOT a
-# bootable ZAP image: hardware GPU bring-up will fault at GMU start.
+zap_env = os.environ.get('SOCRATES_A740_ZAP_MBN')
+zap_path = Path(zap_env).expanduser().resolve() if zap_env else (DEVICE / 'firmware/a740_zap.mbn')
+# A missing blob stops the build; the zero placeholder is only for local structure
+# experiments and must never be flashed (hardware GPU bring-up faults at GMU start).
 zap_placeholder = False
 if not zap_path.is_file():
+    if os.environ.get('SOCRATES_A740_ZAP_ALLOW_PLACEHOLDER') != '1':
+        raise SystemExit('missing socrates a740_zap.mbn at %s (set SOCRATES_A740_ZAP_MBN or commit firmware/a740_zap.mbn)' % zap_path)
     zap_path.parent.mkdir(parents=True, exist_ok=True)
-    zap_path.write_bytes(bytes(FUXI_ZAP_BYTES))
+    zap_path.write_bytes(bytes(SOCRATES_ZAP_BYTES))
     zap_placeholder = True
-    print('WARNING: a740_zap.mbn absent; embedding a %d-byte zero placeholder' % FUXI_ZAP_BYTES)
+    print('WARNING: a740_zap.mbn absent; embedding a %d-byte zero placeholder' % SOCRATES_ZAP_BYTES)
 
 embedded = [
     ('_native_adreno_firmware_image', local / 'qcom/gmu_gen70200.bin',
@@ -118,13 +120,13 @@ embedded = [
     ('_native_adreno_sqe_firmware_image', local / 'qcom/a740_sqe.fw',
      pins['qcom/a740_sqe.fw']['bytes'], pins['qcom/a740_sqe.fw']['sha256'], 'qcom/a740_sqe.fw'),
     ('_native_adreno_zap_image', zap_path,
-     FUXI_ZAP_BYTES, FUXI_ZAP_SHA256, 'fuxi/a740_zap.mbn'),
+     SOCRATES_ZAP_BYTES, SOCRATES_ZAP_SHA256, 'socrates/a740_zap.mbn'),
 ]
 assembly = ['.section __DATA_CONST,__const']
 for label, path, expected_bytes, expected_sha, desc in embedded:
     blob = path.read_bytes() if path.is_file() else b''
     actual_sha = hashlib.sha256(blob).hexdigest() if blob else '<missing>'
-    if zap_placeholder and desc == 'fuxi/a740_zap.mbn':
+    if zap_placeholder and desc == 'socrates/a740_zap.mbn':
         pass
     elif len(blob) != expected_bytes or actual_sha != expected_sha:
         sys.exit(f'firmware {desc} at {path} is missing or does not match its pin '
@@ -149,5 +151,5 @@ missing = [s for s in (
 ) if (' T ' + s) not in defined and (' S ' + s) not in defined]
 if missing:
     sys.exit('Required kit definitions absent: ' + ', '.join(missing))
-print('PASS: %d fuxi Adreno 740 kit objects archived (with fuxi TZ-signed a740_zap.mbn) and all required symbols present'
+print('PASS: %d socrates Adreno 740 kit objects archived (with socrates TZ-signed a740_zap.mbn) and all required symbols present'
       % len(objects))
