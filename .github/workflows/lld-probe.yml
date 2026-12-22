@@ -25,6 +25,8 @@ jobs:
             echo "== $p"
             ls "$p" | grep -E 'lld|ld64' || true
           done
+          echo "--- Homebrew versions"
+          brew list --versions llvm@20 llvm@22 zstd lld@20 || true
           echo "--- PATH lookup"
           command -v lld-link || true
           command -v ld64.lld || true
@@ -33,7 +35,9 @@ jobs:
       - name: install lld@20
         run: |
           set -euo pipefail
-          time brew install lld@20
+          echo "before install"
+          brew list --versions llvm@20 llvm@22 zstd lld@20 || true
+          time brew install --ignore-dependencies --force-bottle lld@20
           LLD_PREFIX="$(brew --prefix lld@20)"
           echo "lld prefix: $LLD_PREFIX"
           ls -la "$LLD_PREFIX/bin"
