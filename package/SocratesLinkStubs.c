@@ -39,3 +39,10 @@ native_ufs_root_diagnostics(char *buffer, size_t capacity, const char *reason)
 	(void)reason;
 	return 0;
 }
+
+/* QcomIris video probe: package/VideoProbe.cpp in fuxi's touch archive defines
+ * it; socrates does not build that archive and the legacy display probe calls
+ * it only when sheng-video is enabled. */
+__attribute__((weak)) void sheng_video_probe(void)
+{
+}

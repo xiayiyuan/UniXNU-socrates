@@ -71,6 +71,9 @@ archives = [
   # Phase 1 link stubs: the six symbols the fuxi-derived probes and patches call
   # into. Built from package/SocratesLinkStubs.c and force-loaded by the defconfig.
   "device:scripts/build-socrates-link-stubs.py",
+  # SM8550 platform helpers that fuxi's USB/display archives call (QcomRpmh and
+  # Sm8550Gcc); fuxi got them from libFuxiTouchHid.a, which socrates does not build.
+  "device:scripts/build-socrates-platform.py",
   # Phase 3: Adreno 740 kernel GPU driver, ported from the hardware-verified fuxi
   # port. fetch-adreno-inputs.py stages the pinned Linux drm/msm source, the
   # register XML, gmu_gen70200.bin and a740_sqe.fw; the prepare-* steps derive
