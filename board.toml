@@ -158,7 +158,9 @@ SHIP_MODE = "FALSE"
 
 [payload]
 volume = "SOCRATESESP"
-size_mib = 192
+# boot.img is boot_shim + 3 MiB FD + this volume, and must fit the 192 MiB boot_a
+# partition. 185 MiB is the same budget fuxi uses to leave room for the header/FD.
+size_mib = 185
 loader = "firmware"
 title = "UniXNU"
 panic_screen = true
