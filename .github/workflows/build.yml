@@ -108,7 +108,7 @@ jobs:
           python3 scripts/prepare-fuxi-root-policies.py \
             --os "$OS_PROFILE" \
             --raw-dir "$RUNNER_TEMP/socrates-raw" \
-            --build-tables 2>&1 | tail -80
+            --build-tables --keep-dmg 2>&1 | tail -80
 
       - name: restore persistent data seed cache
         id: data-seed-cache
@@ -153,6 +153,7 @@ jobs:
           # the defconfig alone carries the archive. The bootstrap pass that runs
           # first links without archives by design.
           bash scripts/package.sh --os "$OS_PROFILE" --uefi ../uefi-socrates \
+            --edk2 ../uefi-socrates/Mu_Basecore \
             --trust-cache "$RUNNER_TEMP/apple-trust.bundle" \
             --data-ramdisk "$GITHUB_WORKSPACE/UniXNU/out/socrates/$OS_PROFILE/socrates/fuxi-root/socrates-data.dbr" \
             2>&1 | tail -800
