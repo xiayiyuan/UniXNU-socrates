@@ -76,3 +76,19 @@ jobs:
           test -n "$cver"
           test "$cver" = "$lver"
           echo "CLANG_BIN=$d"
+
+      - name: check remaining build tools
+        run: |
+          set -uo pipefail
+          for t in unifdef llvm-lib llvm-rc fdtget fdtput lzfse aea compression_tool ld.lld ld64.lld hdiutil xcodebuild; do
+            if command -v "$t" >/dev/null 2>&1; then
+              echo "OK $t $(command -v "$t")"
+            else
+              echo "MISSING $t"
+            fi
+          done
+          for t in llvm-lib llvm-rc clang; do
+            ls -l "/usr/local/opt/llvm@20/bin/$t" 2>/dev/null || echo "NO llvm20 $t"
+          done
+          xcodebuild -version || true
+          xcodebuild -showsdks 2>/dev/null | grep -E 'iphoneos|macosx' || true
