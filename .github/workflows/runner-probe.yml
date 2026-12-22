@@ -1,0 +1,36 @@
+name: runner-probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [runner-probe]
+
+concurrency:
+  group: runner-probe-${{ github.ref }}-${{ strategy.job-index }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        label: [macos-15, macos-15-intel, macos-26-intel, xcode-27]
+    runs-on: ${{ matrix.label }}
+    timeout-minutes: 25
+    steps:
+      - name: runner facts
+        run: |
+          echo "label=${{ matrix.label }}"
+          sw_vers
+          uname -m
+          xcodebuild -version
+          echo "brew=$(brew --prefix)"
+          for t in cmake ninja pkg-config pkgconf openssl bison dtc mcopy ipsw lld llvm-objcopy; do
+            printf '%-14s' "$t"
+            command -v "$t" || echo MISSING
+          done
+          df -h /
+          sysctl -n hw.memsize hw.ncpu
