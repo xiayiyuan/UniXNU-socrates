@@ -28,8 +28,11 @@ import subprocess
 ROOT = Path.cwd().resolve()
 DEVICE = Path(os.environ.get('UNIXNU_DEVICE') or Path(__file__).resolve().parents[1]).resolve()
 OUT = ROOT / 'build/socrates-platform'
-COMPILE_RECORD = ROOT / 'build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/pexpert/DEVELOPMENT/pe_kprintf.o.json'
+COMPILE_RECORD = ROOT / 'build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/osfmk/DEVELOPMENT/startup.o.json'
 
+# Draw flags from an osfmk compile record. fuxi's touch archive compiles these
+# same SM8550 sources with startup.o.json; the pexpert record adds PEX headers
+# that redeclare printf() and conflict with IOKit/libkern's int printf(...).
 SOURCES = (
     (DEVICE / 'package/QcomRpmh.c', (DEVICE / 'package',)),
     (ROOT / 'kits/Sm8550Platform/Sm8550Gcc.c',
@@ -118,7 +121,7 @@ def find_tool(name: str, compiler: str) -> str:
 
 
 def main() -> None:
-    record_path = first_match('build/xnu/ios-obj/*/pexpert/DEVELOPMENT/pe_kprintf.o.json', COMPILE_RECORD)
+    record_path = first_match('build/xnu/ios-obj/*/osfmk/DEVELOPMENT/startup.o.json', COMPILE_RECORD)
     if not record_path.is_file():
         raise SystemExit(f'XNU compile record missing: {record_path}')
     for source, _ in SOURCES:
