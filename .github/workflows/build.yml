@@ -234,6 +234,66 @@ jobs:
           echo "--- logs"
           tail -n 80 UniXNU/out/socrates/*/*/logs/*.log 2>/dev/null || true
 
+      - name: diagnose chained imports
+        if: always()
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import struct
+          from pathlib import Path
+          LC_DYLD_CHAINED_FIXUPS = 0x80000034
+          paths = list(Path('UniXNU/out').rglob('mach.*.unstripped.noctf'))
+          if not paths:
+              print('no native kernel image found')
+          for path in paths:
+              data = path.read_bytes()
+              ncmds, = struct.unpack_from('<I', data, 16)
+              off = 32
+              command = None
+              for _ in range(ncmds):
+                  cmd, size = struct.unpack_from('<II', data, off)
+                  if cmd == LC_DYLD_CHAINED_FIXUPS:
+                      command = off
+                      break
+                  off += size
+              if command is None:
+                  print(f'{path}: no LC_DYLD_CHAINED_FIXUPS')
+                  continue
+              dataoff, _ = struct.unpack_from('<II', data, command + 8)
+              _, starts, imports_off, symbols_off, count, imports_fmt, symbols_fmt = struct.unpack_from('<7I', data, dataoff)
+              print(f'{path}: chained imports={count} imports_format={imports_fmt} symbols_format={symbols_fmt}')
+              if not count:
+                  continue
+              if symbols_fmt != 0:
+                  print(f'  symbols_format {symbols_fmt} is not supported by this diagnostic')
+                  continue
+              at = dataoff + imports_off
+              pool = dataoff + symbols_off
+              for i in range(count):
+                  if imports_fmt == 1:
+                      value, = struct.unpack_from('<I', data, at + 4 * i)
+                  elif imports_fmt == 2:
+                      value, _addend = struct.unpack_from('<II', data, at + 8 * i)
+                  elif imports_fmt == 3:
+                      value, = struct.unpack_from('<Q', data, at + 8 * i)
+                      lib = value & 0xffff
+                      weak = (value >> 16) & 1
+                      name_off = value >> 32
+                      start = pool + name_off
+                      name = data[start:data.index(b'\0', start)].decode('latin1')
+                      print(f'  {name} (library {lib}, weak={weak})')
+                      continue
+                  else:
+                      print(f'  unsupported imports_format {imports_fmt}')
+                      break
+                  lib = value & 0xff
+                  weak = (value >> 8) & 1
+                  name_off = value >> 9
+                  start = pool + name_off
+                  name = data[start:data.index(b'\0', start)].decode('latin1')
+                  print(f'  {name} (library {lib}, weak={weak})')
+          PY
+
       - name: collect artifacts
         if: ${{ inputs.build == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[build]')) }}
         run: |

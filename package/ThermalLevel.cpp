@@ -42,11 +42,14 @@ extern "C" {
 extern volatile uint32_t native_thermal_info[9];
 extern volatile int32_t native_thermal_now[THERMAL_GROUPS];
 extern volatile int32_t native_battery_stats[16];
-// Weak fallback on boards without a dedicated charger driver ([10] = -1 -> THERMAL_NONE).
-volatile int32_t native_charger_stats[16] __attribute__((weak)) = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1};
-// Weak default (0) so static kernel linking succeeds when no sleep-state publisher is linked;
-// overridden automatically by a strong definition (e.g. ShengSleep.cpp) when present.
-volatile uint32_t sheng_system_sleeping __attribute__((weak)) = 0;
+// Fallback on boards without a dedicated charger driver ([10] = -1 -> THERMAL_NONE).
+// Strong on purpose: a weak definition referenced through an authenticated pointer
+// becomes a DYLD_CHAINED_IMPORT at the arm64e -fixup_chains kernel link, which
+// XnuPrelink rejects. socrates does not build ShengBattery.cpp or ShengSleep.cpp,
+// so nothing else supplies these symbols.
+volatile int32_t native_charger_stats[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1};
+// Default (0) when no sleep-state publisher is linked.
+volatile uint32_t sheng_system_sleeping = 0;
 void sheng_thermal_sample(void);
 int proc_selfpid(void);
 // This file's classes: the build takes the initializer out of __mod_init_func, the probe runs it.

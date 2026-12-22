@@ -3,13 +3,18 @@
 
 The XNU patches and the board probes carried over from the fuxi port call
 symbols that only fuxi's late touch, battery, backlight, camera and haptics
-archives define. This archive supplies weak fallbacks from
+archives define. This archive supplies strong fallbacks from
 package/SocratesLinkStubs.c using XNU's own compile record, so the kernel links
 and the memory window plus the UEFI hand-off can be validated on hardware.
 
 Every export here is a placeholder: the module that owns it replaces it as its
 subsystem lands (ArmCpu telemetry, display latch, ADSP probe, Adreno addon,
-ShengUfs root diagnostics).
+ShengUfs root diagnostics). The definitions are strong because a single
+non-hidden weak definition referenced through an authenticated pointer makes ld
+emit a DYLD_CHAINED_IMPORT entry on an arm64e -fixup_chains kernel link, which
+XnuPrelink rejects. native_ufs_root_diagnostics is the one intentional weak
+export: ShengUfs supplies its strong definition and this copy is only the
+fallback when that archive is absent.
 """
 import hashlib
 import json
@@ -161,6 +166,18 @@ def main() -> None:
     missing = REQUIRED_EXPORTS - defined
     if missing:
         raise SystemExit(f'Missing socrates link stubs: {sorted(missing)}')
+
+    # A weak definition in this archive is exactly what turns into a chained
+    # import at the kernel link. Only native_ufs_root_diagnostics is allowed to
+    # stay weak because ShengUfs provides its strong definition.
+    nm_lines = subprocess.check_output([nm, '--extern-only', '--defined-only', str(archive)],
+                                       text=True).splitlines()
+    weak = {line.split()[-1] for line in nm_lines
+            if len(line.split()) >= 2 and line.split()[-2] in ('W', 'w', 'V', 'v')}
+    unexpected_weak = (weak & REQUIRED_EXPORTS) - {'_native_ufs_root_diagnostics'}
+    if unexpected_weak:
+        raise SystemExit('Weak socrates link stubs would become chained imports: '
+                         + ', '.join(sorted(unexpected_weak)))
 
     archive_sha = sha256_file(archive)
     report_path.write_text(json.dumps({

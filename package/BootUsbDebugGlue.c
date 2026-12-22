@@ -76,7 +76,7 @@ fuxi_audio_diag_resources(void)
     return 0u;
 }
 
-__attribute__((weak)) unsigned int   /* fuxi r242: FuxiModemProbe.cpp has the real one */
+unsigned int   /* fuxi r242: FuxiModemProbe.cpp has the real one, but socrates does not build it */
 fuxi_modem_diag_resources(void)
 {
     return 0u;
