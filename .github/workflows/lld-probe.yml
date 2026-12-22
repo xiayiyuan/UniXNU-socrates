@@ -53,3 +53,26 @@ jobs:
           command -v lld-link
           lld-link --version
           brew list --versions llvm@20 lld@20 zstd
+
+      - name: match CLANGPDB toolchain with LLVM 20 and lld@20
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/clang20"
+          mkdir -p "$d"
+          for t in clang clang++ llvm-lib llvm-rc; do
+            if [ ! -x "/usr/local/opt/llvm@20/bin/$t" ]; then
+              echo "missing /usr/local/opt/llvm@20/bin/$t"
+              ls /usr/local/opt/llvm@20/bin | grep -E '^(clang|llvm-(lib|rc))' || true
+              exit 1
+            fi
+            ln -sfn "/usr/local/opt/llvm@20/bin/$t" "$d/$t"
+          done
+          ln -sfn /usr/local/opt/lld@20/bin/lld-link "$d/lld-link"
+          "$d/clang" --version
+          "$d/lld-link" --version
+          cver="$("$d/clang" --version | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | head -1)"
+          lver="$("$d/lld-link" --version | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | head -1)"
+          echo "clang=$cver lld=$lver"
+          test -n "$cver"
+          test "$cver" = "$lver"
+          echo "CLANG_BIN=$d"
