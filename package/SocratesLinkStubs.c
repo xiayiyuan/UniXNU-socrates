@@ -2,9 +2,10 @@
  * socrates Phase 1 link stubs.
  *
  * The XNU patches and the board probes inherited from the fuxi port reference
- * six symbols that only fuxi's late archives define. Until each subsystem is
- * ported, this translation unit provides them so the kernel links and the
- * memory window plus the UEFI hand-off can be validated on hardware.
+ * symbols that only fuxi's late touch, battery, backlight, camera and haptics
+ * archives define. Until each subsystem is ported, this translation unit
+ * provides weak fallbacks so the kernel links and the memory window plus the
+ * UEFI hand-off can be validated on hardware.
  *
  * Replace each one as its subsystem lands:
  *   armcpu_blackbox / armcpu_sample  -> ArmCpu telemetry
@@ -12,7 +13,17 @@
  *   native_adsp_stats                -> ADSP probe
  *   native_gpu_addon_stage           -> Adreno addon
  *   native_ufs_root_diagnostics      -> ShengUfs root policy patch
+ *   fuxi_backlight_display_power     -> fuxi backlight
+ *   fuxi_cam_sensor_probe            -> fuxi camera sensor
+ *   fuxi_haptics_probe               -> fuxi haptics
+ *   fuxi_touch_hold_ms               -> fuxi touch timing
+ *   native_battery_stats             -> fuxi battery probe
+ *   native_hid_input_events          -> fuxi HID input probe
+ *   native_hid_input_probe           -> fuxi HID input
+ *   native_legacy_panel_off          -> fuxi legacy display panel state
+ *   native_touch_probe               -> fuxi touch
  */
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -44,5 +55,35 @@ native_ufs_root_diagnostics(char *buffer, size_t capacity, const char *reason)
  * it; socrates does not build that archive and the legacy display probe calls
  * it only when sheng-video is enabled. */
 __attribute__((weak)) void sheng_video_probe(void)
+{
+}
+
+/* fuxi's touch/battery/backlight/camera/haptics archive is not built on
+ * socrates. Keep its probe entry points and counters as weak no-ops so the
+ * inherited display and power probes link; a real port overrides them. */
+__attribute__((weak)) volatile uint32_t fuxi_touch_hold_ms = 250;
+__attribute__((weak)) volatile int32_t native_battery_stats[16];
+__attribute__((weak)) volatile uint32_t native_hid_input_events[8];
+__attribute__((weak)) volatile uint32_t native_legacy_panel_off;
+
+__attribute__((weak)) void
+fuxi_backlight_display_power(bool on)
+{
+	(void)on;
+}
+
+__attribute__((weak)) void fuxi_cam_sensor_probe(void)
+{
+}
+
+__attribute__((weak)) void fuxi_haptics_probe(void)
+{
+}
+
+__attribute__((weak)) void native_hid_input_probe(void)
+{
+}
+
+__attribute__((weak)) void native_touch_probe(void)
 {
 }

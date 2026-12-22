@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build libSocratesLinkStubs.a for Redmi K60 Pro (socrates, SM8550).
 
-The XNU patches and the board probes carried over from the fuxi port call six
-symbols that only fuxi's late archives define. This archive supplies them from
+The XNU patches and the board probes carried over from the fuxi port call
+symbols that only fuxi's late touch, battery, backlight, camera and haptics
+archives define. This archive supplies weak fallbacks from
 package/SocratesLinkStubs.c using XNU's own compile record, so the kernel links
 and the memory window plus the UEFI hand-off can be validated on hardware.
 
@@ -36,9 +37,18 @@ def first_match(pattern: str, default: Path) -> Path:
 REQUIRED_EXPORTS = {
     '_armcpu_blackbox',
     '_armcpu_sample',
+    '_fuxi_backlight_display_power',
+    '_fuxi_cam_sensor_probe',
+    '_fuxi_haptics_probe',
     '_fuxi_latch_count',
+    '_fuxi_touch_hold_ms',
     '_native_adsp_stats',
+    '_native_battery_stats',
     '_native_gpu_addon_stage',
+    '_native_hid_input_events',
+    '_native_hid_input_probe',
+    '_native_legacy_panel_off',
+    '_native_touch_probe',
     '_native_ufs_root_diagnostics',
 }
 
