@@ -120,6 +120,20 @@ jobs:
             command -v "$t" >/dev/null || { echo "missing tool: $t"; exit 1; }
           done
           lld-link --version
+
+          # EDK II's CLANGPDB toolchain requires clang and lld-link from the same
+          # LLVM release. The PATH llvm is 22 while the only Intel lld bottle is 20,
+          # so give the firmware build a matching clang 20 + lld-link 20 directory.
+          clang_bin="$RUNNER_TEMP/clang20"
+          mkdir -p "$clang_bin"
+          for t in clang clang++ llvm-lib llvm-rc; do
+            test -x "/usr/local/opt/llvm@20/bin/$t" || { echo "missing /usr/local/opt/llvm@20/bin/$t"; exit 1; }
+            ln -sfn "/usr/local/opt/llvm@20/bin/$t" "$clang_bin/$t"
+          done
+          ln -sfn /usr/local/opt/lld@20/bin/lld-link "$clang_bin/lld-link"
+          "$clang_bin/clang" --version
+          "$clang_bin/lld-link" --version
+          echo "CLANG_BIN=$clang_bin" >> "$GITHUB_ENV"
           xcodebuild -version
 
       - name: register device OS profile
