@@ -9,24 +9,67 @@ permissions:
   contents: read
 
 jobs:
-  probe:
-    strategy:
-      fail-fast: false
-      matrix:
-        label: [macos-15, macos-15-intel, macos-26-intel, xcode-27]
-    runs-on: ${{ matrix.label }}
-    timeout-minutes: 25
+  cache:
+    runs-on: macos-26-intel
     steps:
-      - name: runner facts
+      - name: restore released data seed
+        id: seed
+        uses: actions/cache/restore@v4
+        with:
+          path: UniXNU/out/socrates/ios-27.0.1-24A446-v57ap/socrates/fuxi-root/socrates-data.dbr
+          key: socrates-data-seed-ios-27.0.1-24A446-v57ap-119gib-v1
+      - name: report
         run: |
-          echo "label=${{ matrix.label }}"
+          echo "cache-hit=${{ steps.seed.outputs.cache-hit }}"
+          ls -lh UniXNU/out/socrates/ios-27.0.1-24A446-v57ap/socrates/fuxi-root/socrates-data.dbr 2>/dev/null || true
+          df -h /
+
+  intel-tools:
+    runs-on: macos-26-intel
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - name: platform
+        run: |
           sw_vers
           uname -m
           xcodebuild -version
-          echo "brew=$(brew --prefix)"
-          for t in cmake ninja pkg-config pkgconf openssl bison dtc mcopy ipsw lld llvm-objcopy; do
-            printf '%-14s' "$t"
-            command -v "$t" || echo MISSING
+          ls -d /usr/local/opt/llvm* 2>/dev/null || true
+          for d in /usr/local/opt/llvm*/bin; do
+            [ -d "$d" ] || continue
+            echo "--- $d"
+            ls "$d"/llvm-objcopy "$d"/llvm-ar "$d"/llvm-nm 2>/dev/null || true
           done
-          df -h /
-          sysctl -n hw.memsize hw.ncpu
+
+      - name: install dtc bison ipsw
+        run: |
+          set -euo pipefail
+          time brew install dtc bison
+          time brew install blacktop/tap/ipsw
+          dtc --version
+          /usr/local/opt/bison/bin/bison --version | head -1
+          ipsw version
+
+      - name: build mtools from mirror
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          ok=0
+          for url in \
+            https://mirrors.kernel.org/gnu/mtools/mtools-4.0.50.tar.gz \
+            https://mirror.ibcp.fr/pub/gnu/mtools/mtools-4.0.50.tar.gz \
+            https://ftp.jaist.ac.jp/pub/GNU/mtools/mtools-4.0.50.tar.gz; do
+            echo "fetching $url"
+            if curl -fsSL --connect-timeout 20 --retry 2 -o mtools.tar.gz "$url"; then
+              ok=1
+              break
+            fi
+          done
+          [ "$ok" = 1 ]
+          echo "7f078accae7551c6b3a316ccd8296357329f7bbbc09583dcd1a2bbaeb081a7a4  mtools.tar.gz" | shasum -a 256 -c -
+          tar -xzf mtools.tar.gz
+          cd mtools-4.0.50
+          ./configure --prefix="$HOME/.local"
+          make -j4
+          make install
+          "$HOME/.local/bin/mcopy" --version
