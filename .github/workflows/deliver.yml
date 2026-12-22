@@ -67,13 +67,14 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$work/$name.zip"
             mkdir -p "$work/$name"
             unzip -q "$work/$name.zip" -d "$work/$name"
-            file=$(find "$work/$name" -type f -name "$name" -print -quit)
-            [ -n "$file" ] || { echo "no $name inside $work/$name"; exit 1; }
-            cp "$file" "$work/$name.part"
+            file=$(find "$work/$name" -type f -name 'part-[0-9][0-9]' -print -quit)
+            [ -n "$file" ] || { echo "no part file for $name inside $work/$name"; find "$work/$name" -type f; exit 1; }
+            part=$(basename "$file")
+            cp "$file" "$work/$part"
             rm -rf "$work/$name.zip" "$work/$name"
-            gh release upload "$TAG" "$work/$name.part" --clobber
-            echo "$name" >> "$work/part_names.txt"
-            rm -f "$work/$name.part"
+            gh release upload "$TAG" "$work/$part" --clobber
+            echo "$part" >> "$work/part_names.txt"
+            rm -f "$work/$part"
           done < "$work/parts.tsv"
           sort -o "$work/part_names.txt" "$work/part_names.txt"
           echo "parts: $(wc -l < "$work/part_names.txt")"

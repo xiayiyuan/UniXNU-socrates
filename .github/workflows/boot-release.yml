@@ -1,0 +1,127 @@
+name: socrates-boot-release
+
+# Add boot.img to a release that already has the userdata parts, then rewrite
+# README-WINDOWS.txt and flash-windows.bat so the release is complete.
+# Triggered manually after the kernel/boot build finishes.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag already holding the root parts"
+        required: true
+        type: string
+      boot_run:
+        description: "Actions run containing the boot.img artifact"
+        required: true
+        type: string
+      boot_artifact:
+        description: "Artifact name containing boot.img"
+        default: "socrates-images"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  boot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+      BOOT_RUN: ${{ inputs.boot_run }}
+      BOOT_ARTIFACT: ${{ inputs.boot_artifact }}
+    steps:
+      - name: fetch release part list
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/boot"
+          mkdir -p "$work"
+          gh release view "$TAG" >/dev/null
+          gh release download "$TAG" -p parts.sha256 -O "$work/parts.sha256"
+          awk '{print $2}' "$work/parts.sha256" > "$work/part_names.txt"
+          test -s "$work/part_names.txt"
+          cat "$work/part_names.txt"
+
+      - name: upload boot image
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/boot"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BOOT_RUN/artifacts" --paginate \
+            --jq '.artifacts[] | [.id, .name] | @tsv' > "$work/boot.tsv"
+          id=$(awk -F '\t' -v want="$BOOT_ARTIFACT" '$2 == want {print $1}' "$work/boot.tsv" | head -1)
+          [ -n "$id" ] || { echo "artifact $BOOT_ARTIFACT not in run $BOOT_RUN"; cat "$work/boot.tsv"; exit 1; }
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$work/boot.zip"
+          mkdir -p "$work/boot"
+          unzip -q "$work/boot.zip" -d "$work/boot"
+          file=$(find "$work/boot" -type f -name 'boot.img' -print -quit)
+          [ -n "$file" ] || { echo "boot.img not in $BOOT_ARTIFACT"; find "$work/boot" -type f; exit 1; }
+          cp "$file" "$work/boot.img"
+          rm -rf "$work/boot.zip" "$work/boot"
+          gh release upload "$TAG" "$work/boot.img" --clobber
+          ls -lh "$work/boot.img"
+
+      - name: write Windows instructions
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/boot"
+          join=$(paste -sd+ "$work/part_names.txt")
+          cat > "$work/README-WINDOWS.txt" <<EOF
+          socrates iOS images
+          ===================
+
+          1. Download boot.img, the part-NN files, and this release's flash files.
+          2. Put fastboot.exe (from Google platform-tools) in this folder, or add it to PATH.
+          3. Put the phone in FASTBOOT mode (power off 15 s, hold Volume-Down + Power) and
+             connect USB.
+          4. Run flash-windows.bat.
+
+          The script joins the parts with: copy /b $join userdata-root-sparse.img
+          then runs:
+            fastboot flash userdata userdata-root-sparse.img
+            fastboot boot boot.img
+
+          fastboot flash userdata erases Android data. fastboot boot is temporary and
+          does not overwrite boot_a. Do not run fastboot flashing lock.
+
+          boot.img in this release: yes
+          EOF
+          cat > "$work/flash-windows.bat" <<EOF
+          @echo off
+          setlocal
+          cd /d "%~dp0"
+          set "FASTBOOT=fastboot.exe"
+          if exist "%~dp0fastboot.exe" set "FASTBOOT=%~dp0fastboot.exe"
+          if not exist boot.img (
+            echo boot.img is missing from this folder.
+            pause
+            exit /b 1
+          )
+          if not exist userdata-root-sparse.img (
+            echo Joining the parts...
+            copy /b $join userdata-root-sparse.img
+          )
+          if not exist userdata-root-sparse.img (
+            echo Join failed.
+            pause
+            exit /b 1
+          )
+          echo Flashing userdata. This erases Android data.
+          "%FASTBOOT%" flash userdata userdata-root-sparse.img
+          if errorlevel 1 goto fail
+          echo Booting iOS...
+          "%FASTBOOT%" boot boot.img
+          if errorlevel 1 goto fail
+          echo Done.
+          pause
+          exit /b 0
+          :fail
+          echo FAILED. Send this screen's text.
+          pause
+          exit /b 1
+          EOF
+          gh release upload "$TAG" "$work/README-WINDOWS.txt" --clobber
+          gh release upload "$TAG" "$work/flash-windows.bat" --clobber
+          ls -la "$work"
