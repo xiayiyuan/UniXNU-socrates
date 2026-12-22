@@ -37,6 +37,14 @@ include = [
   "AppleKeyStoreState",
   # Adreno 740 kernel GPU driver (SM8550 SoC layer; board supplies ZAP/power/DTS).
   "Adreno740",
+  # GPU userland (Metal frontend + AIR/NIR shader translation) and the peripheral
+  # controllers fuxi already proves on SM8550. They compile from their upstream
+  # repos; board-specific wiring is supplied at runtime.
+  "AdrenoMetal",
+  "AirNir",
+  "QcomGeniSpi",
+  "Ath12kWifi",
+  "QcaBluetooth",
 ]
 
 [kernel]
@@ -81,6 +89,13 @@ archives = [
   "component:Adreno740",
   "device:scripts/build-socrates-adreno740-kits.py",
   "device:scripts/build-socrates-adreno740-accelerator.py",
+  # USB console (B) and the USB device stack (C), plus the legacy display
+  # late archive (D). The three scripts are fuxi's, copied verbatim: they read
+  # board state from package/ and the DTS, and their fuxi DT tuning constants are
+  # documented in docs/PORTING-PLAN.md as items to replace once socrates shows up.
+  "device:scripts/build-fuxi-usb-debug.py",
+  "device:scripts/build-fuxi-usb-27.py",
+  "device:scripts/build-fuxi-legacy-display-27.py",
 ]
 config_fragments = ["arch:configs/common.config", "soc:configs/sm8550.config", "os:configs/ios.config"]
 patch_series = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]

@@ -37,3 +37,9 @@ commit = "d28309218dc11839d1478d384dcc5bdfc5d3563c"
 # kind = "refer"
 # git = "https://github.com/<owner>/<SocratesTouch>.git"
 # commit = "<40-hex>"
+# Qualcomm SM8550 DWC3 USB device/host controller behind AppleUSBXDCI / AppleUSBXHCI.
+[[source]]
+name = "QcomDwc3"
+kind = "refer"
+git = "https://github.com/UniXNU/QcomDwc3.git"
+commit = "f5edd26d8c539a4faff2c6de151ba4a3c8796bde"
