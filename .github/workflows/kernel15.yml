@@ -1,0 +1,103 @@
+name: socrates-kernel-intel
+
+# Kernel-only probe on the Intel macOS 15 image. It answers whether Xcode 16.4
+# can still cross-build xnu-12377; if it can, the final images do not need the
+# saturated macOS 26 pool. Triggered by a [k15] push or manual dispatch.
+
+"on":
+  workflow_dispatch:
+    inputs:
+      os:
+        description: "OS profile"
+        type: string
+        default: "ios-27.0.1-24A446-v57ap"
+  push:
+    branches: [main]
+    paths-ignore: ["evidence/**", "docs/**", "*.md"]
+
+concurrency:
+  group: socrates-kernel-intel-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[k15]') }}
+    runs-on: macos-15-intel
+    timeout-minutes: 360
+    env:
+      OS_PROFILE: ios-27.0.1-24A446-v57ap
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: checkout device repo
+        uses: actions/checkout@v4
+        with:
+          path: UniXNU-socrates
+
+      - name: checkout framework
+        uses: actions/checkout@v4
+        with:
+          repository: Mrioosts/UniXNU
+          path: UniXNU
+          submodules: recursive
+
+      - name: tools
+        run: |
+          brew install dtc llvm lld cmake mtools ninja bison pkgconf openssl@3 blacktop/tap/ipsw
+          {
+            echo "/usr/local/opt/llvm/bin"
+            echo "/usr/local/opt/lld/bin"
+            echo "/usr/local/opt/bison/bin"
+          } >> "$GITHUB_PATH"
+          export PATH="/usr/local/opt/llvm/bin:/usr/local/opt/lld/bin:/usr/local/opt/bison/bin:$PATH"
+          for t in clang xcodebuild make git ninja cmake dtc; do
+            command -v "$t" >/dev/null || { echo "missing tool: $t"; exit 1; }
+          done
+          xcodebuild -version
+
+      - name: register device OS profile
+        run: |
+          ln -sfn "$GITHUB_WORKSPACE/UniXNU-socrates/os-profiles/$OS_PROFILE" \
+                  "UniXNU/profiles/os/$OS_PROFILE"
+
+      - name: resolve pins
+        working-directory: UniXNU-socrates
+        run: |
+          python3 ../UniXNU/unixnu fetch -D . --os "$OS_PROFILE" 2>&1 | tail -40
+          python3 ../UniXNU/unixnu status -D . 2>&1 | tail -60 || true
+
+      - name: build kernel
+        working-directory: UniXNU-socrates
+        run: |
+          set -o pipefail
+          python3 ../UniXNU/unixnu build kernel -D . --os "$OS_PROFILE" 2>&1 | tail -160
+
+      - name: diagnose
+        if: always()
+        run: |
+          ls -la UniXNU/out/socrates/*/*/kernel 2>/dev/null || true
+          tail -n 100 UniXNU/out/socrates/*/*/logs/kernel*.log 2>/dev/null || true
+
+      - name: upload kernel
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-kernel-intel
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            UniXNU/out/socrates/*/*/kernel/kernel.macho
+            UniXNU/out/socrates/*/*/kernel/kernel.json
+            UniXNU/out/socrates/*/*/kernel/*.json
+
+      - name: failure logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-kernel-intel-logs
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            UniXNU/out/socrates/*/*/logs/*.log
