@@ -96,7 +96,7 @@ keep.update({'_nw_wifi_control_transport_set', '_nw_wifi_control_attach', '_nw_w
 keep.add('_nw_wifi_set_platform')
 objs = [o for _, o, _ in jobs]
 names = set()
-llvm = Path(subprocess.run(['brew', '--prefix', 'llvm'], check=True, capture_output=True, text=True).stdout.strip()) / 'bin'
+llvm = Path(next((p for p in ('/usr/local/opt/llvm', '/opt/homebrew/opt/llvm') if Path(p, 'bin', 'llvm-objcopy').exists()), None) or subprocess.run(['brew', '--prefix', 'llvm'], check=True, capture_output=True, text=True).stdout.strip()) / 'bin'
 for o in raw_objects:
     r = subprocess.run([str(llvm / 'llvm-nm'), '-g', '--defined-only', str(o)], check=True, capture_output=True, text=True)
     for line in r.stdout.splitlines():
