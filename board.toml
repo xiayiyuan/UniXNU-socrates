@@ -228,6 +228,9 @@ kernel_args = [
   # "dpu-scanout=2",
   # "gpu-dcvs=1",
   # "gpu-addon=1",
+  # QcomXnuUsbDebug runtime opt-in (see its README): captures early XNU
+  # console/panic over SM8550 DWC3 CDC-ACM at 1209:316d.
+  "qcom-usb-debug=1",
 ]
 root_policies = "{tree}/build/sheng-source-storage/root-policies.bin"
 
