@@ -53,8 +53,10 @@ volatile uint32_t native_thermal_lmh[3][8];
 volatile int32_t native_thermal_limit[3][8];
 // Idle time of a CPU since boot in mach units (the kernel helper the governor uses).
 uint64_t sheng_cpu_idle_mach(int cpu);
-volatile uint32_t sheng_thermal_pressure_level = 0;
-void sheng_thermal_level_tick(void) {}
+// ThermalLevel.cpp owns the pressure level and its tick. Keep only
+// declarations here, matching fuxi's ThermalProbe.cpp.
+extern volatile uint32_t sheng_thermal_pressure_level;
+void sheng_thermal_level_tick(void);
 void sheng_thermal_probe(void);
 void sheng_thermal_sample(void);
 unsigned sheng_thermal_row(unsigned index, char *row, unsigned size);
