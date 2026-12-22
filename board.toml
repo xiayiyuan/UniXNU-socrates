@@ -70,6 +70,10 @@ archives = [
   # (they do no device I/O). component:Adreno740 builds libAdreno740.a, then the
   # kits step grafts the GMU/SQE/ZAP images plus the ShengGmu*/AdrenoPM4/ArmSmmu4K
   # objects into it.
+  # Stages the pinned sheng DTS closure into .cache/linux-dts and compiles it to
+  # build/adreno-firmware/sheng.dtb. The GPU/GMU resource audit below reads that
+  # DTB, so this must run first (fuxi's archives order it the same way).
+  "device:scripts/fetch-sheng-dts.py",
   "fetch-adreno-inputs.py",
   "device:scripts/prepare-socrates-gmu.py",
   "device:scripts/prepare-socrates-gpu-smmu.py",
