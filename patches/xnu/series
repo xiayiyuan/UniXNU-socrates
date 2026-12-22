@@ -4,9 +4,15 @@ socrates-source-storage.patch
 socrates-jetsam-thread-wake-guard.patch
 socrates-ios27-bringup.patch
 socrates-watchdog-policy.patch
+socrates-adreno-sandbox.patch
+socrates-qcom-usb-debug.patch
 socrates-cpu-idle.patch
 socrates-8gib-bootstrap-tables.patch
+socrates-amp-edge.patch
+socrates-edge-matrix.patch
+socrates-edge-prime-cpu.patch
 socrates-vmm-present-proc-filter.patch
+socrates-virtual-timebase-24m.patch
 socrates-interrupt-masked-off.patch
 socrates-psci-idle.patch
 socrates-size-diagnostics.patch
