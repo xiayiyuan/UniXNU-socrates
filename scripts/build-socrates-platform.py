@@ -53,6 +53,9 @@ WEAKEN = (
 
 # XNU kernel imports these two sources legitimately need.
 ALLOWED_IMPORTS = {
+    # IOLockLock/Unlock inline to these with the osfmk startup flags.
+    '_lck_mtx_lock',
+    '_lck_mtx_unlock',
     '___stack_chk_guard',
     '___stack_chk_fail',
     '_IOLockAlloc',
