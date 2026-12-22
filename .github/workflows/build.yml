@@ -27,6 +27,9 @@ jobs:
     timeout-minutes: 300
     env:
       OS_PROFILE: ios-27.0.1-24A446-v57ap
+      # fetch-adreno-inputs.py shares GitHub's anonymous per-address quota, which
+      # hosted runners exhaust (HTTP 403). The token is only sent to GitHub hosts.
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - name: checkout device repo
         uses: actions/checkout@v4
