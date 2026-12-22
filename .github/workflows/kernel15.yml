@@ -45,14 +45,16 @@ jobs:
 
       - name: tools
         run: |
-          brew install dtc llvm lld cmake mtools ninja bison pkgconf openssl@3 blacktop/tap/ipsw
+          brew install dtc llvm@17 cmake mtools ninja bison pkgconf openssl@3 blacktop/tap/ipsw
+          # The default llvm formula has no Intel bottle and would compile from source. LLVM 17 does.
+          ln -sfn "$(brew --prefix llvm@17)" /usr/local/opt/llvm
           {
             echo "/usr/local/opt/llvm/bin"
-            echo "/usr/local/opt/lld/bin"
             echo "/usr/local/opt/bison/bin"
           } >> "$GITHUB_PATH"
-          export PATH="/usr/local/opt/llvm/bin:/usr/local/opt/lld/bin:/usr/local/opt/bison/bin:$PATH"
-          for t in clang xcodebuild make git ninja cmake dtc; do
+          export PATH="/usr/local/opt/llvm/bin:/usr/local/opt/bison/bin:$PATH"
+          ls -l "$(brew --prefix llvm)/bin/llvm-objcopy" "$(brew --prefix llvm@17)/bin/llvm-ar" "$(brew --prefix llvm@17)/bin/llvm-nm"
+          for t in clang xcodebuild make git ninja cmake dtc llvm-objcopy llvm-ar llvm-nm; do
             command -v "$t" >/dev/null || { echo "missing tool: $t"; exit 1; }
           done
           xcodebuild -version
