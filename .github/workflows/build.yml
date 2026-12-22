@@ -83,6 +83,10 @@ jobs:
           echo "using LLVM prefix: $llvm_prefix"
           ln -sfn "$llvm_prefix" /usr/local/opt/llvm
 
+          # Latest lld has no Intel bottle; lld@20 does and links against the
+          # preinstalled llvm@20. --ignore-dependencies avoids any source build.
+          brew install --ignore-dependencies --force-bottle lld@20
+
           cd "$RUNNER_TEMP"
           ok=0
           for url in \
@@ -107,13 +111,15 @@ jobs:
           {
             echo "/usr/local/opt/llvm/bin"
             echo "/usr/local/opt/bison/bin"
+            echo "/usr/local/opt/lld@20/bin"
             echo "$HOME/.local/bin"
           } >> "$GITHUB_PATH"
 
-          export PATH="/usr/local/opt/llvm/bin:/usr/local/opt/bison/bin:$HOME/.local/bin:$PATH"
-          for t in clang xcodebuild make git ninja cmake dtc llvm-objcopy llvm-ar llvm-nm bison mcopy ipsw; do
+          export PATH="/usr/local/opt/llvm/bin:/usr/local/opt/bison/bin:/usr/local/opt/lld@20/bin:$HOME/.local/bin:$PATH"
+          for t in clang xcodebuild make git ninja cmake dtc llvm-objcopy llvm-ar llvm-nm bison mcopy lld-link ld64.lld ipsw; do
             command -v "$t" >/dev/null || { echo "missing tool: $t"; exit 1; }
           done
+          lld-link --version
           xcodebuild -version
 
       - name: register device OS profile
