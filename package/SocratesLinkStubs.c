@@ -15,12 +15,13 @@
  * native_ufs_root_diagnostics stays weak: ShengUfs supplies its strong
  * definition through patches/components/ShengUfs-socrates-root.patch and the
  * weak copy here is only the fallback when that archive is not linked.
+ * native_gpu_addon_stage is not stubbed at all: the framework's
+ * zzy-native-gpu-addon-mount.patch defines it in bsd/kern/kern_exec.c.
  *
  * Replace each one as its subsystem lands:
  *   armcpu_blackbox / armcpu_sample  -> ArmCpu telemetry
  *   fuxi_latch_count                 -> display latch counter (DPU)
  *   native_adsp_stats                -> ADSP probe
- *   native_gpu_addon_stage           -> Adreno addon
  *   native_ufs_root_diagnostics      -> ShengUfs root policy patch
  *   fuxi_backlight_display_power     -> fuxi backlight
  *   fuxi_cam_sensor_probe            -> fuxi camera sensor
@@ -45,10 +46,6 @@ uint32_t fuxi_latch_count;
 
 /* ADSP statistics: [0] state, [2] irq count, [15] resource count. */
 volatile int32_t native_adsp_stats[16];
-
-/* 0 = addon not ready. WifiFirmware.c and BluetoothFirmware.c return EAGAIN
- * while it is below 1, so the radio firmware readers stay closed. */
-volatile int native_gpu_addon_stage;
 
 /* Root diagnostics formatter: 0 means "no extra detail". */
 __attribute__((weak)) int

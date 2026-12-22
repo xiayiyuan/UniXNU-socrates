@@ -49,7 +49,6 @@ REQUIRED_EXPORTS = {
     '_fuxi_touch_hold_ms',
     '_native_adsp_stats',
     '_native_battery_stats',
-    '_native_gpu_addon_stage',
     '_native_hid_input_events',
     '_native_hid_input_probe',
     '_native_legacy_panel_off',
