@@ -114,9 +114,18 @@ jobs:
           python3 ../UniXNU/unixnu build userdata -D . --os "$OS_PROFILE" "${objects[@]}"
           rm -f ../UniXNU/out/ipsw/*/*.dmg ../UniXNU/out/ipsw/*/*.dmg.aea
           image=$(ls ../UniXNU/out/socrates/*/*/userdata/userdata-root.img)
-          python3 scripts/make-sparse-root-image.py "$image" "${image%.img}-sparse.img"
+          sparse="${image%.img}-sparse.img"
+          parts="$(dirname "$sparse")/parts"
+          rm -rf "$parts"
+          mkdir -p "$parts"
+          python3 scripts/make-sparse-root-image.py "$image" "$sparse"
           rm -f "$image"
-          ls -lh "${image%.img}-sparse.img"
+          # GitHub release assets cap at 2 GiB; artifacts at 10 GB. Keep every
+          # part below 2 GiB and upload one artifact per part.
+          split -b 1800m -d -a 2 "$sparse" "$parts/part-"
+          rm -f "$sparse"
+          (cd "$parts" && shasum -a 256 part-* > parts.sha256)
+          ls -lh "$parts"
 
       - name: diagnose
         if: always()
@@ -125,16 +134,142 @@ jobs:
           ls -la UniXNU/out/socrates/*/*/userdata 2>/dev/null || true
           tail -n 80 UniXNU/out/socrates/*/*/logs/*.log 2>/dev/null || true
 
-      - name: upload userdata image
+      - name: upload userdata part 00
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: socrates-userdata-mac15
+          name: socrates-userdata-part-00
           retention-days: 7
-          if-no-files-found: error
+          if-no-files-found: warn
+          path: UniXNU/out/socrates/*/*/userdata/parts/part-00
+
+      - name: upload userdata part 01
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-userdata-part-01
+          retention-days: 7
+          if-no-files-found: warn
+          path: UniXNU/out/socrates/*/*/userdata/parts/part-01
+
+      - name: upload userdata part 02
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-userdata-part-02
+          retention-days: 7
+          if-no-files-found: warn
+          path: UniXNU/out/socrates/*/*/userdata/parts/part-02
+
+      - name: upload userdata part 03
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-userdata-part-03
+          retention-days: 7
+          if-no-files-found: warn
+          path: UniXNU/out/socrates/*/*/userdata/parts/part-03
+
+      - name: upload userdata part 04
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-userdata-part-04
+          retention-days: 7
+          if-no-files-found: warn
+          path: UniXNU/out/socrates/*/*/userdata/parts/part-04
+
+      - name: upload userdata part 05
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-userdata-part-05
+          retention-days: 7
+          if-no-files-found: warn
+          path: UniXNU/out/socrates/*/*/userdata/parts/part-05
+
+      - name: upload userdata part 06
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-userdata-part-06
+          retention-days: 7
+          if-no-files-found: warn
+          path: UniXNU/out/socrates/*/*/userdata/parts/part-06
+
+      - name: upload userdata part 07
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-userdata-part-07
+          retention-days: 7
+          if-no-files-found: warn
+          path: UniXNU/out/socrates/*/*/userdata/parts/part-07
+
+      - name: upload userdata part 08
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-userdata-part-08
+          retention-days: 7
+          if-no-files-found: warn
+          path: UniXNU/out/socrates/*/*/userdata/parts/part-08
+
+      - name: upload userdata part 09
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-userdata-part-09
+          retention-days: 7
+          if-no-files-found: warn
+          path: UniXNU/out/socrates/*/*/userdata/parts/part-09
+
+      - name: upload userdata part 10
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-userdata-part-10
+          retention-days: 7
+          if-no-files-found: warn
+          path: UniXNU/out/socrates/*/*/userdata/parts/part-10
+
+      - name: upload userdata part 11
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-userdata-part-11
+          retention-days: 7
+          if-no-files-found: warn
+          path: UniXNU/out/socrates/*/*/userdata/parts/part-11
+
+      - name: upload userdata part 12
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-userdata-part-12
+          retention-days: 7
+          if-no-files-found: warn
+          path: UniXNU/out/socrates/*/*/userdata/parts/part-12
+
+      - name: upload userdata part 13
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-userdata-part-13
+          retention-days: 7
+          if-no-files-found: warn
+          path: UniXNU/out/socrates/*/*/userdata/parts/part-13
+
+      - name: upload userdata info
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-userdata-info
+          retention-days: 7
+          if-no-files-found: warn
           path: |
-            UniXNU/out/socrates/*/*/userdata/userdata-root-sparse.img
             UniXNU/out/socrates/*/*/userdata/userdata-root.json
+            UniXNU/out/socrates/*/*/userdata/parts/parts.sha256
 
       - name: upload root data
         if: success()
