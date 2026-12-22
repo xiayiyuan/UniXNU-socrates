@@ -1,0 +1,51 @@
+name: lld-probe
+
+on:
+  push:
+    branches: [lld-probe]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lld:
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - name: check preinstalled lld
+        run: |
+          set -uo pipefail
+          echo "uname: $(uname -m)"
+          echo "--- lld in llvm prefixes"
+          for p in /usr/local/opt/llvm@20/bin /usr/local/opt/llvm@22/bin /usr/local/opt/llvm/bin; do
+            [ -d "$p" ] || continue
+            echo "== $p"
+            ls "$p" | grep -E 'lld|ld64' || true
+          done
+          echo "--- PATH lookup"
+          command -v lld-link || true
+          command -v ld64.lld || true
+          xcrun --find lld-link 2>/dev/null || true
+          xcrun --find ld64.lld 2>/dev/null || true
+      - name: install lld@20
+        run: |
+          set -euo pipefail
+          time brew install lld@20
+          LLD_PREFIX="$(brew --prefix lld@20)"
+          echo "lld prefix: $LLD_PREFIX"
+          ls -la "$LLD_PREFIX/bin"
+          for t in lld lld-link ld64.lld; do
+            if [ -x "$LLD_PREFIX/bin/$t" ]; then
+              echo "--- $t"
+              "$LLD_PREFIX/bin/$t" --version
+            else
+              echo "missing $t"
+            fi
+          done
+          export PATH="$LLD_PREFIX/bin:$PATH"
+          command -v lld-link
+          lld-link --version
+          brew list --versions llvm@20 lld@20 zstd
