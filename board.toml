@@ -35,6 +35,8 @@ include = [
   "RamBlock",
   "GopFramebuffer",
   "AppleKeyStoreState",
+  # Adreno 740 kernel GPU driver (SM8550 SoC layer; board supplies ZAP/power/DTS).
+  "Adreno740",
 ]
 
 [kernel]
@@ -61,12 +63,20 @@ archives = [
   # Phase 1 link stubs: the six symbols the fuxi-derived probes and patches call
   # into. Built from package/SocratesLinkStubs.c and force-loaded by the defconfig.
   "device:scripts/build-socrates-link-stubs.py",
-  # Phase 3+: uncomment together with the Adreno740/AdrenoMetal components.
-  # "fetch-adreno-inputs.py",
-  # "device:scripts/prepare-socrates-gmu.py",
-  # "device:scripts/prepare-socrates-gpu-smmu.py",
-  # "device:scripts/prepare-socrates-gmu-votes.py",
-  # "component:Adreno740",
+  # Phase 3: Adreno 740 kernel GPU driver, ported from the hardware-verified fuxi
+  # port. fetch-adreno-inputs.py stages the pinned Linux drm/msm source, the
+  # register XML, gmu_gen70200.bin and a740_sqe.fw; the prepare-* steps derive
+  # GMU setup, GPU SMMU stream bindings and OPP votes from that pinned input
+  # (they do no device I/O). component:Adreno740 builds libAdreno740.a, then the
+  # kits step grafts the GMU/SQE/ZAP images plus the ShengGmu*/AdrenoPM4/ArmSmmu4K
+  # objects into it.
+  "fetch-adreno-inputs.py",
+  "device:scripts/prepare-socrates-gmu.py",
+  "device:scripts/prepare-socrates-gpu-smmu.py",
+  "device:scripts/prepare-socrates-gmu-votes.py",
+  "component:Adreno740",
+  "device:scripts/build-socrates-adreno740-kits.py",
+  "device:scripts/build-socrates-adreno740-accelerator.py",
 ]
 config_fragments = ["arch:configs/common.config", "soc:configs/sm8550.config", "os:configs/ios.config"]
 patch_series = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]
