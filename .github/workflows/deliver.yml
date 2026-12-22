@@ -1,0 +1,189 @@
+name: socrates-deliver
+
+# Publish a finished socrates run to a public GitHub Release. The root image is
+# uploaded by the root job as <2 GiB part artifacts, so the release assets stay
+# under the 2 GiB release limit. Parts are downloaded one at a time and deleted
+# after upload to stay inside the Ubuntu runner's disk budget.
+
+"on":
+  workflow_dispatch:
+    inputs:
+      root_run:
+        description: "socrates-root run id holding socrates-userdata-part-NN"
+        required: true
+        type: string
+      boot_run:
+        description: "run id holding boot.img (optional; leave empty to publish parts only)"
+        required: false
+        type: string
+        default: ""
+      boot_artifact:
+        description: "artifact name holding boot.img"
+        required: false
+        type: string
+        default: "socrates-images-intel"
+      tag:
+        description: "release tag"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+      ROOT_RUN: ${{ inputs.root_run }}
+      BOOT_RUN: ${{ inputs.boot_run }}
+      BOOT_ARTIFACT: ${{ inputs.boot_artifact }}
+    steps:
+      - name: disk and release
+        run: |
+          set -euo pipefail
+          df -h /
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "$TAG" \
+              --notes "socrates iOS images. Parts are concatenated with flash-windows.bat; flash userdata erases Android data."
+          fi
+
+      - name: download root parts
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/delivery"
+          mkdir -p "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ROOT_RUN/artifacts" --paginate \
+            --jq '.artifacts[] | [.id, .name] | @tsv' > "$work/root.tsv"
+          awk -F '\t' '$2 ~ /^socrates-userdata-part-[0-9][0-9]$/ {print $1"\t"$2}' "$work/root.tsv" | sort -k2 \
+            > "$work/parts.tsv"
+          : > "$work/part_names.txt"
+          while IFS=$'\t' read -r id name; do
+            [ -n "$id" ] || continue
+            echo "downloading $name ($id)"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$work/$name.zip"
+            mkdir -p "$work/$name"
+            unzip -q "$work/$name.zip" -d "$work/$name"
+            file=$(find "$work/$name" -type f -name "$name" -print -quit)
+            [ -n "$file" ] || { echo "no $name inside $work/$name"; exit 1; }
+            cp "$file" "$work/$name.part"
+            rm -rf "$work/$name.zip" "$work/$name"
+            gh release upload "$TAG" "$work/$name.part" --clobber
+            echo "$name" >> "$work/part_names.txt"
+            rm -f "$work/$name.part"
+          done < "$work/parts.tsv"
+          sort -o "$work/part_names.txt" "$work/part_names.txt"
+          echo "parts: $(wc -l < "$work/part_names.txt")"
+          cat "$work/part_names.txt"
+
+      - name: upload root info
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/delivery"
+          id=$(awk -F '\t' '$2 == "socrates-userdata-info" {print $1}' "$work/root.tsv" | head -1)
+          if [ -z "$id" ]; then
+            echo "socrates-userdata-info is absent"
+            exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$work/info.zip"
+          mkdir -p "$work/info"
+          unzip -q "$work/info.zip" -d "$work/info"
+          find "$work/info" -type f \( -name 'userdata-root.json' -o -name 'parts.sha256' \) -print -exec cp {} "$work/" \;
+          for f in "$work/userdata-root.json" "$work/parts.sha256"; do
+            [ -f "$f" ] && gh release upload "$TAG" "$f" --clobber || true
+          done
+          rm -rf "$work/info.zip" "$work/info"
+
+      - name: upload boot image
+        if: ${{ inputs.boot_run != '' }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/delivery"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BOOT_RUN/artifacts" --paginate \
+            --jq '.artifacts[] | [.id, .name] | @tsv' > "$work/boot.tsv"
+          id=$(awk -F '\t' -v want="$BOOT_ARTIFACT" '$2 == want {print $1}' "$work/boot.tsv" | head -1)
+          [ -n "$id" ] || { echo "artifact $BOOT_ARTIFACT not in run $BOOT_RUN"; cat "$work/boot.tsv"; exit 1; }
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$work/boot.zip"
+          mkdir -p "$work/boot"
+          unzip -q "$work/boot.zip" -d "$work/boot"
+          file=$(find "$work/boot" -type f -name 'boot.img' -print -quit)
+          [ -n "$file" ] || { echo "boot.img not in $BOOT_ARTIFACT"; find "$work/boot" -type f; exit 1; }
+          cp "$file" "$work/boot.img"
+          rm -rf "$work/boot.zip" "$work/boot"
+          gh release upload "$TAG" "$work/boot.img" --clobber
+          echo "$work/boot.img" > "$work/boot_uploaded.txt"
+          ls -lh "$work/boot.img"
+
+      - name: write Windows instructions
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/delivery"
+          python3 - "$work" "$BOOT_RUN" <<'PY'
+          import os, sys
+          from pathlib import Path
+          work = Path(sys.argv[1])
+          has_boot = bool(sys.argv[2])
+          parts = [l.strip() for l in (work/'part_names.txt').read_text().splitlines() if l.strip()]
+          join = '+'.join(parts)
+          readme = f"""socrates iOS images
+          ===================
+          
+          1. Download boot.img, the part-NN files, and this release's flash files.
+          2. Put fastboot.exe (from Google platform-tools) in this folder, or add it to PATH.
+          3. Put the phone in FASTBOOT mode (power off 15 s, hold Volume-Down + Power) and
+             connect USB.
+          4. Run flash-windows.bat.
+          
+          The script joins the parts with `copy /b {join} userdata-root-sparse.img`,
+          then runs:
+            fastboot flash userdata userdata-root-sparse.img
+            fastboot boot boot.img
+          
+          `fastboot flash userdata` erases Android data. `fastboot boot` is temporary and
+          does not overwrite boot_a. Do not run `fastboot flashing lock`.
+          
+          boot.img in this release: {"yes" if has_boot else "NOT YET - wait for the next message"}
+          """
+          (work/'README-WINDOWS.txt').write_text(readme)
+          if has_boot:
+              bat = f"""@echo off
+          setlocal
+          cd /d "%~dp0"
+          set FASTBOOT=fastboot.exe
+          if exist "%~dp0fastboot.exe" set FASTBOOT=%~dp0fastboot.exe
+          if not exist boot.img (
+            echo boot.img is missing from this folder.
+            pause
+            exit /b 1
+          )
+          if not exist userdata-root-sparse.img (
+            echo Joining the {len(parts)} parts...
+            copy /b {join} userdata-root-sparse.img
+          )
+          if not exist userdata-root-sparse.img (
+            echo Join failed.
+            pause
+            exit /b 1
+          )
+          echo Flashing userdata. This erases Android data.
+          "%FASTBOOT%" flash userdata userdata-root-sparse.img
+          if errorlevel 1 goto fail
+          echo Booting iOS...
+          "%FASTBOOT%" boot boot.img
+          if errorlevel 1 goto fail
+          echo Done.
+          pause
+          exit /b 0
+          :fail
+          echo FAILED. Send this screen's text.
+          pause
+          exit /b 1
+          """
+              (work/'flash-windows.bat').write_text(bat)
+          PY
+          gh release upload "$TAG" "$work/README-WINDOWS.txt" --clobber
+          [ -f "$work/flash-windows.bat" ] && gh release upload "$TAG" "$work/flash-windows.bat" --clobber || true
+          ls -la "$work"
