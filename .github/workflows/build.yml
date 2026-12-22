@@ -1,9 +1,10 @@
-name: socrates-build
+name: socrates-build-intel
 
-# Full bootstrap on macOS:
+# Boot-only Intel fallback on macos-26-intel:
 #   1. UEFI firmware + XNU payload + fastboot-bootable boot.img
-#   2. trust bundle, root policy headers/tables and the persistent Data seed
-#   3. the userdata root image: raw OS + SystemOS windows plus the .vroot tables
+#   2. trust bundle and the persistent Data seed (already cached)
+# The released m4 userdata parts are reused unchanged; root policy tables and
+# the userdata root image are intentionally not rebuilt here.
 # Everything after "check" runs only for a [build] push or a dispatched build=true.
 # We build and flash only: nothing in this workflow writes to a device.
 
@@ -19,11 +20,11 @@ name: socrates-build
         type: boolean
         default: false
   push:
-    branches: [main]
+    branches: [main, intel-build]
     paths-ignore: ["evidence/**", "docs/**", "*.md"]
 
 concurrency:
-  group: socrates-build-${{ github.ref }}
+  group: socrates-build-intel-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -31,13 +32,14 @@ permissions:
 
 jobs:
   package:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 360
     env:
       OS_PROFILE: ios-27.0.1-24A446-v57ap
       # fetch-adreno-inputs.py shares GitHub's anonymous per-address quota, which
       # hosted runners exhaust (HTTP 403). The token is only sent to GitHub hosts.
       GITHUB_TOKEN: ${{ github.token }}
+      HOMEBREW_NO_AUTO_UPDATE: "1"
     steps:
       - name: checkout device repo
         uses: actions/checkout@v4
@@ -60,12 +62,59 @@ jobs:
 
       - name: tools
         run: |
-          brew install dtc llvm lld cmake mtools ninja bison pkgconf openssl@3 blacktop/tap/ipsw
+          set -euo pipefail
+          # Intel has no Homebrew bottles for mtools and a full llvm install would
+          # rebuild cmake/openssl from source. Keep the image's cmake/ninja/pkgconf/
+          # openssl, add only dtc/bison/ipsw, and build mtools from a GNU mirror.
+          brew install dtc bison
+          brew install blacktop/tap/ipsw
+
+          llvm_prefix=""
+          for p in /usr/local/opt/llvm@22 /usr/local/opt/llvm@21 /usr/local/opt/llvm@20 /usr/local/opt/llvm@18 /usr/local/opt/llvm; do
+            if [ -x "$p/bin/llvm-objcopy" ] && [ -x "$p/bin/llvm-ar" ] && [ -x "$p/bin/llvm-nm" ]; then
+              llvm_prefix="$p"
+              break
+            fi
+          done
+          if [ -z "$llvm_prefix" ]; then
+            brew install --ignore-dependencies llvm@17
+            llvm_prefix="$(brew --prefix llvm@17)"
+          fi
+          echo "using LLVM prefix: $llvm_prefix"
+          ln -sfn "$llvm_prefix" /usr/local/opt/llvm
+
+          cd "$RUNNER_TEMP"
+          ok=0
+          for url in \
+            https://mirrors.kernel.org/gnu/mtools/mtools-4.0.50.tar.gz \
+            https://mirror.ibcp.fr/pub/gnu/mtools/mtools-4.0.50.tar.gz \
+            https://ftp.jaist.ac.jp/pub/GNU/mtools/mtools-4.0.50.tar.gz; do
+            echo "fetching $url"
+            if curl -fsSL --connect-timeout 20 --retry 2 -o mtools.tar.gz "$url"; then
+              ok=1
+              break
+            fi
+          done
+          [ "$ok" = 1 ]
+          echo "7f078accae7551c6b3a316ccd8296357329f7bbbc09583dcd1a2bbaeb081a7a4  mtools.tar.gz" | shasum -a 256 -c -
+          tar -xzf mtools.tar.gz
+          cd mtools-4.0.50
+          ./configure --prefix="$HOME/.local"
+          make -j4
+          make install
+          "$HOME/.local/bin/mcopy" --version
+
           {
-            echo "/opt/homebrew/opt/llvm/bin"
-            echo "/opt/homebrew/opt/lld/bin"
-            echo "/opt/homebrew/opt/bison/bin"
+            echo "/usr/local/opt/llvm/bin"
+            echo "/usr/local/opt/bison/bin"
+            echo "$HOME/.local/bin"
           } >> "$GITHUB_PATH"
+
+          export PATH="/usr/local/opt/llvm/bin:/usr/local/opt/bison/bin:$HOME/.local/bin:$PATH"
+          for t in clang xcodebuild make git ninja cmake dtc llvm-objcopy llvm-ar llvm-nm bison mcopy ipsw; do
+            command -v "$t" >/dev/null || { echo "missing tool: $t"; exit 1; }
+          done
+          xcodebuild -version
 
       - name: register device OS profile
         run: |
@@ -97,18 +146,8 @@ jobs:
           systemos=$(python3 ../UniXNU/unixnu ipsw fetch --os "$OS_PROFILE" -D . "Cryptex1,SystemTrustCache" | tail -n 1)
           python3 ../UniXNU/scripts/bundle-ipsw-trust.py "$RUNNER_TEMP/apple-trust.bundle" "$static" "$systemos"
 
-      - name: root policy tables
-        if: ${{ inputs.build == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[build]')) }}
-        working-directory: UniXNU-socrates
-        run: |
-          set -o pipefail
-          # The headers in scripts/policies/ are already pinned and shipped; this
-          # rebuilds OS.vroot and SystemOS.vroot from the decrypted IPSW images and
-          # refuses to continue unless their hashes match the signed headers.
-          python3 scripts/prepare-fuxi-root-policies.py \
-            --os "$OS_PROFILE" \
-            --raw-dir "$RUNNER_TEMP/socrates-raw" \
-            --build-tables --keep-dmg 2>&1 | tail -80
+      # Boot-only: the released userdata already carries the matching root
+      # tables, so OS.vroot/SystemOS.vroot are not rebuilt here.
 
       - name: restore persistent data seed cache
         id: data-seed-cache
@@ -118,6 +157,12 @@ jobs:
           path: UniXNU/out/socrates/ios-27.0.1-24A446-v57ap/socrates/fuxi-root/socrates-data.dbr
           key: socrates-data-seed-ios-27.0.1-24A446-v57ap-119gib-v1
 
+      - name: require released data seed
+        if: ${{ (inputs.build == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[build]'))) && steps.data-seed-cache.outputs.cache-hit != 'true' }}
+        run: |
+          echo '::error::the released data-seed cache is missing; refusing to build a boot.img that will not match the released userdata'
+          exit 1
+
       - name: data seed
         if: ${{ inputs.build == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[build]')) }}
         working-directory: UniXNU-socrates
@@ -125,7 +170,7 @@ jobs:
           set -euo pipefail
           data_dir="$GITHUB_WORKSPACE/UniXNU/out/socrates/$OS_PROFILE/socrates/fuxi-root"
           mkdir -p "$data_dir"
-          # --keep-dmg is required: the root image step still needs the OS image.
+          # The userdata root image is not rebuilt in this boot-only workflow.
           # --update-defconfig writes the seed's APFS UUID into the kernel config.
           python3 scripts/prepare-fuxi-data-seed.py \
             --os "$OS_PROFILE" \
@@ -134,7 +179,6 @@ jobs:
             --gib 119 \
             --reuse \
             --skip-setup \
-            --keep-dmg \
             --update-defconfig configs/socrates_defconfig
 
       - name: save persistent data seed cache
@@ -158,24 +202,7 @@ jobs:
             --data-ramdisk "$GITHUB_WORKSPACE/UniXNU/out/socrates/$OS_PROFILE/socrates/fuxi-root/socrates-data.dbr" \
             2>&1 | tail -800
 
-      - name: root image
-        if: ${{ inputs.build == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[build]')) }}
-        working-directory: UniXNU-socrates
-        run: |
-          set -euo pipefail
-          shopt -s nullglob
-          objects=()
-          for table in "$GITHUB_WORKSPACE"/UniXNU/out/socrates/"$OS_PROFILE"/socrates/fuxi-root/*.vroot; do
-            objects+=(--object "$(basename "$table")=$table")
-          done
-          [ ${#objects[@]} -gt 0 ] || { echo 'no root tables found'; exit 1; }
-          python3 ../UniXNU/unixnu build userdata -D . --os "$OS_PROFILE" "${objects[@]}"
-          # Free the decrypted images before converting the raw root image.
-          rm -f ../UniXNU/out/ipsw/*/*.dmg ../UniXNU/out/ipsw/*/*.dmg.aea
-          image=$(ls ../UniXNU/out/socrates/*/*/userdata/userdata-root.img)
-          python3 scripts/make-sparse-root-image.py "$image" "${image%.img}-sparse.img"
-          rm -f "$image"
-          ls -lh "${image%.img}-sparse.img"
+      # Boot-only: skip the userdata root image; release m4 already contains it.
 
       - name: diagnose build tree
         if: always()
@@ -203,16 +230,6 @@ jobs:
           retention-days: 7
           path: out/*
           if-no-files-found: error
-
-      - uses: actions/upload-artifact@v4
-        if: ${{ inputs.build == true || (github.event_name == 'push' && contains(github.event.head_commit.message, '[build]')) }}
-        with:
-          name: socrates-userdata
-          retention-days: 7
-          if-no-files-found: warn
-          path: |
-            UniXNU/out/socrates/*/*/userdata/userdata-root-sparse.img
-            UniXNU/out/socrates/*/*/userdata/userdata-root.json
 
       - name: failure logs
         if: failure()
