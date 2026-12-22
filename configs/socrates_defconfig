@@ -39,6 +39,8 @@ CONFIG_XNU_OWNER_DATA_VOLUME_UUID="00000000-0000-0000-0000-000000000000"
 # Phase 1 boots to the text console; the legacy display late archive is a per-board build script.
 # CONFIG_XNU_NATIVE_LEGACY_DISPLAY is not set
 
-# Phase 3+:
-# The SM8550 SoC fragment turns native Adreno on; Phase 1 has no GPU firmware, so turn it off explicitly.
-# CONFIG_XNU_NATIVE_ADRENO is not set
+# Phase 3: native Adreno 740 kernel driver. This is what makes build-xnu-4k-baseline.sh
+# -force_load build/adreno740/libAdreno740.a into the kernel (fuxi's defconfig sets the
+# same switch). The ZAP image embedded by build-socrates-adreno740-kits.py is currently
+# a zero placeholder, so the driver links and probes but cannot bring the GPU up yet.
+CONFIG_XNU_NATIVE_ADRENO=y
