@@ -5,10 +5,6 @@ on:
   push:
     branches: [runner-probe]
 
-concurrency:
-  group: runner-probe-${{ github.ref }}-${{ strategy.job-index }}
-  cancel-in-progress: false
-
 permissions:
   contents: read
 
