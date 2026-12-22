@@ -1,0 +1,162 @@
+name: socrates-root
+
+# Root-image fast path. The userdata image and the persistent Data seed do not
+# depend on the XNU/UEFI build, so run them on the Intel macOS pool while the
+# arm64 macOS 26 pool is saturated. A [root] push or a manual dispatch runs it.
+
+"on":
+  workflow_dispatch:
+    inputs:
+      os:
+        description: "OS profile"
+        type: string
+        default: "ios-27.0.1-24A446-v57ap"
+  push:
+    branches: [main]
+    paths-ignore: ["evidence/**", "docs/**", "*.md"]
+
+concurrency:
+  group: socrates-root-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  root:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[root]') }}
+    runs-on: macos-15-intel
+    timeout-minutes: 360
+    env:
+      OS_PROFILE: ios-27.0.1-24A446-v57ap
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: checkout device repo
+        uses: actions/checkout@v4
+        with:
+          path: UniXNU-socrates
+
+      - name: checkout framework
+        uses: actions/checkout@v4
+        with:
+          repository: Mrioosts/UniXNU
+          path: UniXNU
+          submodules: recursive
+
+      - name: tools
+        run: |
+          brew install blacktop/tap/ipsw
+          for t in aea hdiutil ipsw; do
+            command -v "$t" >/dev/null || { echo "missing tool: $t"; exit 1; }
+          done
+
+      - name: register device OS profile
+        run: |
+          ln -sfn "$GITHUB_WORKSPACE/UniXNU-socrates/os-profiles/$OS_PROFILE" \
+                  "UniXNU/profiles/os/$OS_PROFILE"
+          ls -l UniXNU/profiles/os | tail -8
+
+      - name: resolve pins
+        working-directory: UniXNU-socrates
+        run: |
+          python3 ../UniXNU/unixnu fetch -D . --os "$OS_PROFILE" 2>&1 | tail -40
+          python3 ../UniXNU/unixnu status -D . 2>&1 | tail -50 || true
+
+      - name: root policy tables
+        working-directory: UniXNU-socrates
+        run: |
+          set -o pipefail
+          python3 scripts/prepare-fuxi-root-policies.py \
+            --os "$OS_PROFILE" \
+            --raw-dir "$RUNNER_TEMP/socrates-raw" \
+            --build-tables --keep-dmg 2>&1 | tail -80
+
+      - name: restore persistent data seed cache
+        id: data-seed-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: UniXNU/out/socrates/ios-27.0.1-24A446-v57ap/socrates/fuxi-root/socrates-data.dbr
+          key: socrates-data-seed-ios-27.0.1-24A446-v57ap-119gib-v1
+
+      - name: data seed
+        working-directory: UniXNU-socrates
+        run: |
+          set -euo pipefail
+          data_dir="$GITHUB_WORKSPACE/UniXNU/out/socrates/$OS_PROFILE/socrates/fuxi-root"
+          mkdir -p "$data_dir"
+          python3 scripts/prepare-fuxi-data-seed.py \
+            --os "$OS_PROFILE" \
+            --output "$data_dir/socrates-data.dbr" \
+            --report "$data_dir/socrates-data.json" \
+            --gib 119 \
+            --reuse \
+            --skip-setup \
+            --keep-dmg \
+            --update-defconfig configs/socrates_defconfig
+
+      - name: save persistent data seed cache
+        if: ${{ steps.data-seed-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: UniXNU/out/socrates/ios-27.0.1-24A446-v57ap/socrates/fuxi-root/socrates-data.dbr
+          key: ${{ steps.data-seed-cache.outputs.cache-primary-key }}
+
+      - name: root image
+        working-directory: UniXNU-socrates
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          objects=()
+          for table in "$GITHUB_WORKSPACE"/UniXNU/out/socrates/"$OS_PROFILE"/socrates/fuxi-root/*.vroot; do
+            objects+=(--object "$(basename "$table")=$table")
+          done
+          [ ${#objects[@]} -gt 0 ] || { echo 'no root tables found'; exit 1; }
+          python3 ../UniXNU/unixnu build userdata -D . --os "$OS_PROFILE" "${objects[@]}"
+          rm -f ../UniXNU/out/ipsw/*/*.dmg ../UniXNU/out/ipsw/*/*.dmg.aea
+          image=$(ls ../UniXNU/out/socrates/*/*/userdata/userdata-root.img)
+          python3 scripts/make-sparse-root-image.py "$image" "${image%.img}-sparse.img"
+          rm -f "$image"
+          ls -lh "${image%.img}-sparse.img"
+
+      - name: diagnose
+        if: always()
+        run: |
+          ls -la UniXNU/out/socrates/*/*/fuxi-root 2>/dev/null || true
+          ls -la UniXNU/out/socrates/*/*/userdata 2>/dev/null || true
+          tail -n 80 UniXNU/out/socrates/*/*/logs/*.log 2>/dev/null || true
+
+      - name: upload userdata image
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-userdata-mac15
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            UniXNU/out/socrates/*/*/userdata/userdata-root-sparse.img
+            UniXNU/out/socrates/*/*/userdata/userdata-root.json
+
+      - name: upload root data
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-rootdata
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            UniXNU/out/socrates/*/*/fuxi-root/socrates-data.dbr
+            UniXNU/out/socrates/*/*/fuxi-root/socrates-data.json
+            UniXNU/out/socrates/*/*/fuxi-root/*.vroot
+            UniXNU/out/socrates/*/*/fuxi-root/root-metadata.json
+
+      - name: failure logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: socrates-root-logs
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            UniXNU/out/**/logs/*.log
+            UniXNU/out/socrates/*/*/fuxi-root/*.json
+            UniXNU/out/socrates/*/*/userdata/*.json
